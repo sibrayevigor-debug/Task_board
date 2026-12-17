@@ -1,0 +1,22 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "name": "Настроить маршрутизацию",
+      "description": "Добавить lazy-loading модули для Backlog и Board",
+      "status": "COMPLETED",
+      "estimate": 3,
+      "assignee": {
+        "id": 1,
+        "name": "Алексей Смирнов"
+      },
+      "reporter": {
+        "id": 2,
+        "name": "Мария Иванова"
+      },
+      "labels": "frontend",
+      "sprint": 1,
+      "prior": "HIGH"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+import {Task} from '../../Models/task'
+
+@Injectable({
+  providedIn: 'root'
+})
+
+
+export class ApiService {
+
+  // Базовый URL Fake API (json-server)
+ private readonly apiUrl = 'http://localhost:3000/tasks';
+
+  constructor(private http: HttpClient) { }
+
+  // GET: список всех задач
+  getItems(): Observable<Task[]> {
+    return this.http.get<Task[]>(this.apiUrl);
+    }
+
+    // GET: одна задача по id
+  getItemById(id: string | number): Observable<Task>{
+    return this.http.get<Task>(`${this.apiUrl}/${id}`);
+  }
+
+  // POST: создать новую задачу на сервере
+  setItem(task: Omit<Task, 'id'>): Observable<Task>{
+    return this.http.post<Task>(this.apiUrl, task)
+  }
+}

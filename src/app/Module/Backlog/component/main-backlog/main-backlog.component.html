@@ -1,0 +1,12 @@
+<ul class="task-list">
+  <li class="task-item" 
+  *ngFor="let task of tasks$ | async"
+  [routerLink]="['/tasks', task.id]"
+  routerLinkActive="selected">
+    {{ task.name }}
+  </li>
+</ul>
+
+<router-outlet></router-outlet>
+
+<app-addition-backlog></app-addition-backlog>

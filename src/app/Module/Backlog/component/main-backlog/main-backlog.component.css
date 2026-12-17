@@ -1,0 +1,22 @@
+/* Фон для всего списка <ul> */
+.task-list {
+  list-style: none;      /* убирает чёрную точку слева */
+  padding: 0;
+  margin-top: 16px;
+  max-width: 400px;      /* ограничивает ширину списка */
+}
+
+.task-item {
+  background-color: #e3f2fd; /* светло-голубой фон (можно поменять на любой) */
+  color: #1e293b;            /* цвет текста */
+  padding: 12px 16px;        /* отступы внутри карточки */
+  margin-bottom: 8px;        /* отступ между задачами */
+  border-radius: 6px;        /* скругление углов */
+  font-family: sans-serif;
+}
+
+/* Фон выбранного элемента */
+.task-item.selected {
+  background-color: #a7be20;
+  cursor: default;
+}
