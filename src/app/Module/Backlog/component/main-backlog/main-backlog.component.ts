@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { Task } from '../../../../Models/task'; 
 import { loadTasks } from '../../../../Store/actions';
-import { selectAllTasks } from '../../../../Store/selectors';
+import { selectFilteredTasks } from '../../../../Store/selectors';
 
 
 @Component({
@@ -16,7 +16,7 @@ export class MainBacklogComponent implements OnInit {
 
   constructor(private store: Store) {}
 
-  tasks$ : Observable<Task[]> = this.store.select(selectAllTasks)
+  tasks$ : Observable<Task[]> = this.store.select(selectFilteredTasks)
 
   ngOnInit(): void {
     this.store.dispatch(loadTasks());

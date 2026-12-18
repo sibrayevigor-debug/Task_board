@@ -37,3 +37,14 @@ export interface TaskForm {
   sprint: FormControl<number>;
   prior: FormControl<Prior>;
 }
+
+export interface TaskFilter {
+  id: number | null;
+  search: string;       
+  status: string;
+  prior: string;
+  estimate: number | null;
+  sprint: number | null;
+  assigneeName: string; 
+  reporterName: string; 
+}

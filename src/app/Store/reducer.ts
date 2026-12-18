@@ -1,19 +1,33 @@
 import { createReducer, on } from '@ngrx/store';
-import { Task } from '../Models/task';
+import { Task , TaskFilter} from '../Models/task';
 import * as TaskActions from './actions';
+
+// Начальные (пустые) значения фильтров при запуске или сбросе
+export const initialFilter: TaskFilter = {
+  id: null,
+  search: '',
+  status: '',
+  prior: '',
+  estimate: null,
+  sprint: null,
+  assigneeName: '',
+  reporterName: ''
+};
 
 // Описываем структуру (интерфейс) нашего среза состояния в Store
 export interface TasksState {
   tasks: Task[];    
   loading: boolean; 
-  error: any;       
+  error: any;
+  filter: TaskFilter;       
 }
 
 // Начальное состояние хранилища при старте приложения
 export const initialState: TasksState = {
   tasks: [],
   loading: false,
-  error: null
+  error: null,
+  filter: initialFilter
 };
 
 // создаёт новое состояние на основе старого и пришедшего Action
@@ -86,7 +100,7 @@ export const tasksReducer = createReducer( initialState,
    on(TaskActions.loadTasksFailure, (state, { error }) => ({...state, loading: false, error
   })),
 
-    // --- ИЗМЕНЕНИЯ ЗАДАЧИ ---
+  // --- ИЗМЕНЕНИЯ ЗАДАЧИ ---
 
   // Когда отправлено действие putTask: включаем индикатор загрузки и очищаем старые ошибки
   on(TaskActions.putTask, (state) => ({ ...state,loading: true,error: null
@@ -102,6 +116,15 @@ export const tasksReducer = createReducer( initialState,
    on(TaskActions.loadTasksFailure, (state, { error }) => ({...state, loading: false, error
   })),
 
+  // --- ПРИМЕНЕНИЕ ФИЛЬТРА ---
+
+  // Действие отправляется из FilterComponent
+  on(TaskActions.setTaskFilter, (state, { filter }) => ({ ...state,filter
+  })),
+
+  // Действие отправляется при нажатии на кнопку «Сбросить»
+  on(TaskActions.resetTaskFilter,  (state) => ({ ...state, filter : initialFilter
+  })),
 
 )
 

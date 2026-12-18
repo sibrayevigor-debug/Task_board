@@ -29,3 +29,72 @@ export const selectCompletedTasks = createSelector(
     selectAllTasks,
     (tasks) => tasks.filter((task) => task.status === Status.Completed)
   );
+
+  // --- Селекторы для фильтрации ---
+
+  // Получаем текущий объект фильтров из состояния
+  export const selectTaskFilter = createSelector(
+    selectTasksState,
+    (state) => state.filter
+  )
+
+  // Получаем задачи, отфильтрованные по всем активным полям из Store
+  export const selectFilteredTasks = createSelector(
+    selectAllTasks,
+    selectTaskFilter,
+    (tasks, filters) =>{
+      const search = filters.search.trim().toLowerCase();
+      const assignee = filters.assigneeName.trim().toLowerCase();
+      const reporter = filters.reporterName.trim().toLowerCase();
+
+      return tasks.filter((tasks)=>{
+
+      //Проверка ID
+      const matcID = filters.id === null || Number(tasks.id) ===  Number(filters.id);
+
+      //Текстовый поиск по названию, описанию и меткам
+       const matcSearch = 
+       !search ||
+       tasks.name?.toLowerCase().includes(search) ||
+       tasks.description?.toLocaleLowerCase().includes(search) ||
+       tasks.labels?.toLocaleLowerCase().includes(search);
+
+       //Проверка по статусу
+       const matchStatus = !filters.status || tasks.status === filters.status;
+
+       //Проверка по приоритету
+       const matchPrior = !filters.prior || tasks.prior === filters.prior;
+
+       //Проверка по оценки
+       const matchEstimate =
+       filters.estimate === null || Number(tasks.estimate) === Number(filters.estimate);
+
+       //Проверка по спринту
+       const matchSprint =
+       filters.sprint === null || Number(tasks.sprint) === Number(filters.sprint);
+
+       //Проверка по исполнителю
+       const matchAssignee =
+       !filters.assigneeName ||
+       (tasks.assignee !== undefined) && tasks.assignee.name.toLocaleLowerCase().includes(assignee);
+
+       //Проверка по автору
+       const matchReporter =
+       !filters.reporterName ||
+       (tasks.reporter !== undefined) && tasks.reporter.name.toLocaleLowerCase().includes(reporter);
+
+       return (
+        matcID &&
+        matcSearch &&
+        matchAssignee &&
+        matchEstimate &&
+        matchPrior &&
+        matchStatus &&
+        matchSprint &&
+        matchStatus &&
+        matchReporter
+       )
+      }
+      )
+    }
+  )

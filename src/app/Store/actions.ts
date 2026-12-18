@@ -1,10 +1,12 @@
 import { createAction, props } from '@ngrx/store';
-import { Task } from '../Models/task';
+import { Task , TaskFilter } from '../Models/task';
 
 // --- ЗАГРУЗКА ВСЕХ ЗАДАЧ ---
 
 // Событие запроса на загрузку всех задач с сервера
-export const loadTasks =createAction('[Backlog Page] Load Tasks')
+export const loadTasks =createAction(
+  '[Backlog Page] Load Tasks'
+)
 
 // Событие успешной загрузки списка задач
 export const loadTasksSuccess = createAction(
@@ -98,3 +100,17 @@ export const putTaskFailure = createAction(
   '[Tasks API] Put Task Failure',
   props<{ error: any }>() 
 );
+
+// --- ПРИМЕНЕНИЕ ФИЛЬТРА ---
+
+// Действие отправляется из FilterComponent
+export const setTaskFilter = createAction(
+  '[Filter Component]  Set Task Filter', 
+  props<{ filter: TaskFilter}>() 
+);
+
+// Действие отправляется при нажатии на кнопку «Сбросить»
+export const resetTaskFilter = createAction(
+  '[Filter Component]  Reser Task Filter',
+);
+

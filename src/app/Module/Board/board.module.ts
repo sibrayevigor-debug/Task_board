@@ -6,6 +6,8 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MainBoardComponent } from './component/main-board/main-board.component';
 import { CompanentBoard } from './component/companent-board/companent-board.component'; 
 
+import {SharedModule} from '../Shared/shared.module'
+
 const routes: Routes = [
   {
     path: '',
@@ -21,6 +23,7 @@ const routes: Routes = [
   imports: [
     CommonModule,
     ReactiveFormsModule,
+    SharedModule,
     RouterModule.forChild(routes)
 
   ],

@@ -1,0 +1,28 @@
+<form [formGroup]="filterForm" class="filters-panel" autocomplete="off">
+  <input type="number" formControlName="id" min="1" placeholder="ID" />
+
+  <input 
+    type="text" 
+    formControlName="search" 
+    placeholder="Название, описание, метки..." />
+
+  <select formControlName="status">
+    <option value="">Все статусы</option>
+    <option *ngFor="let st of statuses" [value]="st">{{ st }}</option>
+  </select>
+
+  <select formControlName="prior">
+    <option value="">Все приоритеты</option>
+    <option *ngFor="let pr of priors" [value]="pr">{{ pr }}</option>
+  </select>
+
+  <input type="number" formControlName="estimate" min="0" placeholder="Оценка (ч)" />
+
+  <input type="number" formControlName="sprint" min="1" placeholder="Спринт" />
+
+  <input type="text" formControlName="assigneeName" placeholder="Исполнитель..." />
+
+  <input type="text" formControlName="reporterName" placeholder="Автор..." />
+
+  <button type="button" (click)="resetFilters()">Сбросить</button>
+</form>
