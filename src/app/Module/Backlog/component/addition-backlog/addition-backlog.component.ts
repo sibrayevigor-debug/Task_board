@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
+import { Store } from '@ngrx/store';
+
 import { Task, Status, Prior} from '../../../../Models/task';
 import {User} from '../../../../Models/user';
-import { StorageServices } from '../../../../Serves/storage-service/storage-services.service'; 
+import { createTask } from '../../../../Store/actions';
 
 interface TaskForm {
   name: FormControl<string>;
@@ -30,7 +32,7 @@ export class AdditionBacklogComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private storageService: StorageServices
+    private store: Store
   ) {};
 
   ngOnInit(): void {
@@ -69,16 +71,11 @@ export class AdditionBacklogComponent implements OnInit {
     reporter: raw.reporter!
     };
 
-    this.storageService.setItem(newTask).subscribe({
-    next: (createdTask) => {
-      console.log('Задача успешно создана:', createdTask);
-      // Сбрасываем форму к начальным значениям после успешного сохранения
-      this.taskForm.reset();
-    },
-    error: (err) => {
-      console.error('Ошибка при создании задачи:', err);
-    }
-  })
+   // Отправляем действие (Action) в Store. 
+    this.store.dispatch(createTask({ task: newTask }));
+
+    // Сбрасываем форму к начальным значениям
+    this.taskForm.reset();
 
    }
 }

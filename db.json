@@ -28,6 +28,17 @@
       "sprint": 3,
       "prior": "MEDIUM",
       "id": "yHVfQvEN2h8"
+    },
+    {
+      "name": "ttt",
+      "description": "yyy",
+      "status": "IN_PROGRESS",
+      "estimate": 2,
+      "reporter": null,
+      "labels": "ttt",
+      "sprint": 3,
+      "prior": "MEDIUM",
+      "id": "_rhCEVwR5WM"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
