@@ -2,11 +2,15 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Routes } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
+import { StoreModule } from '@ngrx/store';
+import { EffectsModule } from '@ngrx/effects';
+
+import { tasksReducer } from '../../Store/reducer';
+import { TasksEffects } from '../../Store/effects';
 
 import { MainBoardComponent } from './component/main-board/main-board.component';
 import { CompanentBoard } from './component/companent-board/companent-board.component'; 
-
-import {SharedModule} from '../Shared/shared.module'
+import { SharedModule } from '../Shared/shared.module';
 
 const routes: Routes = [
   {
@@ -24,7 +28,9 @@ const routes: Routes = [
     CommonModule,
     ReactiveFormsModule,
     SharedModule,
-    RouterModule.forChild(routes)
+    RouterModule.forChild(routes),
+    StoreModule.forFeature('tasks', tasksReducer),
+    EffectsModule.forFeature([TasksEffects])
 
   ],
   providers: [],
