@@ -29,5 +29,29 @@ export const tasksReducer = createReducer( initialState,
 
   // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
    on(TaskActions.createTaskFailure, (state, { error }) => ({...state, loading: false, error
-  }))
-);
+  })),
+
+  // Когда отправлено действие loadTaskById: включаем индикатор загрузки и очищаем старые ошибки
+  on(TaskActions.loadTaskById, (state) => ({ ...state,loading: true,error: null
+  })),
+
+  // Когда задача успешно загружена: добавляем её в конец массива и выключаем загрузку
+  on(TaskActions.loadTaskByIdSuccess, (state, { task }) =>{
+    // Проверяем, есть ли уже такая задача в Store
+    const exists = state.tasks.some(t => String(t.id) === String(task.id));
+    return {
+      ...state,
+      // Если есть — обновляем её, если нет — добавляем в массив
+      tasks: exists
+        ? state.tasks.map(t => (String(t.id) === String(task.id) ? task : t))
+        : [...state.tasks, task],
+      loading: false
+    };}),
+
+    // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
+    on(TaskActions.loadTaskByIdFailure, (state, { error }) => ({...state, loading: false, error
+  })),
+)
+
+
+

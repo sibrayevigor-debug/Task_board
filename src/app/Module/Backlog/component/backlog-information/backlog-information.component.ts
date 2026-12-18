@@ -1,7 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute} from '@angular/router';
-import { StorageServices } from '../../../../Serves/storage-service/storage-services.service'; 
+import { Store } from '@ngrx/store';
+import { Observable, EMPTY } from 'rxjs';
+
 import { Task } from '../../../../Models/task'; 
+import { loadTaskById } from '../../../../Store/actions'; 
+import { selectTaskById } from '../../../../Store/selectors';
 
 @Component({
   selector: 'app-backlog-information',
@@ -13,17 +17,14 @@ export class BacklogInformationComponent  implements OnInit{
 
    constructor(
     private route: ActivatedRoute,
-    private storageService: StorageServices){}
+    private store: Store){}
 
   ngOnInit(): void {
   this.route.paramMap.subscribe(params => {
     const id = params.get('id');
-
-    if (id) {
-      this.storageService.getTaskById(id).subscribe(task => {
-        this.task = task;
-        });
-      }
+    if (!id)  return EMPTY;
+    this.store.dispatch(loadTaskById({id}));
+    return this.store.select(selectTaskById(id));
     });
   }
 }
