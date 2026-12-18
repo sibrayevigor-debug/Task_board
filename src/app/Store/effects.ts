@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
-import { StorageServices } from '../Serves/storage-service/storage-services.service';
+import { ApiService } from '../Serves/api-service/api-service.service';
 import * as TaskActions from './actions';
 
 @Injectable()
@@ -12,7 +12,7 @@ export class TasksEffects {
     this.actions$.pipe(ofType(TaskActions.createTask),
       
       // Вызываем асинхронный метод сервиса для сохранения задачи
-      mergeMap(({ task }) => this.storageService.setItem(task).pipe(
+      mergeMap(({ task }) => this.apiService.setItem(task).pipe(
           // Если запрос прошёл успешно — возвращаем новое действие createTaskSuccess с готовой задачей
           map((createdTask) => TaskActions.createTaskSuccess({ task: createdTask })),
           // Если запрос упал — перехватываем ошибку и возвращаем действие createTaskFailure 
@@ -25,7 +25,7 @@ export class TasksEffects {
   loadTaskByIdTask$ = createEffect(() =>
     this.actions$.pipe(ofType(TaskActions.loadTaskById),
       // switchMap отменит предыдущий запрос, если пользователь быстро кликает по разным задачам
-      switchMap(({ id }) => this.storageService.getTaskById(id ).pipe(
+      switchMap(({ id }) => this.apiService.getItemById(id ).pipe(
           // Если запрос прошёл успешно — возвращаем новое действие createTaskSuccess с готовой задачей
           map(( loadTaskByIdTask) => TaskActions.loadTaskByIdSuccess({ task:  loadTaskByIdTask })),
           // Если запрос упал — перехватываем ошибку и возвращаем действие createTaskFailure 
@@ -37,7 +37,7 @@ export class TasksEffects {
 
   loadTasks$ = createEffect(()=>
     this.actions$.pipe(ofType(TaskActions.loadTasks),
-      switchMap(() => this.storageService.loadTask().pipe(
+      switchMap(() => this.apiService.getItems().pipe(
         map((loadTasks) => TaskActions.loadTasksSuccess({tasks:loadTasks})),
         catchError((error)=> of(TaskActions.loadTasksFailure({error})))
         )
@@ -49,6 +49,6 @@ export class TasksEffects {
 
   constructor(
     private actions$: Actions, 
-    private storageService: StorageServices 
+    private apiService: ApiService 
   ) {}
 }
