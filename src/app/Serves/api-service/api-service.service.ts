@@ -21,7 +21,7 @@ export class ApiService {
     return this.http.get<Task[]>(this.apiUrl);
     }
 
-    // GET: одна задача по id
+  // GET: одна задача по id
   getItemById(id: string | number): Observable<Task>{
     return this.http.get<Task>(`${this.apiUrl}/${id}`);
   }
@@ -30,4 +30,11 @@ export class ApiService {
   setItem(task: Omit<Task, 'id'>): Observable<Task>{
     return this.http.post<Task>(this.apiUrl, task)
   }
+
+  // DELET: удаление задачи
+  deletItem(id: string | number):  Observable<void>{
+      return this.http.delete<void>(`${this.apiUrl}/${id}`)
+  }
+
+
 }

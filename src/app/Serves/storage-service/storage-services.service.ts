@@ -26,21 +26,8 @@ export class StorageServices {
     this.tasksSubject.next(value);
   }
 
-  returnList(): void {
-        this.tasksApi.getItems().subscribe({
-            next: receivedItems => {
-                this.tasksSubject.next(receivedItems);
-            },
-            error: () => {
-                this.tasksSubject.next([]);
-            },
-        });
-    }
-
   loadTask(): Observable<Task[]>{
-    return this.tasksApi.getItems().pipe(
-      tap((task) => this.tasks = task)
-    );
+    return this.tasksApi.getItems();
   }
 
    getTaskById(id: string | number): Observable<Task>{
@@ -49,11 +36,7 @@ export class StorageServices {
 
    setItem(task: Omit<Task, 'id'>): Observable<Task>{
      // Добавляем новую задачу в текущий массив хранилища
-    return this.tasksApi.setItem(task).pipe(
-      tap((createdTask)=> { this.tasks = 
-        [...this.tasks, createdTask];
-      }),
-    );
+    return this.tasksApi.setItem(task)
    }
 
 

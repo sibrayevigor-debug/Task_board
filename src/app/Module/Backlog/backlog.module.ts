@@ -12,7 +12,8 @@ import { TasksEffects } from '../../Store/effects';
 import { MainBacklogComponent } from './component/main-backlog/main-backlog.component'; 
 import {BacklogInformationComponent } from './component/backlog-information/backlog-information.component';
 import { AdditionBacklogComponent } from './component/addition-backlog/addition-backlog.component';
-import { EditBacklogComponent } from './component/edit-backlog/edit-backlog.component'; 
+import { EditBacklogComponent } from './component/edit-backlog/edit-backlog.component';
+import { DeletBacklogComponent } from './component/delet-backlog/delet-backlog.component'; 
 
 
 
@@ -29,7 +30,8 @@ const routes: Routes = [
     MainBacklogComponent,
     BacklogInformationComponent,
     AdditionBacklogComponent,
-    EditBacklogComponent
+    EditBacklogComponent,
+    DeletBacklogComponent
   ],
   imports: [
     CommonModule,

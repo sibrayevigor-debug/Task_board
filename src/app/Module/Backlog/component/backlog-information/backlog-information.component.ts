@@ -14,6 +14,7 @@ import { selectTaskById } from '../../../../Store/selectors';
 })
 export class BacklogInformationComponent  implements OnInit{
    task?: Task;
+   id?: string | number;
 
    constructor(
     private route: ActivatedRoute,
@@ -23,6 +24,7 @@ export class BacklogInformationComponent  implements OnInit{
   this.route.paramMap.pipe(switchMap(params => {
     const id = params.get('id');
     if (!id)  return EMPTY;
+    this.id = id;
     this.store.dispatch(loadTaskById({id}));
     return this.store.select(selectTaskById(id));
     })
