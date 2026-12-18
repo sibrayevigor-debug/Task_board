@@ -61,7 +61,7 @@ export const loadTaskByIdFailure = createAction(
 
 // --- УДАЛЕНИЕ ЗАДАЧИ ---
 
-// Событие начала удоления задачи (вызывается из компонента при отправке формы)
+// Событие начала удаления задачи (вызывается из компонента при отправке формы)
 export const deletTask = createAction(
   '[Backlog Page] Delet Task', 
   props<{id: string | number}>() 
@@ -76,5 +76,25 @@ export const deletTaskSuccess = createAction(
 // Событие ошибки (вызывается из Effect, если сервер вернул ошибку)
 export const deletTaskFailure = createAction(
   '[Tasks API] Delet Task Failure',
+  props<{ error: any }>() 
+);
+
+// --- ПОЛНОЕ ИЗМЕНЕНИЕ ЗАДАЧИ ---
+
+// Событие начала изменения задачи (вызывается из компонента при отправке формы)
+export const putTask = createAction(
+  '[Backlog Page] Put Task', 
+  props<{ task: Task}>() 
+);
+
+// Событие успешного изменения 
+export const putTaskSuccess = createAction(
+  '[Tasks API] Put Task Success',
+  props<{ task: Task }>() 
+);
+
+// Событие ошибки (вызывается из Effect, если сервер вернул ошибку)
+export const putTaskFailure = createAction(
+  '[Tasks API] Put Task Failure',
   props<{ error: any }>() 
 );

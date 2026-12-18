@@ -1,7 +1,11 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Store } from '@ngrx/store';
+
+
 import { Task, TaskForm, Status, Prior } from '../../../../Models/task';
 import { User } from '../../../../Models/user';
+import { putTask } from 'src/app/Store/actions';
 
 @Component({
   selector: 'app-edit-backlog',
@@ -12,16 +16,16 @@ export class EditBacklogComponent implements OnInit, OnChanges {
   @Input() task?: Task;
   @Input() users: User[] = []; // список пользователей для селектов
 
-  // Событие для передачи обновлённой задачи родителю (или можно диспатчить экшен в NgRx Store)
-  @Output() saveTask = new EventEmitter<Task>();
-
   taskForm!: FormGroup<TaskForm>;
 
   // Списки значений из Enum для *ngFor в HTML
   statuses = Object.values(Status);
   priors = Object.values(Prior);
 
-  constructor(private fb: FormBuilder) {}
+  constructor(
+    private fb: FormBuilder,
+    private store: Store
+  ) {};
 
   ngOnInit(): void {
     this.initForm();
@@ -44,7 +48,7 @@ export class EditBacklogComponent implements OnInit, OnChanges {
       status: [Status.InProgress, Validators.required],
       estimate: [0, [Validators.required, Validators.min(0)]],
       assignee: this.fb.control<User | null>(null),
-      reporter: this.fb.control<User | null>(null, Validators.required),
+      reporter: this.fb.control<User | null>(null, /*Validators.required*/ ),
       labels: [''],
       sprint: [1, [Validators.required, Validators.min(1)]],
       prior: [Prior.Medium, Validators.required]
@@ -67,16 +71,18 @@ export class EditBacklogComponent implements OnInit, OnChanges {
 
   // Тот самый недостающий метод для (ngSubmit)="onSubmit()"
   onSubmit(): void {
-    if (this.taskForm.invalid) {
+    if (this.taskForm.invalid || !this.task) {
       this.taskForm.markAllAsTouched();
       return;
     }
 
-    const updatedTask: Task = {
+    const editTask: Task = {
       ...this.task,
       ...this.taskForm.getRawValue()
     } as Task;
 
-    this.saveTask.emit(updatedTask);
+    // Отправляем действие (Action) в Store. 
+    this.store.dispatch(putTask({task :  editTask}));
+
   }
 }

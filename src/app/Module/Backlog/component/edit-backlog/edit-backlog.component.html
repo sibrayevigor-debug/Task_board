@@ -1,6 +1,7 @@
 <!-- Привязываем форму к объекту taskForm и вешаем обработчик отправки (ngSubmit) -->
 <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form">
 
+  
   <!-- 1. Название задачи -->
   <div class="form-group">
     <label for="name">Название задачи *</label>
@@ -80,8 +81,8 @@
   </div>
 
   <!-- Кнопка отправки (type="submit" автоматически вызывает ngSubmit) -->
-  <button type="submit" [disabled]="taskForm.invalid">
-    Создать задачу
+  <button type="submit">
+    Edit
   </button>
 
 </form>

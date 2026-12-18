@@ -36,5 +36,10 @@ export class ApiService {
       return this.http.delete<void>(`${this.apiUrl}/${id}`)
   }
 
+  // PUT: полное обновление задачи
+  putItem(task: Task): Observable<Task>{
+    return this.http.put<Task>(`${this.apiUrl}/${task.id}`, task)
+  }
+
 
 }

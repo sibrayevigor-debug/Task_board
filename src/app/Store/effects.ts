@@ -46,10 +46,19 @@ export class TasksEffects {
 
   deleteTasks$ = createEffect(()=>
     this.actions$.pipe(ofType(TaskActions.deletTask),
-  // switchMap отменит предыдущий запрос, если пользователь быстро кликает по разным задачам
       mergeMap(({ id }) => this.apiService.deletItem(id).pipe(
         map(() => TaskActions.deletTaskSuccess({id})),
         catchError((error) => of(TaskActions.deletTaskFailure({error})))
+        )
+      )
+    )
+  );
+
+  putTasks$ = createEffect(()=>
+    this.actions$.pipe(ofType(TaskActions.putTask),
+      mergeMap(({task }) => this.apiService.putItem(task).pipe(
+        map((putTasks) => TaskActions.putTaskSuccess({task:putTasks})),
+        catchError((error) => of(TaskActions.putTaskFailure({error})))
         )
       )
     )
