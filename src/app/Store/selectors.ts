@@ -18,17 +18,7 @@ export const selectTaskById = (id: string) =>
     (tasks) => tasks.find((task) => String(task.id) === String(id))
   );
 
-// находит конкретную задачу по её состаянию(InProgress)
-export const selectInProgressTasks = createSelector(
-    selectAllTasks,
-    (tasks) => tasks.filter((task) => task.status === Status.InProgress)
-  );
 
-// находит конкретную задачу по её состаянию(Completed)
-export const selectCompletedTasks = createSelector(
-    selectAllTasks,
-    (tasks) => tasks.filter((task) => task.status === Status.Completed)
-  );
 
   // --- Селекторы для фильтрации ---
 
@@ -98,3 +88,16 @@ export const selectCompletedTasks = createSelector(
       )
     }
   )
+
+  // находит конкретную задачу по её состаянию(InProgress)
+export const selectInProgressTasks = createSelector(
+    selectFilteredTasks,
+    (tasks) => tasks.filter((task) => task.status === Status.InProgress)
+  );
+
+// находит конкретную задачу по её состаянию(Completed)
+export const selectCompletedTasks = createSelector(
+    selectFilteredTasks,
+    (tasks) => tasks.filter((task) => task.status === Status.Completed)
+  );
+

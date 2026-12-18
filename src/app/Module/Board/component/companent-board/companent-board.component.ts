@@ -5,9 +5,9 @@ import {  Observable } from 'rxjs';
 import { Task, Status } from '../../../../Models/task';
 import { loadTasks } from '../../../../Store/actions';
 import {
-  selectAllTasks,
   selectInProgressTasks,
-  selectCompletedTasks
+  selectCompletedTasks,
+  selectFilteredTasks
 } from '../../../../Store/selectors';
 
 @Component({
@@ -18,7 +18,7 @@ import {
 export class CompanentBoard implements OnInit {
 
   readonly status = Status;
-  Items$: Observable<Task[]> = this.store.select(selectAllTasks);
+  Items$: Observable<Task[]> = this.store.select(selectFilteredTasks);
   inProgressTask$: Observable<Task[]> = this.store.select(selectInProgressTasks);
   completedTask$: Observable<Task[]> = this.store.select(selectCompletedTasks);
 
