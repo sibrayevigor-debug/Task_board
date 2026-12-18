@@ -26,6 +26,17 @@ export class StorageServices {
     this.tasksSubject.next(value);
   }
 
+  returnList(): void {
+        this.tasksApi.getItems().subscribe({
+            next: receivedItems => {
+                this.tasksSubject.next(receivedItems);
+            },
+            error: () => {
+                this.tasksSubject.next([]);
+            },
+        });
+    }
+
   loadTask(): Observable<Task[]>{
     return this.tasksApi.getItems().pipe(
       tap((task) => this.tasks = task)

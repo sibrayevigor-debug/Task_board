@@ -44,7 +44,7 @@ export class AdditionBacklogComponent implements OnInit {
       status: [Status.InProgress, Validators.required], // по умолчанию 'IN_PROGRESS'
       estimate: [0, [Validators.required, Validators.min(0)]],
       assignee: this.fb.control<User | null>(null),
-      reporter: this.fb.control<User | null>(null, Validators.required),
+      reporter: this.fb.control<User | null>(null,  /*Validators.required*/  ),
       labels: [''],
       sprint: [1, [Validators.required, Validators.min(1)]],
       prior: [Prior.Medium, Validators.required] // по умолчанию 'MEDIUM'

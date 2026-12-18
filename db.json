@@ -1,7 +1,7 @@
 {
   "tasks": [
     {
-      "id": 1,
+      "id": "1",
       "name": "Настроить маршрутизацию",
       "description": "Добавить lazy-loading модули для Backlog и Board",
       "status": "COMPLETED",
@@ -17,6 +17,18 @@
       "labels": "frontend",
       "sprint": 1,
       "prior": "HIGH"
+    },
+    {
+      "name": "77",
+      "description": "777",
+      "status": "IN_PROGRESS",
+      "estimate": 3,
+      "reporter": null,
+      "labels": "uuu",
+      "sprint": 3,
+      "prior": "MEDIUM",
+      "id": "yHVfQvEN2h8"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
