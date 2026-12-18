@@ -1,22 +1,38 @@
+/* Контейнер для расположения списка и router-outlet в ряд */
+.backlog-layout {
+  display: flex;
+  align-items: flex-start; 
+  gap: 24px;              
+  margin-top: 16px;
+}
+
 /* Фон для всего списка <ul> */
 .task-list {
-  list-style: none;      /* убирает чёрную точку слева */
+  list-style: none;     
   padding: 0;
-  margin-top: 16px;
-  max-width: 400px;      /* ограничивает ширину списка */
+  margin: 0;             
+  flex: 0 0 400px;       
+  max-width: 400px;
 }
 
 .task-item {
-  background-color: #e3f2fd; /* светло-голубой фон (можно поменять на любой) */
-  color: #1e293b;            /* цвет текста */
-  padding: 12px 16px;        /* отступы внутри карточки */
-  margin-bottom: 8px;        /* отступ между задачами */
-  border-radius: 6px;        /* скругление углов */
+  background-color: #e3f2fd; 
+  color: #1e293b;            
+  padding: 12px 16px;       
+  margin-bottom: 8px;        
+  border-radius: 6px;        
   font-family: sans-serif;
+  cursor: pointer;           
 }
 
 /* Фон выбранного элемента */
 .task-item.selected {
   background-color: #a7be20;
   cursor: default;
+}
+
+/* Блок справа для компонента из router-outlet */
+.task-details-container {
+  flex: 1;       
+  min-width: 0;  
 }

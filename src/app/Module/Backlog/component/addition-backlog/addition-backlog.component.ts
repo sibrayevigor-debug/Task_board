@@ -1,22 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
 
-import { Task, Status, Prior} from '../../../../Models/task';
+import { Task, TaskForm, Status, Prior} from '../../../../Models/task';
 import {User} from '../../../../Models/user';
 import { createTask } from '../../../../Store/actions';
-
-interface TaskForm {
-  name: FormControl<string>;
-  description: FormControl<string>;
-  status: FormControl<Status>;
-  estimate: FormControl<number>;
-  assignee: FormControl<User | null>;
-  reporter: FormControl<User | null>;
-  labels: FormControl<string>;
-  sprint: FormControl<number>;
-  prior: FormControl<Prior>;
-}
 
 @Component({
   selector: 'app-addition-backlog',
