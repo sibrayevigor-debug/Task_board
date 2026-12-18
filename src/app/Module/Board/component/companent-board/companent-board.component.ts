@@ -1,7 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import {  map, Observable } from 'rxjs';
+import { Store } from '@ngrx/store';
+import {  Observable } from 'rxjs';
+
 import { Task, Status } from '../../../../Models/task';
-import { StorageServices } from '../../../../Serves/storage-service/storage-services.service'; 
+import { loadTasks } from '../../../../Store/actions';
+import {
+  selectAllTasks,
+  selectInProgressTasks,
+  selectCompletedTasks
+} from '../../../../Store/selectors';
 
 @Component({
   selector: 'app-companent-board',
@@ -11,23 +18,13 @@ import { StorageServices } from '../../../../Serves/storage-service/storage-serv
 export class CompanentBoard implements OnInit {
 
   readonly status = Status;
-  Items$!: Observable<Array<Task>>;
-  inProgressTask$!: Observable<Array<Task>>;
-  completedTask$!: Observable<Array<Task>>;
+  Items$: Observable<Task[]> = this.store.select(selectAllTasks);
+  inProgressTask$: Observable<Task[]> = this.store.select(selectInProgressTasks);
+  completedTask$: Observable<Task[]> = this.store.select(selectCompletedTasks);
 
-  constructor(private storageService: StorageServices) { }
+  constructor(private store: Store) { }
 
   ngOnInit(): void {
-
-    this.Items$ = this.storageService.loadTask();
-
-    this.inProgressTask$ = this.Items$.pipe(
-        map(items => items.filter(item => item.status === Status.InProgress)),
-    );
-    this.completedTask$ = this.Items$.pipe(
-        map(items => items.filter(item => item.status === Status.Completed)),
-    );
-
-    this.storageService.returnList();
+     this.store.dispatch(loadTasks())
   }
 }

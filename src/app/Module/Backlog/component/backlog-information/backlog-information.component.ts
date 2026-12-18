@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute} from '@angular/router';
 import { Store } from '@ngrx/store';
-import { Observable, EMPTY, switchMap } from 'rxjs';
+import { EMPTY, switchMap } from 'rxjs';
 
 import { Task } from '../../../../Models/task'; 
 import { loadTaskById } from '../../../../Store/actions'; 
