@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute} from '@angular/router';
 import { Store } from '@ngrx/store';
-import { Observable, EMPTY } from 'rxjs';
+import { Observable, EMPTY, switchMap } from 'rxjs';
 
 import { Task } from '../../../../Models/task'; 
 import { loadTaskById } from '../../../../Store/actions'; 
@@ -20,11 +20,14 @@ export class BacklogInformationComponent  implements OnInit{
     private store: Store){}
 
   ngOnInit(): void {
-  this.route.paramMap.subscribe(params => {
+  this.route.paramMap.pipe(switchMap(params => {
     const id = params.get('id');
     if (!id)  return EMPTY;
     this.store.dispatch(loadTaskById({id}));
     return this.store.select(selectTaskById(id));
-    });
+    })
+  ).subscribe(task => {
+    this.task = task;
+  })
   }
 }

@@ -1,7 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
-import { StorageServices } from '../../../../Serves/storage-service/storage-services.service'; 
+
 import { Task } from '../../../../Models/task'; 
+import { loadTasks } from '../../../../Store/actions';
+import { selectAllTasks } from '../../../../Store/selectors';
+
 
 @Component({
   selector: 'app-main-backlog',
@@ -10,12 +14,12 @@ import { Task } from '../../../../Models/task';
 })
 export class MainBacklogComponent implements OnInit {
 
-  constructor(private storageService: StorageServices) {}
+  constructor(private store: Store) {}
 
-  tasks$ : Observable<Task[]> = this.storageService.tasks$
+  tasks$ : Observable<Task[]> = this.store.select(selectAllTasks)
 
   ngOnInit(): void {
-    this.storageService.loadTask().subscribe();
+    this.store.dispatch(loadTasks());
   }
 
 }

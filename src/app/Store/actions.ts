@@ -1,23 +1,44 @@
 import { createAction, props } from '@ngrx/store';
 import { Task } from '../Models/task';
 
+// --- ЗАГРУЗКА ВСЕХ ЗАДАЧ ---
+
+// Событие запроса на загрузку всех задач с сервера
+export const loadTasks =createAction('[Backlog Page] Load Tasks')
+
+// Событие успешной загрузки списка задач
+export const loadTasksSuccess = createAction(
+  '[Tasks API] Load Tasks Success',
+  props<{ tasks: Task[] }>() 
+)
+
+// Событие ошибки при загрузке списка
+export const loadTasksFailure= createAction(
+  '[Tasks API] Load Tasks Failure',
+  props<{ error: any }>() 
+)
+
+// --- СОЗДАНИЕ ЗАДАЧИ ---
+
 // Событие начала создания задачи (вызывается из компонента при отправке формы)
 export const createTask = createAction(
-  '[Backlog Page] Create Task', // Уникальный тип события: [Источник] Описание
-  props<{ task: Omit<Task, 'id'> }>() // Полезная нагрузка (payload): данные новой задачи без id
+  '[Backlog Page] Create Task', 
+  props<{ task: Omit<Task, 'id'> }>() 
 );
 
 // Событие успешного ответа от сервера 
 export const createTaskSuccess = createAction(
   '[Tasks API] Create Task Success',
-  props<{ task: Task }>() // Сервер вернул уже готовую задачу с присвоенным id
+  props<{ task: Task }>() 
 );
 
 // Событие ошибки (вызывается из Effect, если сервер вернул ошибку)
 export const createTaskFailure = createAction(
   '[Tasks API] Create Task Failure',
-  props<{ error: any }>() // Передаём объект ошибки в Store
+  props<{ error: any }>() 
 );
+
+// --- ЗАПРОС ЗАДАЧИ ---
 
 // Событие запроса конкретной задачи по ID
 export const loadTaskById = createAction(
@@ -34,5 +55,5 @@ export const loadTaskByIdSuccess = createAction(
 // Событие ошибки (вызывается из Effect, если сервер вернул ошибку)
 export const loadTaskByIdFailure = createAction(
   '[Tasks API] Load Task By Id Task Failure',
-  props<{ error: any }>() // Передаём объект ошибки в Store
+  props<{ error: any }>() 
 );

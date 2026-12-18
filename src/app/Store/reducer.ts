@@ -18,6 +18,22 @@ export const initialState: TasksState = {
 
 // создаёт новое состояние на основе старого и пришедшего Action
 export const tasksReducer = createReducer( initialState,
+   // --- СОЗДАНИЕ ЗАДАЧИ ---
+
+   // Когда отправлено действие loadTasks: включаем индикатор загрузки и очищаем старые ошибки
+  on(TaskActions.loadTasks, (state) => ({ ...state,loading: true,error: null
+  })),
+
+  // Когда задача успешно создана: добавляем её в конец массива и выключаем загрузку
+  on(TaskActions.loadTasksSuccess, (state, { tasks }) => ({...state,  tasks, loading: false
+  })),
+
+  // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
+   on(TaskActions.loadTasksFailure, (state, { error }) => ({...state, loading: false, error
+  })),
+
+
+  // --- СОЗДАНИЕ ЗАДАЧИ ---
 
   // Когда отправлено действие createTask: включаем индикатор загрузки и очищаем старые ошибки
   on(TaskActions.createTask, (state) => ({ ...state,loading: true,error: null
@@ -30,6 +46,8 @@ export const tasksReducer = createReducer( initialState,
   // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
    on(TaskActions.createTaskFailure, (state, { error }) => ({...state, loading: false, error
   })),
+
+  // --- ЗАПРОС ЗАДАЧИ ---
 
   // Когда отправлено действие loadTaskById: включаем индикатор загрузки и очищаем старые ошибки
   on(TaskActions.loadTaskById, (state) => ({ ...state,loading: true,error: null

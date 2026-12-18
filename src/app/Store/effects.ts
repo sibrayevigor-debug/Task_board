@@ -15,7 +15,7 @@ export class TasksEffects {
       mergeMap(({ task }) => this.storageService.setItem(task).pipe(
           // Если запрос прошёл успешно — возвращаем новое действие createTaskSuccess с готовой задачей
           map((createdTask) => TaskActions.createTaskSuccess({ task: createdTask })),
-          // Если запрос упал — перехватываем ошибку и возвращаем действие createTaskFailure (через of, чтобы не сломать поток)
+          // Если запрос упал — перехватываем ошибку и возвращаем действие createTaskFailure 
           catchError((error) => of(TaskActions.createTaskFailure({ error })))
         )
       )
@@ -27,13 +27,25 @@ export class TasksEffects {
       // switchMap отменит предыдущий запрос, если пользователь быстро кликает по разным задачам
       switchMap(({ id }) => this.storageService.getTaskById(id ).pipe(
           // Если запрос прошёл успешно — возвращаем новое действие createTaskSuccess с готовой задачей
-          map((createdTask) => TaskActions.createTaskSuccess({ task: createdTask })),
-          // Если запрос упал — перехватываем ошибку и возвращаем действие createTaskFailure (через of, чтобы не сломать поток)
-          catchError((error) => of(TaskActions.createTaskFailure({ error })))
+          map(( loadTaskByIdTask) => TaskActions.loadTaskByIdSuccess({ task:  loadTaskByIdTask })),
+          // Если запрос упал — перехватываем ошибку и возвращаем действие createTaskFailure 
+          catchError((error) => of(TaskActions.loadTaskByIdFailure({ error })))
         )
       )
     )
   );
+
+  loadTasks$ = createEffect(()=>
+    this.actions$.pipe(ofType(TaskActions.loadTasks),
+      switchMap(() => this.storageService.loadTask().pipe(
+        map((loadTasks) => TaskActions.loadTasksSuccess({tasks:loadTasks})),
+        catchError((error)=> of(TaskActions.loadTasksFailure({error})))
+        )
+      )
+    )
+  );
+
+
 
   constructor(
     private actions$: Actions, 
