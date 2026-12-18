@@ -1,1 +1,3 @@
-<button>Delete {{ id }}</button>
+<button *ngIf="id !== undefined && id !== null" type="button" (click)="onDelete()">
+    Delete
+</button>

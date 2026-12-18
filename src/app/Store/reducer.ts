@@ -69,6 +69,23 @@ export const tasksReducer = createReducer( initialState,
     // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
     on(TaskActions.loadTaskByIdFailure, (state, { error }) => ({...state, loading: false, error
   })),
+
+  // --- УДОЛЕНИЕ ЗАДАЧИ ---
+
+  // Когда отправлено действие deletTask: включаем индикатор загрузки и очищаем старые ошибки
+  on(TaskActions.deletTask, (state) => ({ ...state,loading: true,error: null
+  })),
+
+  // Когда задача успешно удалена
+  on(TaskActions.deletTaskSuccess,  (state, { id }) => ({...state,  
+    tasks : state.tasks.filter(t => t.id !== id),
+    loading: false 
+  })),
+
+  // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
+   on(TaskActions.loadTasksFailure, (state, { error }) => ({...state, loading: false, error
+  })),
+
 )
 
 

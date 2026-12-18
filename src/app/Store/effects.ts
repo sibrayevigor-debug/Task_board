@@ -10,7 +10,6 @@ export class TasksEffects {
   // Эффект слушает поток всех действий (actions$) в приложении
   createTask$ = createEffect(() =>
     this.actions$.pipe(ofType(TaskActions.createTask),
-      
       // Вызываем асинхронный метод сервиса для сохранения задачи
       mergeMap(({ task }) => this.apiService.setItem(task).pipe(
           // Если запрос прошёл успешно — возвращаем новое действие createTaskSuccess с готовой задачей
@@ -25,7 +24,7 @@ export class TasksEffects {
   loadTaskByIdTask$ = createEffect(() =>
     this.actions$.pipe(ofType(TaskActions.loadTaskById),
       // switchMap отменит предыдущий запрос, если пользователь быстро кликает по разным задачам
-      switchMap(({ id }) => this.apiService.getItemById(id ).pipe(
+      switchMap(({ id }) => this.apiService.getItemById(id).pipe(
           // Если запрос прошёл успешно — возвращаем новое действие createTaskSuccess с готовой задачей
           map(( loadTaskByIdTask) => TaskActions.loadTaskByIdSuccess({ task:  loadTaskByIdTask })),
           // Если запрос упал — перехватываем ошибку и возвращаем действие createTaskFailure 
@@ -45,7 +44,16 @@ export class TasksEffects {
     )
   );
 
-
+  deleteTasks$ = createEffect(()=>
+    this.actions$.pipe(ofType(TaskActions.deletTask),
+  // switchMap отменит предыдущий запрос, если пользователь быстро кликает по разным задачам
+      mergeMap(({ id }) => this.apiService.deletItem(id).pipe(
+        map(() => TaskActions.deletTaskSuccess({id})),
+        catchError((error) => of(TaskActions.deletTaskFailure({error})))
+        )
+      )
+    )
+  );
 
   constructor(
     private actions$: Actions, 
