@@ -7,7 +7,8 @@ import { loadTasks } from '../../../../Store/actions';
 import {
   selectInProgressTasks,
   selectCompletedTasks,
-  selectFilteredTasks
+  selectFilteredTasks,
+  loadindSpinerTasks
 } from '../../../../Store/selectors';
 
 @Component({
@@ -21,6 +22,7 @@ export class CompanentBoard implements OnInit {
   Items$: Observable<Task[]> = this.store.select(selectFilteredTasks);
   inProgressTask$: Observable<Task[]> = this.store.select(selectInProgressTasks);
   completedTask$: Observable<Task[]> = this.store.select(selectCompletedTasks);
+  isLoading$: Observable<boolean> = this.store.select(loadindSpinerTasks);
 
   constructor(private store: Store) { }
 

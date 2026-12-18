@@ -1,5 +1,6 @@
 <app-filter-component></app-filter-component>
-<div class="board-container">
+
+<div class="board-container" *ngIf="!(isLoading$ | async); else spinnerTpl">
     <div class="board-column" *ngIf="(Items$ | async) as Items">
         <div class="header">All ({{Items.length}})</div>
         <div class="board-card" *ngFor="let item of Items">
@@ -21,3 +22,7 @@
         </div>
     </div>
 </div>
+
+<ng-template #spinnerTpl>
+<app-loading-spiner-component></app-loading-spiner-component>
+</ng-template>

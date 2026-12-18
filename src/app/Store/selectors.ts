@@ -18,10 +18,6 @@ export const selectTaskById = (id: string) =>
     (tasks) => tasks.find((task) => String(task.id) === String(id))
   );
 
-
-
-  // --- Селекторы для фильтрации ---
-
   // Получаем текущий объект фильтров из состояния
   export const selectTaskFilter = createSelector(
     selectTasksState,
@@ -87,6 +83,13 @@ export const selectTaskById = (id: string) =>
       }
       )
     }
+  )
+
+  
+// Новый селектор для получения флага loading
+  export const loadindSpinerTasks = createSelector(
+      selectTasksState,
+      (state: TasksState) => state.loading
   )
 
   // находит конкретную задачу по её состаянию(InProgress)
