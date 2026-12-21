@@ -10,6 +10,8 @@ import { UsersEffects } from './Store/user/effects';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 
+import {SharedModule} from './Module/Shared/shared.module'
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -18,6 +20,7 @@ import { AppComponent } from './app.component';
     BrowserModule,
     AppRoutingModule,
     HttpClientModule,
+    SharedModule,
     StoreModule.forRoot({user: UsersReducer}, {}),
     EffectsModule.forRoot([UsersEffects])
   ],
