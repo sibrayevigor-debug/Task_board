@@ -1,5 +1,5 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
-import { Status } from '../Models/task';
+import { Status } from '../../Models/task';
 import { TasksState } from './reducer';
 
 // Получаем весь срез состояния 'tasks' 

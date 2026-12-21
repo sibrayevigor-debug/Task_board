@@ -4,7 +4,7 @@ import { Store } from '@ngrx/store';
 import { Subscription } from 'rxjs';
 
 import { Prior, Status, } from '../../../../Models/task';
-import { resetTaskFilter, setTaskFilter } from '../../../../Store/actions';
+import { resetTaskFilter, setTaskFilter } from '../../../../Store/task/actions';
 
 @Component({
   selector: 'app-filter-component',

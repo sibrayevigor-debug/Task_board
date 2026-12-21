@@ -5,8 +5,8 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { StoreModule } from '@ngrx/store';
 import { EffectsModule } from '@ngrx/effects';
 
-import { tasksReducer } from '../../Store/reducer';
-import { TasksEffects } from '../../Store/effects';
+import { tasksReducer } from '../../Store/task/reducer';
+import { TasksEffects } from '../../Store/task/effects';
 
 import { MainBacklogComponent } from './component/main-backlog/main-backlog.component'; 
 import {BacklogInformationComponent } from './component/backlog-information/backlog-information.component';

@@ -3,8 +3,8 @@ import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 
 import { Task } from '../../../../Models/task'; 
-import { loadTasks } from '../../../../Store/actions';
-import { selectFilteredTasks , loadindSpinerTasks} from '../../../../Store/selectors';
+import { loadTasks } from '../../../../Store/task/actions';
+import { selectFilteredTasks , loadindSpinerTasks} from '../../../../Store/task/selectors';
 
 
 @Component({

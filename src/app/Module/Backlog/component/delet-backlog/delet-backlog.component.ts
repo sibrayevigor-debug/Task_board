@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
-import { deletTask } from '../../../../Store/actions';
+import { deletTask } from '../../../../Store/task/actions';
 
 @Component({
   selector: 'app-delet-backlog',

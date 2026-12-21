@@ -5,7 +5,7 @@ import { Store } from '@ngrx/store';
 
 import { Task, TaskForm, Status, Prior } from '../../../../Models/task';
 import { User } from '../../../../Models/user';
-import { putTask } from 'src/app/Store/actions';
+import { putTask } from '../../../../Store/task/actions';
 
 @Component({
   selector: 'app-edit-backlog',

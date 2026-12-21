@@ -3,13 +3,13 @@ import { Store } from '@ngrx/store';
 import {  Observable } from 'rxjs';
 
 import { Task, Status } from '../../../../Models/task';
-import { loadTasks } from '../../../../Store/actions';
+import { loadTasks } from '../../../../Store/task/actions';
 import {
   selectInProgressTasks,
   selectCompletedTasks,
   selectFilteredTasks,
   loadindSpinerTasks
-} from '../../../../Store/selectors';
+} from '../../../../Store/task/selectors';
 
 @Component({
   selector: 'app-companent-board',

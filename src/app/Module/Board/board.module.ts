@@ -5,8 +5,8 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { StoreModule } from '@ngrx/store';
 import { EffectsModule } from '@ngrx/effects';
 
-import { tasksReducer } from '../../Store/reducer';
-import { TasksEffects } from '../../Store/effects';
+import { tasksReducer } from '../../Store/task/reducer';
+import { TasksEffects } from '../../Store/task/effects';
 
 import { MainBoardComponent } from './component/main-board/main-board.component';
 import { CompanentBoard } from './component/companent-board/companent-board.component'; 

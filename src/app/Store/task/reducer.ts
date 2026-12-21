@@ -1,5 +1,5 @@
 import { createReducer, on } from '@ngrx/store';
-import { Task , TaskFilter} from '../Models/task';
+import { Task , TaskFilter} from '../../Models/task';
 import * as TaskActions from './actions';
 
 // Начальные (пустые) значения фильтров при запуске или сбросе

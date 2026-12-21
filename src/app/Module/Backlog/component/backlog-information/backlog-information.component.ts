@@ -4,8 +4,8 @@ import { Store } from '@ngrx/store';
 import { EMPTY, switchMap } from 'rxjs';
 
 import { Task } from '../../../../Models/task'; 
-import { loadTaskById } from '../../../../Store/actions'; 
-import { selectTaskById } from '../../../../Store/selectors';
+import { loadTaskById } from '../../../../Store/task/actions'; 
+import { selectTaskById } from '../../../../Store/task/selectors';
 
 @Component({
   selector: 'app-backlog-information',
