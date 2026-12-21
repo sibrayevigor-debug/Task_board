@@ -1,15 +1,27 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, OnChanges, Input, Output, EventEmitter, SimpleChanges } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
 
-import { Task, TaskForm, Status, Prior} from '../../../../Models/task';
+import { Task, Status, Prior} from '../../../../Models/task';
 import {User} from '../../../../Models/user';
+
+export interface TaskForm {
+  name: FormControl<string>;
+  description: FormControl<string>;
+  status: FormControl<Status>;
+  estimate: FormControl<number>;
+  assignee: FormControl<User | null>;
+  reporter: FormControl<User | null>;
+  labels: FormControl<string>;
+  sprint: FormControl<number>;
+  prior: FormControl<Prior>;
+}
 
 @Component({
   selector: 'app-addition-backlog',
   templateUrl: './addition-backlog.component.html',
   styleUrls: ['./addition-backlog.component.css']
 })
-export class AdditionBacklogComponent implements OnInit {
+export class AdditionBacklogComponent implements OnInit ,OnChanges {
   taskForm!: FormGroup<TaskForm>;
 
   readonly statuses = Object.values(Status);
@@ -25,6 +37,14 @@ export class AdditionBacklogComponent implements OnInit {
 
   ngOnInit(): void {
     this.initForm();
+    if (this.currentUser) 
+       this.taskForm.controls.reporter.setValue(this.currentUser);
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['currentUser'] && this.currentUser && this.taskForm) {
+      this.taskForm.controls.reporter.setValue(this.currentUser);
+    }
   }
 
   private initForm(): void {
@@ -34,7 +54,7 @@ export class AdditionBacklogComponent implements OnInit {
       status: [Status.InProgress, Validators.required], // по умолчанию 'IN_PROGRESS'
       estimate: [0, [Validators.required, Validators.min(0)]],
       assignee: this.fb.control<User | null>(null),
-      reporter: this.fb.control<User | null>(null,  /*Validators.required*/  ),
+      reporter: this.fb.control<User | null>({ value: this.currentUser, disabled: true }),
       labels: [''],
       sprint: [1, [Validators.required, Validators.min(1)]],
       prior: [Prior.Medium, Validators.required] // по умолчанию 'MEDIUM'
@@ -64,5 +84,9 @@ export class AdditionBacklogComponent implements OnInit {
 
     // Сбрасываем форму к начальным значениям
     this.taskForm.reset();
-   }
+  }
+
+  compareUsers(u1: User | null, u2: User | null): boolean {
+  return u1 && u2 ? u1.id === u2.id : u1 === u2;
+}
 }

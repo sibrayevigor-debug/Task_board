@@ -3,7 +3,7 @@
 
   <!-- 1. Название задачи -->
   <div class="form-group">
-    <label for="name">Название задачи *</label>
+    <label for="name">Название задачи</label>
     <input id="name" type="text" formControlName="name" placeholder="Введите название" />
     
     <!-- Сообщение об ошибке, если поле тронули и оно невалидно -->
@@ -20,7 +20,7 @@
 
   <!-- 3. Статус (Enum Status) -->
   <div class="form-group">
-    <label for="status">Статус *</label>
+    <label for="status">Статус</label>
     <select id="status" formControlName="status">
       <option *ngFor="let st of statuses" [value]="st">{{ st }}</option>
     </select>
@@ -28,7 +28,7 @@
 
   <!-- 4. Приоритет (Enum Prior) -->
   <div class="form-group">
-    <label for="prior">Приоритет *</label>
+    <label for="prior">Приоритет</label>
     <select id="prior" formControlName="prior">
       <option *ngFor="let pr of priors" [value]="pr">{{ pr }}</option>
     </select>
@@ -42,7 +42,7 @@
 
   <!-- 6. Спринт -->
   <div class="form-group">
-    <label for="sprint">Спринт *</label>
+    <label for="sprint">Спринт</label>
     <input id="sprint" type="number" formControlName="sprint" min="1" />
   </div>
 
@@ -60,17 +60,8 @@
 
   <!-- 8. Автор задачи (Объект User, обязательное поле) -->
   <div class="form-group">
-    <label for="reporter">Автор *</label>
-    <select id="reporter" formControlName="reporter">
-      <option [ngValue]="null" disabled>Выберите автора</option>
-      <option *ngFor="let user of users" [ngValue]="user">
-        {{ user.name }}
-      </option>
-    </select>
-
-    <small class="error" *ngIf="taskForm.controls.reporter.touched && taskForm.controls.reporter.invalid">
-      Необходимо выбрать автора
-    </small>
+  <label>Автор</label>
+  <span class="reporter-name">{{ currentUser?.name }}</span>
   </div>
 
   <!-- 9. Метки (Labels) -->
