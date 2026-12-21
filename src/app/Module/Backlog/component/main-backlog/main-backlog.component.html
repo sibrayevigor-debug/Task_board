@@ -1,6 +1,7 @@
 <app-filter-component></app-filter-component>
 
-<div class="backlog-layout" *ngIf="!(isLoading$ | async); else spinnerTpl">
+<div class="backlog-layout">
+<ng-container *ngIf="!(isLoading$ | async); else spinnerTpl">
   <ul class="task-list">
     <li class="task-item" 
       *ngFor="let task of tasks$ | async"
@@ -9,14 +10,17 @@
       {{ task.name }}
     </li>
   </ul>
+</ng-container>
 
-  <div class="task-details-container">
+<ng-template #spinnerTpl>
+<app-loading-spiner-component></app-loading-spiner-component>
+</ng-template>
+
+<div class="task-details-container">
     <router-outlet></router-outlet>
   </div>
 </div>
 
 <app-addition-backlog></app-addition-backlog>
 
-<ng-template #spinnerTpl>
-<app-loading-spiner-component></app-loading-spiner-component>
-</ng-template>
+

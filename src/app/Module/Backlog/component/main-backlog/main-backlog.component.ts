@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 
@@ -10,7 +10,8 @@ import { selectFilteredTasks , loadindSpinerTasks} from '../../../../Store/task/
 @Component({
   selector: 'app-main-backlog',
   templateUrl: './main-backlog.component.html',
-  styleUrls: ['./main-backlog.component.css']
+  styleUrls: ['./main-backlog.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MainBacklogComponent implements OnInit {
 

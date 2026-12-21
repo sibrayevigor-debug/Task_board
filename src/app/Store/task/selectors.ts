@@ -62,12 +62,12 @@ export const selectTaskById = (id: string) =>
        //Проверка по исполнителю
        const matchAssignee =
        !filters.assigneeName ||
-       (tasks.assignee !== undefined) && tasks.assignee.name.toLocaleLowerCase().includes(assignee);
+       (tasks.assignee !== undefined) && tasks.assignee?.name.toLocaleLowerCase().includes(assignee);
 
        //Проверка по автору
        const matchReporter =
        !filters.reporterName ||
-       (tasks.reporter !== undefined) && tasks.reporter.name.toLocaleLowerCase().includes(reporter);
+       (tasks.reporter !== undefined) && tasks.reporter?.name.toLocaleLowerCase().includes(reporter);
 
        return (
         matcID &&
