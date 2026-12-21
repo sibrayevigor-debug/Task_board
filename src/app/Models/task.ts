@@ -1,5 +1,5 @@
 import {User} from './user'
-import { FormControl} from '@angular/forms';
+
 
 export enum Status {
   InProgress = 'IN_PROGRESS',
@@ -24,18 +24,6 @@ export interface Task {
   labels: string;
   sprint:number;
   prior: Prior; 
-}
-
-export interface TaskForm {
-  name: FormControl<string>;
-  description: FormControl<string>;
-  status: FormControl<Status>;
-  estimate: FormControl<number>;
-  assignee: FormControl<User | null>;
-  reporter: FormControl<User | null>;
-  labels: FormControl<string>;
-  sprint: FormControl<number>;
-  prior: FormControl<Prior>;
 }
 
 export interface TaskFilter {

@@ -1,8 +1,20 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges, Output, EventEmitter } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
 
-import { Task, TaskForm, Status, Prior } from '../../../../Models/task';
+import { Task, Status, Prior } from '../../../../Models/task';
 import { User } from '../../../../Models/user';
+
+export interface TaskForm {
+  name: FormControl<string>;
+  description: FormControl<string>;
+  status: FormControl<Status>;
+  estimate: FormControl<number>;
+  assignee: FormControl<User | null>;
+  reporter: FormControl<User | null>;
+  labels: FormControl<string>;
+  sprint: FormControl<number>;
+  prior: FormControl<Prior>;
+}
 
 @Component({
   selector: 'app-edit-backlog',

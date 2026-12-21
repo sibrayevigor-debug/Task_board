@@ -6,6 +6,7 @@
     <li class="task-item" 
       *ngFor="let task of tasks$ | async"
       [routerLink]="['/tasks', task.id]"
+      (dblclick)="onEditTask(task)"
       routerLinkActive="selected">
       {{ task.name }}
     </li>

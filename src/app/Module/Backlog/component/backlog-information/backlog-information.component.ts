@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
-import { EMPTY, Observable, switchMap } from 'rxjs';
+import { EMPTY, Observable, switchMap, map} from 'rxjs';
 
 import { Task } from '../../../../Models/task';
 import { User } from '../../../../Models/user';
@@ -16,6 +16,8 @@ import { selectAllUsers } from '../../../../Store/user/selectors';
 })
 export class BacklogInformationComponent {
    users$: Observable<User[]> = this.store.select(selectAllUsers);
+   isEditing$: Observable<boolean> = this.route.queryParamMap.pipe(
+   map(params => params.get('edit') === 'true'));
    task$: Observable<Task| undefined> = this.route.paramMap.pipe(switchMap(params => {
     const id = params.get('id');
     if (!id)  return EMPTY;
@@ -29,8 +31,9 @@ export class BacklogInformationComponent {
     private router: Router,
     private store: Store){}
 
-    onSaveTask(updatedTask: Task): void {
+  onSaveTask(updatedTask: Task): void {
     this.store.dispatch(putTask({ task: updatedTask }));
+    this.router.navigate([],{relativeTo: this.route, queryParams:{}})
   }
 
   onDeleteTask(id: string | number): void {
