@@ -6,9 +6,10 @@ import * as UserActions from '../Store/user/action';
 import { selectAllUsers, selectCurrentUser } from '../Store/user/selectors';
 import { User } from '../Models/user';
 
-const store = inject(Store);
+
 
 export const UsersResolver : ResolveFn< User[]> = () => {
+    const store = inject(Store);
     store.dispatch(UserActions.loadUsers());
 
     return store.select(selectAllUsers).pipe(
@@ -18,9 +19,10 @@ export const UsersResolver : ResolveFn< User[]> = () => {
 }
 
 export const AuthGuard : CanActivateFn = () => {
-     const router = inject(Router);
+    const store = inject(Store);
+    const router = inject(Router);
 
-     return store.select(selectCurrentUser).pipe(
+    return store.select(selectCurrentUser).pipe(
         take(1),
         map((user) => (user? true: router.createUrlTree(['/login'])))
      );
