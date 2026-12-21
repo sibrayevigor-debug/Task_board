@@ -51,7 +51,7 @@ export class AdditionBacklogComponent implements OnInit ,OnChanges {
     this.taskForm = this.fb.nonNullable.group({
       name: ['', [Validators.required, ]],
       description: [''],
-      status: [Status.InProgress, Validators.required], // по умолчанию 'IN_PROGRESS'
+      status: [Status.InProgress, Validators.required],
       estimate: [0, [Validators.required, Validators.min(0)]],
       assignee: this.fb.control<User | null>(null),
       reporter: this.fb.control<User | null>({ value: this.currentUser, disabled: true }),
@@ -75,8 +75,9 @@ export class AdditionBacklogComponent implements OnInit ,OnChanges {
     // Формируем объект задачи без поля id (Omit<Task, 'id'>) для отправки в сервис
     const newTask: Omit<Task, 'id'> = {
     ...raw,
+    status: Status.InProgress,
     assignee: raw.assignee ?? undefined,
-    reporter: raw.reporter ?? this.currentUser 
+    reporter: this.currentUser 
     };
 
    // Отправляем действия. 
@@ -84,6 +85,7 @@ export class AdditionBacklogComponent implements OnInit ,OnChanges {
 
     // Сбрасываем форму к начальным значениям
     this.taskForm.reset();
+    this.taskForm.controls.reporter.setValue(this.currentUser);
   }
 
   compareUsers(u1: User | null, u2: User | null): boolean {
