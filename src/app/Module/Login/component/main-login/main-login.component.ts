@@ -1,15 +1,9 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, FormControl} from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { User } from '../../../../Models/user';
 import * as UserActions from '../../../../Store/user/action';
 import { selectAllUsers, loadindSpinerUsers } from '../../../../Store/user/selectors';
-
-interface UserForm {
-  select: FormControl<User | null>;
-  create: FormControl<string>;
-}
 
 @Component({
   selector: 'app-main-login',
@@ -19,48 +13,16 @@ interface UserForm {
 
 
 export class MainLoginComponent {
-
-  
-
   user$ : Observable<User[]> = this.store.select(selectAllUsers);
   isLoading$: Observable<boolean> = this.store.select(loadindSpinerUsers);
-  userForm!: FormGroup<UserForm>;
 
-  constructor(
-  private fb: FormBuilder,
-  private store: Store,) {}
+  constructor(private store: Store) {}
 
-  selectedUserId: string | number | null = null;
-  newUserName: string = '';
-
-  ngOnInit(): void {
-    this.initForm();
+ onLogin(user: User): void {
+    this.store.dispatch(UserActions.selectUser({ id: user.id }));
   }
 
-  private initForm(): void {
-      this.userForm = this.fb.nonNullable.group({
-        select: this.fb.control<User | null>(null),
-        create: ['']
-      });
-    }
-
-
-
-  // -- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-  onLogin(): void {
-    const selectedUser = this.userForm.controls.select.value;
-    if (!selectedUser) return
-
-    this.store.dispatch(UserActions.selectUser({id: selectedUser.id}))
+  onCreate(name: string): void {
+    this.store.dispatch(UserActions.createUsers({ users: { name } }));
   }
-
-  onCreate() : void{
-    const  trimmedName = this.userForm.controls.create.value.trim();
-    if(!trimmedName) return;
-
-    this.store.dispatch(UserActions.createUsers({ users: { name: trimmedName } }));
-  this.newUserName = '';
-  }
-  // -- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
 }

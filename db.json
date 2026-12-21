@@ -39,11 +39,47 @@
       "sprint": 3,
       "prior": "MEDIUM",
       "id": "_rhCEVwR5WM"
+    },
+    {
+      "name": "x",
+      "description": "",
+      "status": "IN_PROGRESS",
+      "estimate": 0,
+      "assignee": {
+        "id": "1",
+        "name": "Алексей"
+      },
+      "reporter": {
+        "name": "sssss",
+        "id": "_pKUewOsbGE"
+      },
+      "labels": "",
+      "sprint": 1,
+      "prior": "MEDIUM",
+      "id": "r3SsSnjwZWc"
     }
   ],
   "users": [
-    { "id": "1", "name": "Алексей" },
-    { "id": "2", "name": "Мария" }
+    {
+      "id": "1",
+      "name": "Алексей"
+    },
+    {
+      "id": "2",
+      "name": "Мария"
+    },
+    {
+      "name": "sssss",
+      "id": "_pKUewOsbGE"
+    },
+    {
+      "name": "ssss",
+      "id": "RaaUAtqGRGk"
+    },
+    {
+      "name": "ssssssssss",
+      "id": "Ot08fD1k3BA"
+    }
   ],
   "$schema": "./node_modules/json-server/schema.json"
 }

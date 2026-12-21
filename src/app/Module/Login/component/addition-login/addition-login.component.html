@@ -1,0 +1,17 @@
+<form (ngSubmit)="onCreate()" class="form-group">
+  <label for="newUserName">Добавить нового пользователя:</label>
+  
+  <input
+    id="newUserName"
+    type="text"
+    [formControl]="createUserControl"
+    placeholder="Введите имя (например, Иван)"
+    [disabled]="!!isLoading" />
+
+  <button 
+    type="submit" 
+    class="btn-secondary" 
+    [disabled]="!createUserControl.value.trim() || isLoading">
+    Создать и войти
+  </button>
+</form>

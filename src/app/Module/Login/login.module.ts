@@ -7,6 +7,8 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MainLoginComponent } from './component/main-login/main-login.component';
 import { UsersResolver } from '../../Guard/user';
 import { SharedModule } from '../Shared/shared.module';
+import { AdditionLoginComponent } from './component/addition-login/addition-login.component';
+import { SelectLoginComponent } from './component/select-login/select-login.component';
 
 
 const routes: Routes = [
@@ -19,7 +21,9 @@ const routes: Routes = [
 
 @NgModule({
   declarations: [
-    MainLoginComponent
+    MainLoginComponent,
+    AdditionLoginComponent,
+    SelectLoginComponent
   ],
   imports: [
     CommonModule,
