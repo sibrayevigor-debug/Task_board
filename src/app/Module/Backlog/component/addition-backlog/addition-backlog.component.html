@@ -52,7 +52,7 @@
     <!-- Для привязки объектов (User или null) используется [ngValue] -->
     <select id="assignee" formControlName="assignee">
       <option [ngValue]="null">Не назначен</option>
-      <option *ngFor="let user of users" [ngValue]="user">
+      <option *ngFor="let user of users$ | async" [ngValue]="user">
         {{ user.name }}
       </option>
     </select>
@@ -63,7 +63,7 @@
     <label for="reporter">Автор *</label>
     <select id="reporter" formControlName="reporter">
       <option [ngValue]="null" disabled>Выберите автора</option>
-      <option *ngFor="let user of users" [ngValue]="user">
+      <option *ngFor="let user of users$ | async" [ngValue]="user">
         {{ user.name }}
       </option>
     </select>

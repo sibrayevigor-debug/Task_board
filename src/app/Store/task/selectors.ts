@@ -84,8 +84,6 @@ export const selectTaskById = (id: string) =>
       )
     }
   )
-
-  
 // Новый селектор для получения флага loading
   export const loadindSpinerTasks = createSelector(
       selectTasksState,

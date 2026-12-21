@@ -41,5 +41,9 @@
       "id": "_rhCEVwR5WM"
     }
   ],
+  "users": [
+    { "id": "1", "name": "Алексей" },
+    { "id": "2", "name": "Мария" }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

@@ -1,10 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
+import { take } from 'rxjs/operators';
 
 import { Task, TaskForm, Status, Prior} from '../../../../Models/task';
 import {User} from '../../../../Models/user';
 import { createTask } from '../../../../Store/task/actions';
+import { selectCurrentUser, selectAllUsers } from '../../../../Store/user/selectors';
 
 @Component({
   selector: 'app-addition-backlog',
@@ -16,7 +18,7 @@ export class AdditionBacklogComponent implements OnInit {
 
   statuses = Object.values(Status);
   priors = Object.values(Prior);
-  users: User[] = [];
+  users$ = this.store.select(selectAllUsers);
 
   constructor(
     private fb: FormBuilder,
@@ -53,10 +55,11 @@ export class AdditionBacklogComponent implements OnInit {
     const raw = this.taskForm.getRawValue();
 
     // Формируем объект задачи без поля id (Omit<Task, 'id'>) для отправки в сервис
+    this.store.select(selectCurrentUser).pipe(take(1)).subscribe((currentUser) =>{
     const newTask: Omit<Task, 'id'> = {
     ...raw,
     assignee: raw.assignee ?? undefined,
-    reporter: raw.reporter!
+    reporter: raw.reporter ?? currentUser
     };
 
    // Отправляем действие (Action) в Store. 
@@ -64,6 +67,7 @@ export class AdditionBacklogComponent implements OnInit {
 
     // Сбрасываем форму к начальным значениям
     this.taskForm.reset();
+  });
 
    }
 }

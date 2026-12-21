@@ -1,0 +1,45 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <h2>Вход в систему</h2>
+
+    <!-- Блок 1: Выбор существующего пользователя -->
+    <div class="form-group">
+      <label for="userSelect">Выберите пользователя</label>
+      <select id="userSelect" [(ngModel)]="selectedUserId">
+        <option [ngValue]="null" disabled>-- Выберите имя --</option>
+        <option *ngFor="let user of user$ | async" [ngValue]="user.id">
+         {{ user.name }}
+       </option>
+      </select>
+      <button 
+        type="button" 
+        class="btn-primary" 
+        (click)="onLogin()" 
+        [disabled]="!selectedUserId || (isLoading$ | async)">
+        Войти
+      </button>
+    </div>
+
+    <div class="divider">
+      <span>или</span>
+    </div>
+
+    <!-- Блок 2: Добавление нового пользователя -->
+    <div class="form-group">
+      <label for="newUserName">Добавить нового пользователя</label>
+      <input
+       id="newUserName"
+       type="text"
+       [(ngModel)]="newUserName"
+       placeholder="Введите имя (например, Иван)"
+      (keyup.enter)="onCreate()"/>
+<button 
+  type="button" 
+  class="btn-secondary" 
+  (click)="onCreate()" 
+  [disabled]="!newUserName.trim() || (isLoading$ | async)">
+  Создать и войти
+</button>
+    </div>
+  </div>
+</div>

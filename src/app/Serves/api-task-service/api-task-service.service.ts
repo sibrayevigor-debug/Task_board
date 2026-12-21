@@ -9,7 +9,7 @@ import {Task} from '../../Models/task'
 })
 
 
-export class ApiService {
+export class ApiTaskService {
 
   // Базовый URL Fake API (json-server)
  private readonly apiUrl = 'http://localhost:3000/tasks';

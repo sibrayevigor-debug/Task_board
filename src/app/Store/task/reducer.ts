@@ -32,7 +32,7 @@ export const initialState: TasksState = {
 
 // создаёт новое состояние на основе старого и пришедшего Action
 export const tasksReducer = createReducer( initialState,
-   // --- СОЗДАНИЕ ЗАДАЧИ ---
+   // --- ЗАГРУЗКА ЗАДАЧИ ---
 
    // Когда отправлено действие loadTasks: включаем индикатор загрузки и очищаем старые ошибки
   on(TaskActions.loadTasks, (state) => ({ ...state,loading: true,error: null

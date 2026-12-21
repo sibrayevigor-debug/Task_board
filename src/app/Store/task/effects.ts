@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
-import { ApiService } from '../../Serves/api-task-service/api-task-service.service';
+import {ApiTaskService } from '../../Serves/api-task-service/api-task-service.service';
 import * as TaskActions from './actions';
 
 @Injectable()
@@ -66,6 +66,6 @@ export class TasksEffects {
 
   constructor(
     private actions$: Actions, 
-    private apiService: ApiService 
+    private apiService: ApiTaskService 
   ) {}
 }

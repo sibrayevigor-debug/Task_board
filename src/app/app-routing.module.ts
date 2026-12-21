@@ -1,17 +1,24 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import {AuthGuard} from './Guard/user'
 
 const routes: Routes = [
-  { path: '', redirectTo: '', pathMatch: 'full' },
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  {
+    path: 'login',
+    loadChildren: () => import('./Module/Login/login.module').then(m => m.LoginModule)
+  },
   {
     path: 'tasks',
-    loadChildren: () => import('./Module/Backlog/backlog.module').then(m => m.BacklogModule)
+    loadChildren: () => import('./Module/Backlog/backlog.module').then(m => m.BacklogModule),
+    canActivate: [AuthGuard]
   },
   {
     path: 'board',
-    loadChildren: () => import('./Module/Board/board.module').then(m => m.BoardModule)
+    loadChildren: () => import('./Module/Board/board.module').then(m => m.BoardModule),
+    canActivate: [AuthGuard]
   },
-  { path: '**', redirectTo: '' }
+  { path: '**', redirectTo: 'login' }
 ];
 
 @NgModule({

@@ -3,7 +3,7 @@ export interface User{
     name: string;
 }
 
-export interface UserState {
+export interface UserFilter {
   users: User[];
   currentUser: User | null;
 }
