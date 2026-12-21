@@ -4,7 +4,7 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap, tap } from 'rxjs/operators';
 
-import { ApiUserService } from '../../Serves/api-user-service.service/api-user-service.service';
+import { ApiUserService } from '../../Serves/api-user-service/api-user-service.service';
 import * as UserActions from './action';
 
 @Injectable()
