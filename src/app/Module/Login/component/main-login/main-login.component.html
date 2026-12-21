@@ -1,23 +1,23 @@
 <div class="login-wrapper">
-  <div class="login-card">
+  <div class="login-card" [formGroup]="userForm">
     <h2>Вход в систему</h2>
 
     <!-- Блок 1: Выбор существующего пользователя -->
     <div class="form-group">
       <label for="userSelect">Выберите пользователя</label>
-      <select id="userSelect" [(ngModel)]="selectedUserId">
+      <select id="userSelect" formControlName="select">
         <option [ngValue]="null" disabled>-- Выберите имя --</option>
-        <option *ngFor="let user of user$ | async" [ngValue]="user.id">
+        <option *ngFor="let user of user$ | async" [ngValue]="user">
          {{ user.name }}
        </option>
       </select>
       <button 
-        type="button" 
-        class="btn-primary" 
-        (click)="onLogin()" 
-        [disabled]="!selectedUserId || (isLoading$ | async)">
-        Войти
-      </button>
+       type="button" 
+       class="btn-primary" 
+       (click)="onLogin()" 
+       [disabled]="!userForm.controls.select.value || (isLoading$ | async)">
+       Войти
+       </button>
     </div>
 
     <div class="divider">
@@ -30,14 +30,14 @@
       <input
        id="newUserName"
        type="text"
-       [(ngModel)]="newUserName"
+       formControlName="create"
        placeholder="Введите имя (например, Иван)"
       (keyup.enter)="onCreate()"/>
 <button 
   type="button" 
   class="btn-secondary" 
   (click)="onCreate()" 
-  [disabled]="!newUserName.trim() || (isLoading$ | async)">
+  [disabled]="!userForm.controls.create.value.trim() || (isLoading$ | async)">
   Создать и войти
 </button>
     </div>

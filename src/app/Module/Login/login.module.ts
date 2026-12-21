@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, Routes } from '@angular/router';
+import { ReactiveFormsModule } from '@angular/forms';
 
 import { MainLoginComponent } from './component/main-login/main-login.component';
 import { UsersResolver } from '../../Guard/user';
@@ -25,6 +26,7 @@ const routes: Routes = [
     FormsModule,
     SharedModule,
     RouterModule.forChild(routes),
+    ReactiveFormsModule,
   ],
   providers: [],
   bootstrap: []
