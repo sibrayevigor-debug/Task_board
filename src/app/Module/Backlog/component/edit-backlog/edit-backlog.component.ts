@@ -1,11 +1,8 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, Output, EventEmitter } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Store } from '@ngrx/store';
-
 
 import { Task, TaskForm, Status, Prior } from '../../../../Models/task';
 import { User } from '../../../../Models/user';
-import { putTask } from '../../../../Store/task/actions';
 
 @Component({
   selector: 'app-edit-backlog',
@@ -14,7 +11,8 @@ import { putTask } from '../../../../Store/task/actions';
 })
 export class EditBacklogComponent implements OnInit, OnChanges {
   @Input() task?: Task;
-  @Input() users: User[] = []; // список пользователей для селектов
+  @Input() users: User[] | null = []; 
+  @Output() edit = new EventEmitter<Task>()
 
   taskForm!: FormGroup<TaskForm>;
 
@@ -22,10 +20,7 @@ export class EditBacklogComponent implements OnInit, OnChanges {
   statuses = Object.values(Status);
   priors = Object.values(Prior);
 
-  constructor(
-    private fb: FormBuilder,
-    private store: Store
-  ) {};
+  constructor(private fb: FormBuilder,) {};
 
   ngOnInit(): void {
     this.initForm();
@@ -81,8 +76,11 @@ export class EditBacklogComponent implements OnInit, OnChanges {
       ...this.taskForm.getRawValue()
     } as Task;
 
-    // Отправляем действие (Action) в Store. 
-    this.store.dispatch(putTask({task :  editTask}));
+    // Отправляем действие. 
+    this.edit.emit(editTask)
+  }
 
+  compareUsers(u1: User | null, u2: User | null): boolean {
+  return u1 && u2 ? u1.id === u2.id : u1 === u2;
   }
 }

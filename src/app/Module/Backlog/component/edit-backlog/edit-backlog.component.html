@@ -47,11 +47,10 @@
     <input id="sprint" type="number" formControlName="sprint" min="1" />
   </div>
 
-  <!-- 7. Исполнитель (Объект User, необязательное поле) -->
+   <!-- 7. Исполнитель -->
   <div class="form-group">
     <label for="assignee">Исполнитель</label>
-    <!-- Для привязки объектов (User или null) используется [ngValue] -->
-    <select id="assignee" formControlName="assignee">
+    <select id="assignee" formControlName="assignee" [compareWith]="compareUsers">
       <option [ngValue]="null">Не назначен</option>
       <option *ngFor="let user of users" [ngValue]="user">
         {{ user.name }}
@@ -59,10 +58,10 @@
     </select>
   </div>
 
-  <!-- 8. Автор задачи (Объект User, обязательное поле) -->
+  <!-- 8. Автор задачи -->
   <div class="form-group">
     <label for="reporter">Автор *</label>
-    <select id="reporter" formControlName="reporter">
+    <select id="reporter" formControlName="reporter" [compareWith]="compareUsers">
       <option [ngValue]="null" disabled>Выберите автора</option>
       <option *ngFor="let user of users" [ngValue]="user">
         {{ user.name }}

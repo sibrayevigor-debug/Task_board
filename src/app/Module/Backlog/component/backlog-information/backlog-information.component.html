@@ -1,2 +1,18 @@
-<app-edit-backlog [task]="task"> </app-edit-backlog>
-<app-delet-backlog [id]="id"></app-delet-backlog>
+<ng-container *ngIf="task$ | async as task">
+  <!-- Отображение информации о задаче -->
+  <h2>{{ task.name }}</h2>
+  <p>{{ task.description }}</p>
+
+  <!-- Форма редактирования -->
+  <app-edit-backlog
+    [task]="task"
+    [users]="users$ | async"
+    (edit)="onSaveTask($event)">
+  </app-edit-backlog>
+
+  <!-- Кнопка удаления -->
+  <app-delet-backlog
+    [id]="task.id"
+    (delete)="onDeleteTask($event)">
+  </app-delet-backlog>
+</ng-container>

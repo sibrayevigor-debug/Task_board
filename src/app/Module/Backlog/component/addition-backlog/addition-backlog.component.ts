@@ -1,12 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Store } from '@ngrx/store';
-import { take } from 'rxjs/operators';
 
 import { Task, TaskForm, Status, Prior} from '../../../../Models/task';
 import {User} from '../../../../Models/user';
-import { createTask } from '../../../../Store/task/actions';
-import { selectCurrentUser, selectAllUsers } from '../../../../Store/user/selectors';
 
 @Component({
   selector: 'app-addition-backlog',
@@ -16,13 +12,15 @@ import { selectCurrentUser, selectAllUsers } from '../../../../Store/user/select
 export class AdditionBacklogComponent implements OnInit {
   taskForm!: FormGroup<TaskForm>;
 
-  statuses = Object.values(Status);
-  priors = Object.values(Prior);
-  users$ = this.store.select(selectAllUsers);
+  readonly statuses = Object.values(Status);
+  readonly priors = Object.values(Prior);
+
+  @Input() users: User[] | null = [];
+  @Input() currentUser: User | null = null;
+  @Output() create = new EventEmitter<Omit<Task, 'id'>>()
 
   constructor(
     private fb: FormBuilder,
-    private store: Store
   ) {};
 
   ngOnInit(): void {
@@ -55,19 +53,16 @@ export class AdditionBacklogComponent implements OnInit {
     const raw = this.taskForm.getRawValue();
 
     // Формируем объект задачи без поля id (Omit<Task, 'id'>) для отправки в сервис
-    this.store.select(selectCurrentUser).pipe(take(1)).subscribe((currentUser) =>{
     const newTask: Omit<Task, 'id'> = {
     ...raw,
     assignee: raw.assignee ?? undefined,
-    reporter: raw.reporter ?? currentUser
+    reporter: raw.reporter ?? this.currentUser 
     };
 
-   // Отправляем действие (Action) в Store. 
-    this.store.dispatch(createTask({ task: newTask }));
+   // Отправляем действия. 
+    this.create.emit(newTask);
 
     // Сбрасываем форму к начальным значениям
     this.taskForm.reset();
-  });
-
    }
 }

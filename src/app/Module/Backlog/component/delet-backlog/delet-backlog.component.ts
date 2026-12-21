@@ -1,7 +1,4 @@
-import { Component, Input } from '@angular/core';
-import { Router } from '@angular/router';
-import { Store } from '@ngrx/store';
-import { deletTask } from '../../../../Store/task/actions';
+import { Component, Input , Output, EventEmitter} from '@angular/core';
 
 @Component({
   selector: 'app-delet-backlog',
@@ -9,17 +6,13 @@ import { deletTask } from '../../../../Store/task/actions';
   styleUrls: ['./delet-backlog.component.css']
 })
 export class DeletBacklogComponent {
-@Input() id?: string | number;
 
-  constructor(
-    private store: Store,
-    private router: Router
-  ) {}
+@Input() id?: string | number;
+@Output() delete = new EventEmitter<string | number>()
 
    onDelete(): void {
     if (this.id === undefined || this.id === null) return;
 
-    this.store.dispatch(deletTask({id:this.id}));
-    this.router.navigate(['/tasks']);
+    this.delete.emit(this.id);
    }
 }

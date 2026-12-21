@@ -3,9 +3,10 @@ import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 
 import { Task } from '../../../../Models/task'; 
-import { loadTasks } from '../../../../Store/task/actions';
+import { User } from '../../../../Models/user';
+import { loadTasks , createTask } from '../../../../Store/task/actions';
 import { selectFilteredTasks , loadindSpinerTasks} from '../../../../Store/task/selectors';
-
+import { selectAllUsers , selectCurrentUser} from '../../../../Store/user/selectors';
 
 @Component({
   selector: 'app-main-backlog',
@@ -17,11 +18,17 @@ export class MainBacklogComponent implements OnInit {
 
   constructor(private store: Store) {}
 
-  tasks$ : Observable<Task[]> = this.store.select(selectFilteredTasks);
+  tasks$: Observable<Task[]> = this.store.select(selectFilteredTasks);
   isLoading$: Observable<boolean> = this.store.select(loadindSpinerTasks);
+  users$: Observable<User[]> = this.store.select(selectAllUsers);
+  currentUser$: Observable<User | null> = this.store.select(selectCurrentUser);
 
   ngOnInit(): void {
     this.store.dispatch(loadTasks());
+  }
+
+  onCreateTask(newTask: Omit<Task, 'id'>): void {
+    this.store.dispatch(createTask({ task: newTask }));
   }
 
 }

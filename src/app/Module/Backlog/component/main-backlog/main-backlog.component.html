@@ -21,6 +21,10 @@
   </div>
 </div>
 
-<app-addition-backlog></app-addition-backlog>
+<app-addition-backlog
+  [users]="users$ | async"
+  [currentUser]="currentUser$ | async"
+  (create)="onCreateTask($event)">
+</app-addition-backlog>
 
 
