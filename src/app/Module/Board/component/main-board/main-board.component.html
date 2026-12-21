@@ -1,2 +1,13 @@
 <h1>Board</h1>
-<app-companent-board></app-companent-board>
+<app-filter-component></app-filter-component>
+
+<app-companent-board
+  *ngIf="!(isLoading$ | async); else spinnerTpl"
+  [Items]="Items$ | async"
+  [inProgressTask]="inProgressTask$ | async"
+  [completedTask]="completedTask$ | async">
+</app-companent-board>
+
+<ng-template #spinnerTpl>
+  <app-loading-spiner-component></app-loading-spiner-component>
+</ng-template>

@@ -1,28 +1,24 @@
-<app-filter-component></app-filter-component>
 
-<div class="board-container" *ngIf="!(isLoading$ | async); else spinnerTpl">
-    <div class="board-column" *ngIf="(Items$ | async) as Items">
-        <div class="header">All ({{Items.length}})</div>
-        <div class="board-card" *ngFor="let item of Items">
-            {{ item.name }}
-        </div>
+<div class="board-container">
+  <div class="board-column" *ngIf="Items">
+    <div class="header">All ({{ Items.length }})</div>
+    <div class="board-card" *ngFor="let item of Items">
+      {{ item.name }}
     </div>
+  </div>
 
-    <div class="board-column" *ngIf="(inProgressTask$ | async) as inProgressToDoListItems">
-        <div class="header">{{status.InProgress}} ({{inProgressToDoListItems.length}})</div>
-        <div class="board-card warning" *ngFor="let item of inProgressToDoListItems">
-            {{ item.name }}
-        </div>
+  <div class="board-column" *ngIf="inProgressTask">
+    <div class="header">{{ status.InProgress }} ({{ inProgressTask.length }})</div>
+    <div class="board-card warning" *ngFor="let item of inProgressTask">
+      {{ item.name }}
     </div>
+  </div>
 
-    <div class="board-column" *ngIf="(completedTask$ | async) as completedToDoListItems">
-        <div class="header">{{status.Completed}} ({{completedToDoListItems.length}})</div>
-        <div class="board-card success" *ngFor="let item of completedToDoListItems">
-            {{ item.name }}
-        </div>
+  <div class="board-column" *ngIf="completedTask">
+    <div class="header">{{ status.Completed }} ({{ completedTask.length }})</div>
+    <div class="board-card success" *ngFor="let item of completedTask">
+      {{ item.name }}
     </div>
+  </div>
 </div>
 
-<ng-template #spinnerTpl>
-<app-loading-spiner-component></app-loading-spiner-component>
-</ng-template>
