@@ -1,12 +1,5 @@
 
 <div class="board-container">
-  <div class="board-column" *ngIf="Items">
-    <div class="header">All ({{ Items.length }})</div>
-    <div class="board-card" *ngFor="let item of Items">
-      {{ item.name }}
-    </div>
-  </div>
-
   <div class="board-column" *ngIf="inProgressTask">
     <div class="header">{{ status.InProgress }} ({{ inProgressTask.length }})</div>
     <div class="board-card warning" *ngFor="let item of inProgressTask">

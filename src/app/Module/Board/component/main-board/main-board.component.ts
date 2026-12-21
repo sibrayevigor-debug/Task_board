@@ -17,7 +17,6 @@ import {
   styleUrls: ['./main-board.component.css']
 })
 export class MainBoardComponent implements OnInit {
-  Items$: Observable<Task[]> = this.store.select(selectFilteredTasks);
   inProgressTask$: Observable<Task[]> = this.store.select(selectInProgressTasks);
   completedTask$: Observable<Task[]> = this.store.select(selectCompletedTasks);
   isLoading$: Observable<boolean> = this.store.select(loadindSpinerTasks);

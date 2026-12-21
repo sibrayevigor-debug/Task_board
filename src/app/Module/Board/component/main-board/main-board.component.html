@@ -3,7 +3,6 @@
 
 <app-companent-board
   *ngIf="!(isLoading$ | async); else spinnerTpl"
-  [Items]="Items$ | async"
   [inProgressTask]="inProgressTask$ | async"
   [completedTask]="completedTask$ | async">
 </app-companent-board>

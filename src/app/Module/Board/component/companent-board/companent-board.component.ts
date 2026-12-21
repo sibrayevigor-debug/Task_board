@@ -11,7 +11,6 @@ export class CompanentBoard  {
 
   readonly status = Status;
 
-  @Input() Items: Task[] | null = [];
   @Input() inProgressTask: Task[] | null = [];
   @Input() completedTask: Task[] | null = [];
 
