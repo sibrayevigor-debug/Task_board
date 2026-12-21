@@ -1,16 +1,19 @@
-<button
-      routerLink="/tasks" 
-      routerLinkActive="active"
-      class="button--navigat">
-      Backlog
-    </button>
+<nav *ngIf="currentUser$ | async as user" class="navbar">
+  <button
+    routerLink="/tasks"
+    routerLinkActive="active"
+    class="button--navigat">
+    Backlog
+  </button>
 
-  
-    <button 
-      routerLink="/board" 
-      routerLinkActive="active"
-      class="button--navigat">
-      Board
-    </button>
+  <button
+    routerLink="/board"
+    routerLinkActive="active"
+    class="button--navigat">
+    Board
+  </button>
+
+  <span class="current-user">Пользователь: {{ user.name }}</span>
+</nav>
 
 <router-outlet></router-outlet>
