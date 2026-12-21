@@ -1,7 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
-import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
+import { catchError, map, mergeMap, switchMap, tap} from 'rxjs/operators';
+
+import { ToastService } from '../../Serves/toast-service.service/toast-service.service'; 
 import {ApiTaskService } from '../../Serves/api-task-service/api-task-service.service';
 import * as TaskActions from './actions';
 
@@ -64,8 +66,46 @@ export class TasksEffects {
     )
   );
 
+  taskSuccessToast$ = createEffect(()=>
+  this.actions$.pipe(ofType(
+    TaskActions.createTaskSuccess,
+    TaskActions.deletTaskSuccess,
+    TaskActions.putTaskSuccess),
+  tap((action) =>{
+    switch (action.type){
+      case TaskActions.createTaskSuccess.type:
+        this.toastService.showToast('Задача успешно создана');
+        break;
+      case TaskActions.deletTaskSuccess.type:
+        this.toastService.showToast('Задача успешно удалена');
+        break;
+      case TaskActions.putTaskSuccess.type:
+        this.toastService.showToast('Задача успешно изменина')
+      }
+    } )
+   ),
+   {dispatch: false}
+  );
+
+  taskFailureToast$ = createEffect(() =>
+    this.actions$.pipe(ofType(
+      TaskActions.createTaskFailure,
+      TaskActions.deletTaskFailure,
+      TaskActions.loadTaskByIdFailure,
+      TaskActions.loadTasksFailure,
+      TaskActions.putTaskFailure),
+    tap(({ error }) => {
+      const massage = error?.message || 'Произошла ошибка при работе с задачами';
+      this.toastService.showToast(massage);
+    }
+    )),
+    {dispatch: false}
+  );
+  
+
   constructor(
     private actions$: Actions, 
-    private apiService: ApiTaskService 
+    private apiService: ApiTaskService,
+    private toastService:ToastService
   ) {}
 }

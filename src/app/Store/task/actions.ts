@@ -5,7 +5,7 @@ import { Task , TaskFilter } from '../../Models/task';
 
 // Событие запроса на загрузку всех задач с сервера
 export const loadTasks =createAction(
-  '[Backlog Page] Load Tasks'
+  '[Tasks API] Load Tasks'
 )
 
 // Событие успешной загрузки списка задач
@@ -24,7 +24,7 @@ export const loadTasksFailure= createAction(
 
 // Событие начала создания задачи (вызывается из компонента при отправке формы)
 export const createTask = createAction(
-  '[Backlog Page] Create Task', 
+  '[Tasks API] Create Task', 
   props<{ task: Omit<Task, 'id'> }>() 
 );
 
@@ -44,7 +44,7 @@ export const createTaskFailure = createAction(
 
 // Событие запроса конкретной задачи по ID
 export const loadTaskById = createAction(
-    '[Backlog Info Page] Load Task By Id',
+    '[Tasks API] Load Task By Id',
     props<{id: string | number}>()
 )
 
@@ -65,7 +65,7 @@ export const loadTaskByIdFailure = createAction(
 
 // Событие начала удаления задачи (вызывается из компонента при отправке формы)
 export const deletTask = createAction(
-  '[Backlog Page] Delet Task', 
+  '[Tasks API] Delet Task', 
   props<{id: string | number}>() 
 );
 
@@ -113,4 +113,5 @@ export const setTaskFilter = createAction(
 export const resetTaskFilter = createAction(
   '[Filter Component]  Reser Task Filter',
 );
+
 

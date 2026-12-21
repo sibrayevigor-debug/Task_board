@@ -97,7 +97,7 @@ export const tasksReducer = createReducer( initialState,
   })),
 
   // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
-   on(TaskActions.loadTasksFailure, (state, { error }) => ({...state, loading: false, error
+   on(TaskActions.deletTaskFailure, (state, { error }) => ({...state, loading: false, error
   })),
 
   // --- ИЗМЕНЕНИЯ ЗАДАЧИ ---
@@ -113,7 +113,7 @@ export const tasksReducer = createReducer( initialState,
   })),
 
   // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
-   on(TaskActions.loadTasksFailure, (state, { error }) => ({...state, loading: false, error
+   on(TaskActions.putTaskFailure, (state, { error }) => ({...state, loading: false, error
   })),
 
   // --- ПРИМЕНЕНИЕ ФИЛЬТРА ---

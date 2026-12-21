@@ -1,0 +1,9 @@
+<!-- Контейнер для всплывающих уведомлений -->
+<div class="toast-container">
+  <div 
+    *ngFor="let toast of toastService.toasts$ | async" 
+    class="toast-item"
+    (click)="toastService.remove(toast)">
+    {{ toast }}
+  </div>
+</div>
