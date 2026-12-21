@@ -31,6 +31,7 @@ export class EditBacklogComponent implements OnInit, OnChanges {
   // Списки значений из Enum для *ngFor в HTML
   statuses = Object.values(Status);
   priors = Object.values(Prior);
+  readonly Status = Status;
 
   constructor(private fb: FormBuilder,) {};
 
@@ -94,5 +95,12 @@ export class EditBacklogComponent implements OnInit, OnChanges {
 
   compareUsers(u1: User | null, u2: User | null): boolean {
   return u1 && u2 ? u1.id === u2.id : u1 === u2;
+  }
+
+  onStatusChange(event : Event): void{
+    const isChecked = (event.target as HTMLInputElement).checked;
+    this.taskForm.patchValue({
+      status: isChecked? Status.Completed: Status.InProgress
+    });
   }
 }
