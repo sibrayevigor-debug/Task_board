@@ -29,7 +29,7 @@ export class MainBoardComponent implements OnInit {
 
   constructor(private store: Store) { }
 
-   ngOnInit(): void {
+  ngOnInit(): void {
     // Загружаем актуальный список задач при открытии доски
     this.store.dispatch(loadTasks())
   }

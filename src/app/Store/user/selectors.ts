@@ -10,11 +10,13 @@ export const selectAllUsers = createSelector(
   (state) => state.users
 );
 
+// Получаем текущего (выбранного) пользователя
 export const selectCurrentUser = createSelector(
    selectUsersState,
    (state) => state.currentUser
 );
 
+// Получаем статус загрузки (для отображения спиннера)
 export const loadindSpinerUsers  = createSelector(
     selectUsersState,
     (state) =>state.loading

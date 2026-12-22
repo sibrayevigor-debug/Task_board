@@ -1,4 +1,4 @@
-<div class="calendar-page">
+<div class="calendar-page" *ngIf="{ meetings: userMeetings$ | async } as data">
   <div class="calendar">
     <div class="calendar-header">
       <button type="button" (click)="changeMouth(-1)">←</button>
@@ -17,13 +17,20 @@
         [class.selected]="isSelect(day)"
         (click)="selectDate(day)"
         [routerLink]="day ? ['/calendar', formatData(day)] : null">
-        {{ day ? day.getDate() : '' }}
+        
+        <div>{{ day ? day.getDate() : '' }}</div>
+
+        <div class="day-meetings" *ngIf="day">
+          <div class="meeting-badge" *ngFor="let m of getMeetingsForDay(day, data.meetings)">
+            {{ m.name }}
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Сюда загрузится InformationCalendarComponent при клике на день -->
   <div class="day-details">
     <router-outlet></router-outlet>
   </div>
 </div>
+

@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { Task , TaskFilter, Status } from '../../Models/task';
+import { Task , TaskFilter} from '../../Models/task';
 
 // --- ЗАГРУЗКА ВСЕХ ЗАДАЧ ---
 

@@ -5,8 +5,8 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { StoreModule } from '@ngrx/store';
 import { EffectsModule } from '@ngrx/effects';
 
-import { tasksReducer } from '../../Store/task/reducer';
-import { TasksEffects } from '../../Store/task/effects';
+import { meetingsReducer } from '../../Store/meeting/reducer'; 
+import { MeetingEffects } from '../../Store/meeting/effects'; 
 
 import {MainCalendarComponent} from './component/main-calendar/main-calendar.component'
 import {InformationCalendarComponent} from './component/information-calendar/information-calendar.component'
@@ -34,8 +34,8 @@ const routes: Routes = [
     ReactiveFormsModule,
     SharedModule,
     RouterModule.forChild(routes),
-    StoreModule.forFeature('tasks', tasksReducer),
-    EffectsModule.forFeature([TasksEffects])
+    StoreModule.forFeature('meetings', meetingsReducer),
+    EffectsModule.forFeature([MeetingEffects])
 
   ],
   providers: [],

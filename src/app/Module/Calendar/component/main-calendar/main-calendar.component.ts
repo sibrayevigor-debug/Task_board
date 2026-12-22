@@ -1,4 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
+import { Meeting } from '../../../../Models/meeting';
+import { loadMeetings } from '../../../../Store/meeting/action';
+import { selectCurrentUserMeetings } from '../../../../Store/meeting/selector';
 
 @Component({
   selector: 'app-main-calendar',
@@ -7,10 +12,15 @@ import { Component, OnInit } from '@angular/core';
 })
 export class MainCalendarComponent implements OnInit{
 
+  // Поток митингов текущего пользователя
+  userMeetings$: Observable<Meeting[]> = this.store.select(selectCurrentUserMeetings);
+
   currentData = new Date();
   selectData: Date | null = null;
   days: (Date | null)[] = [];
   weekDays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+
+  constructor(private store: Store) { }
 
   ngOnInit(): void {
     this.buildCalendare();
@@ -62,6 +72,12 @@ export class MainCalendarComponent implements OnInit{
     const offset = data.getTimezoneOffset();
     const localDate = new Date(data.getTime() - offset * 60 * 1000);
     return localDate.toISOString().split('T')[0]
+  }
+
+  getMeetingsForDay(day: Date| null, meeting : Meeting[] | null){
+    if (!day || !meeting) return[]
+    const daraStr = this.formatData(day);
+    return meeting.filter(m => m.date === daraStr)
   }
 
   
