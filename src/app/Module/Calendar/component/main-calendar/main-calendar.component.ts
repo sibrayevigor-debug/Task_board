@@ -57,4 +57,12 @@ export class MainCalendarComponent implements OnInit{
     if(!day) return false;
     return day.toDateString() === new Date().toDateString();
   }
+
+  formatData(data :Date){
+    const offset = data.getTimezoneOffset();
+    const localDate = new Date(data.getTime() - offset * 60 * 1000);
+    return localDate.toISOString().split('T')[0]
+  }
+
+  
 }

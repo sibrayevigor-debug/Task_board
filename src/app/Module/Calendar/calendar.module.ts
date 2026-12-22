@@ -9,6 +9,7 @@ import { tasksReducer } from '../../Store/task/reducer';
 import { TasksEffects } from '../../Store/task/effects';
 
 import {MainCalendarComponent} from './component/main-calendar/main-calendar.component'
+import {InformationCalendarComponent} from './component/information-calendar/information-calendar.component'
 
 import { SharedModule } from '../Shared/shared.module';
 
@@ -16,8 +17,13 @@ const routes: Routes = [
   {
     path: '',
     component: MainCalendarComponent, 
+    children: [
+      { path: ':date', component: InformationCalendarComponent }
+    ]
   }
 ];
+
+
 
 @NgModule({
   declarations: [
