@@ -1,1 +1,21 @@
-<p>main-calendar works!</p>
+<div class="calendar">
+  <div class="calendar-header">
+    <button type="button" (click)="changeMouth(-1)">←</button>
+    <span class="month-title">{{ currentData | date:'LLLL yyyy' }}</span>
+    <button type="button" (click)="changeMouth(1)">→</button>
+  </div>
+
+  <div class="calendar-grid">
+    <div class="weekday" *ngFor="let w of weekDays">{{ w }}</div>
+
+    <div
+      class="day"
+      *ngFor="let day of days"
+      [class.empty]="!day"
+      [class.today]="isToday(day)"
+      [class.selected]="isSelect(day)"
+      (click)="selectDate(day)">
+      {{ day ? day.getDate() : '' }}
+    </div>
+  </div>
+</div>
