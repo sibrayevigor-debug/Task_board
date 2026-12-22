@@ -18,6 +18,11 @@ const routes: Routes = [
     loadChildren: () => import('./Module/Board/board.module').then(m => m.BoardModule),
     canActivate: [AuthGuard]
   },
+  {
+    path: 'calendar',
+    loadChildren: () => import('./Module/Calendar/calendar.module').then(m => m.CalendarModule),
+    canActivate: [AuthGuard]
+  },
   { path: '**', redirectTo: 'login' }
 ];
 
