@@ -12,6 +12,9 @@ import {MainCalendarComponent} from './component/main-calendar/main-calendar.com
 import {InformationCalendarComponent} from './component/information-calendar/information-calendar.component'
 
 import { SharedModule } from '../Shared/shared.module';
+import { CreateCalendarComponent } from './component/create-calendar/create-calendar.component';
+import { DeletCalendarComponent } from './component/delet-calendar/delet-calendar.component';
+import { EditCalendarComponent } from './component/edit-calendar/edit-calendar.component';
 
 const routes: Routes = [
   {
@@ -28,7 +31,10 @@ const routes: Routes = [
 @NgModule({
   declarations: [
     MainCalendarComponent,
-    InformationCalendarComponent
+    InformationCalendarComponent,
+    CreateCalendarComponent,
+    DeletCalendarComponent,
+    EditCalendarComponent
   ],
   imports: [
     CommonModule,
