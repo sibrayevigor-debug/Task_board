@@ -27,7 +27,8 @@ const routes: Routes = [
 
 @NgModule({
   declarations: [
-    MainCalendarComponent
+    MainCalendarComponent,
+    InformationCalendarComponent
   ],
   imports: [
     CommonModule,

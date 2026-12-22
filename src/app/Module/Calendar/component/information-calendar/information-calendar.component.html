@@ -1,1 +1,18 @@
-<p>information-calendar works!</p>
+<div class="meetings-container" *ngIf="meeting$ | async as meetings">
+  <h3>Запланированные митинги ({{ meetings.length }})</h3>
+
+  <!-- Если на этот день встреч нет -->
+  <p *ngIf="meetings.length === 0" class="empty-text">
+    На выбранную дату митингов нет.
+  </p>
+
+  <!-- Список карточек митингов -->
+  <div class="meeting-card" *ngFor="let m of meetings">
+    <div class="meeting-info">
+      <strong>{{ m.name }}</strong>
+      <p *ngIf="m.description">{{ m.description }}</p>
+      <small>ID участников: {{ m.userIds.join(', ') }}</small>
+    </div>
+
+  </div>
+</div>
