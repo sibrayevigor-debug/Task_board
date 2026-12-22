@@ -1,0 +1,22 @@
+<div>
+    <h2>{{ task.name }}</h2>
+    <p>{{ task.description }}</p>
+    <!-- Статус (Enum Status) -->
+    <div class="form-group">
+        <label for="status">
+            <input
+                type="checkbox"
+                id="status"
+                [checked]="task.status === Status.Completed"
+                (change)="onStatusChange($event)"/>
+            Выполнено
+        </label>
+    </div>
+    <p><strong>Приоритет:</strong> {{ task.prior }}</p>
+    <p><strong>Оценка:</strong> {{ task.estimate }}</p>
+    <p><strong>Спринт:</strong> {{ task.sprint }}</p>
+    <p><strong>Исполнитель:</strong> {{ task.assignee?.name || 'Не назначен' }}</p>
+    <p><strong>Автор:</strong> {{ task.reporter?.name }}</p>
+    <p><strong>Метки:</strong> {{ task.labels }}</p>
+</div>
+

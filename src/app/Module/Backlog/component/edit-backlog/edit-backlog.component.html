@@ -21,15 +21,15 @@
 
   <!-- Статус (Enum Status) -->
   <div class="form-group">
-  <label for="status">
+    <label for="status">
     <input
       type="checkbox"
       id="status"
       [checked]="taskForm.controls.status.value === Status.Completed"
       (change)="onStatusChange($event)"/>
     Выполнено
-  </label>
-</div>
+    </label>
+  </div>
 
   <!-- Приоритет (Enum Prior) -->
   <div class="form-group">

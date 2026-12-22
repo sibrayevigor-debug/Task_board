@@ -1,28 +1,43 @@
 <ng-container *ngIf="task$ | async as task">
-  <!-- Режим просмотра (одинарный клик) -->
-  <div *ngIf="!(canEditReporter$ | async); else editTpl">
-    <h2>{{ task.name }}</h2>
-    <p>{{ task.description }}</p>
-    <p><strong>Статус:</strong> {{ task.status }}</p>
-    <p><strong>Приоритет:</strong> {{ task.prior }}</p>
-    <p><strong>Оценка:</strong> {{ task.estimate }}</p>
-    <p><strong>Спринт:</strong> {{ task.sprint }}</p>
-    <p><strong>Исполнитель:</strong> {{ task.assignee?.name || 'Не назначен' }}</p>
-    <p><strong>Автор:</strong> {{ task.reporter?.name }}</p>
-    <p><strong>Метки:</strong> {{ task.labels }}</p>
-  </div>
 
-  <!-- Режим редактирования (двойной клик) -->
-  <ng-template #editTpl>
+  <!-- Полное редактирование (автор + ?edit=true) -->
+  <ng-container *ngIf="canEditReporter$ | async; else checkAssigneeTpl">
     <app-edit-backlog
       [task]="task"
       [users]="users$ | async"
       (edit)="onSaveTask($event)">
     </app-edit-backlog>
+  </ng-container>
+
+  <!-- Редактирование статуса (исполнитель + ?edit=true) -->
+  <ng-template #checkAssigneeTpl>
+    <ng-container *ngIf="canEditAssignee$ | async; else viewTpl">
+      <app-update-status-backlog
+        [task]="task"
+        (updateStatus)="onUpdateStatus($event)">
+      </app-update-status-backlog>
+    </ng-container>
   </ng-template>
 
+  <!-- Обычный просмотр -->
+  <ng-template #viewTpl>
+    <div>
+      <h2>{{ task.name }}</h2>
+      <p>{{ task.description }}</p>
+      <p><strong>Статус:</strong> {{ task.status }}</p>
+      <p><strong>Приоритет:</strong> {{ task.prior }}</p>
+      <p><strong>Оценка:</strong> {{ task.estimate }}</p>
+      <p><strong>Спринт:</strong> {{ task.sprint }}</p>
+      <p><strong>Исполнитель:</strong> {{ task.assignee?.name || 'Не назначен' }}</p>
+      <p><strong>Автор:</strong> {{ task.reporter?.name }}</p>
+      <p><strong>Метки:</strong> {{ task.labels }}</p>
+    </div>
+  </ng-template>
+
+  <!-- Удаление задачи (только для автора) -->
   <app-delet-backlog
   *ngIf="isReporter$ | async"
   [id]="task.id"
   (delete)="onDeleteTask($event)">
-</app-delet-backlog>
+  </app-delet-backlog>
+</ng-container>
