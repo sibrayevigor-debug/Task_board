@@ -15,6 +15,7 @@ import { SharedModule } from '../Shared/shared.module';
 import { CreateCalendarComponent } from './component/create-calendar/create-calendar.component';
 import { DeletCalendarComponent } from './component/delet-calendar/delet-calendar.component';
 import { EditCalendarComponent } from './component/edit-calendar/edit-calendar.component';
+import { GridCalendarComponent } from './component/grid-calendar/grid-calendar.component';
 
 const routes: Routes = [
   {
@@ -34,7 +35,8 @@ const routes: Routes = [
     InformationCalendarComponent,
     CreateCalendarComponent,
     DeletCalendarComponent,
-    EditCalendarComponent
+    EditCalendarComponent,
+    GridCalendarComponent
   ],
   imports: [
     CommonModule,
