@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-import {Task} from '../../Models/task'
+import {Task , Status} from '../../Models/task'
 
 @Injectable({
   providedIn: 'root'
@@ -36,10 +36,13 @@ export class ApiTaskService {
       return this.http.delete<void>(`${this.apiUrl}/${id}`)
   }
 
+  // PATCH: изменение задачи
+  patchItem(id: string | number, status: Status):  Observable<void>{
+      return this.http.patch<void>(`${this.apiUrl}/${id}`, { status })
+  }
+
   // PUT: полное обновление задачи
   putItem(task: Task): Observable<Task>{
     return this.http.put<Task>(`${this.apiUrl}/${task.id}`, task)
   }
-
-
 }

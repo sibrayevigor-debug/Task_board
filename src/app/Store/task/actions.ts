@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { Task , TaskFilter } from '../../Models/task';
+import { Task , TaskFilter, Status } from '../../Models/task';
 
 // --- ЗАГРУЗКА ВСЕХ ЗАДАЧ ---
 
@@ -85,7 +85,7 @@ export const deletTaskFailure = createAction(
 
 // Событие начала изменения задачи (вызывается из компонента при отправке формы)
 export const putTask = createAction(
-  '[Backlog Page] Put Task', 
+  '[Tasks API] Put Task', 
   props<{ task: Task}>() 
 );
 
@@ -98,6 +98,26 @@ export const putTaskSuccess = createAction(
 // Событие ошибки (вызывается из Effect, если сервер вернул ошибку)
 export const putTaskFailure = createAction(
   '[Tasks API] Put Task Failure',
+  props<{ error: any }>() 
+);
+
+// --- ИЗМЕНЕНИЕ ЗАДАЧИ ---
+
+// Событие начала изменения задачи (вызывается из компонента при отправке формы)
+export const patchTask = createAction(
+  '[Tasks API] PATCH Task', 
+  props<{ task: Task }>() 
+);
+
+// Событие успешного изменения 
+export const patchTaskSuccess = createAction(
+  '[Tasks API] PATCH Task Success',
+  props<{ task: Task }>() 
+);
+
+// Событие ошибки (вызывается из Effect, если сервер вернул ошибку)
+export const patchTaskFailure = createAction(
+  '[Tasks API] PATCH Task Failure',
   props<{ error: any }>() 
 );
 

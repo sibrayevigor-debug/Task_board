@@ -100,7 +100,7 @@ export const tasksReducer = createReducer( initialState,
    on(TaskActions.deletTaskFailure, (state, { error }) => ({...state, loading: false, error
   })),
 
-  // --- ИЗМЕНЕНИЯ ЗАДАЧИ ---
+  // --- ПОЛНОЕ ИЗМЕНЕНИЯ ЗАДАЧИ ---
 
   // Когда отправлено действие putTask: включаем индикатор загрузки и очищаем старые ошибки
   on(TaskActions.putTask, (state) => ({ ...state,loading: true,error: null
@@ -114,6 +114,22 @@ export const tasksReducer = createReducer( initialState,
 
   // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
    on(TaskActions.putTaskFailure, (state, { error }) => ({...state, loading: false, error
+  })),
+
+  // --- ИЗМЕНЕНИЕ ЗАДАЧИ ---
+
+  // Когда отправлено действие patchTask: включаем индикатор загрузки и очищаем старые ошибки
+  on(TaskActions.patchTask, (state) => ({ ...state,loading: true,error: null
+  })),
+
+  // Когда задача успешно изменина
+  on(TaskActions.patchTaskSuccess,  (state, { task }) => ({...state,  
+    tasks : state.tasks.map(t =>  String(t.id) === String(task.id)? task : t),
+    loading: false 
+  })),
+
+  // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
+   on(TaskActions.patchTaskFailure, (state, { error }) => ({...state, loading: false, error
   })),
 
   // --- ПРИМЕНЕНИЕ ФИЛЬТРА ---

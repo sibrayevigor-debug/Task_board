@@ -4,7 +4,8 @@
 <app-companent-board
   *ngIf="!(isLoading$ | async); else spinnerTpl"
   [inProgressTask]="inProgressTask$ | async"
-  [completedTask]="completedTask$ | async">
+  [completedTask]="completedTask$ | async"
+  (update)="onDrop($event)">
 </app-companent-board>
 
 <ng-template #spinnerTpl>

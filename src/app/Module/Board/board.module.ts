@@ -4,6 +4,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
 import { StoreModule } from '@ngrx/store';
 import { EffectsModule } from '@ngrx/effects';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 
 import { tasksReducer } from '../../Store/task/reducer';
 import { TasksEffects } from '../../Store/task/effects';
@@ -22,7 +23,8 @@ const routes: Routes = [
 @NgModule({
   declarations: [
     MainBoardComponent,
-    CompanentBoard
+    CompanentBoard,
+    DragDropModule 
   ],
   imports: [
     CommonModule,

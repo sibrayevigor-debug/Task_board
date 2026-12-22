@@ -9,6 +9,8 @@ import * as TaskActions from './actions';
 
 @Injectable()
 export class TasksEffects {
+
+  // --- СОЗДАНИЕ ЗАДАЧИ ---
   // Эффект слушает поток всех действий (actions$) в приложении
   createTask$ = createEffect(() =>
     this.actions$.pipe(ofType(TaskActions.createTask),
@@ -23,6 +25,7 @@ export class TasksEffects {
     )
   );
 
+  // --- ЗАПРОС ЗАДАЧИ ---
   loadTaskByIdTask$ = createEffect(() =>
     this.actions$.pipe(ofType(TaskActions.loadTaskById),
       // switchMap отменит предыдущий запрос, если пользователь быстро кликает по разным задачам
@@ -36,6 +39,7 @@ export class TasksEffects {
     )
   );
 
+  // --- ЗАГРУЗКА ВСЕХ ЗАДАЧ ---
   loadTasks$ = createEffect(()=>
     this.actions$.pipe(ofType(TaskActions.loadTasks),
       switchMap(() => this.apiService.getItems().pipe(
@@ -46,6 +50,7 @@ export class TasksEffects {
     )
   );
 
+  // --- УДАЛЕНИЕ ЗАДАЧИ ---
   deleteTasks$ = createEffect(()=>
     this.actions$.pipe(ofType(TaskActions.deletTask),
       mergeMap(({ id }) => this.apiService.deletItem(id).pipe(
@@ -56,6 +61,7 @@ export class TasksEffects {
     )
   );
 
+  // --- ПОЛНОЕ ИЗМЕНЕНИЕ ЗАДАЧИ ---
   putTasks$ = createEffect(()=>
     this.actions$.pipe(ofType(TaskActions.putTask),
       mergeMap(({task }) => this.apiService.putItem(task).pipe(
@@ -66,11 +72,25 @@ export class TasksEffects {
     )
   );
 
+  // --- ИЗМЕНЕНИЕ ЗАДАЧИ ---
+  patchTasks$ = createEffect(()=>
+    this.actions$.pipe(ofType(TaskActions.patchTask),
+       mergeMap(({task}) => this.apiService.patchItem(task.id, task.status).pipe(
+        map(() => TaskActions.patchTaskSuccess({task})),
+        catchError((error) => of(TaskActions.patchTaskFailure({error})))
+        )
+      )
+    )
+  );
+
+  // --- УВЕДОМЛЕНИЯ (TOASTS) ОБ УСПЕШНЫХ ОПЕРАЦИЯХ ---
   taskSuccessToast$ = createEffect(()=>
   this.actions$.pipe(ofType(
     TaskActions.createTaskSuccess,
     TaskActions.deletTaskSuccess,
-    TaskActions.putTaskSuccess),
+    TaskActions.putTaskSuccess,
+    TaskActions.patchTaskSuccess
+  ),
   tap((action) =>{
     switch (action.type){
       case TaskActions.createTaskSuccess.type:
@@ -81,19 +101,26 @@ export class TasksEffects {
         break;
       case TaskActions.putTaskSuccess.type:
         this.toastService.showToast('Задача успешно изменина')
+        break;
+      case TaskActions.patchTaskSuccess.type:
+        this.toastService.showToast('Статус адачи был успешно изменин')
+        break;
       }
     } )
    ),
    {dispatch: false}
   );
 
+  // --- УВЕДОМЛЕНИЯ (TOASTS) ОБ ОШИБКАХ ---
   taskFailureToast$ = createEffect(() =>
     this.actions$.pipe(ofType(
       TaskActions.createTaskFailure,
       TaskActions.deletTaskFailure,
       TaskActions.loadTaskByIdFailure,
       TaskActions.loadTasksFailure,
-      TaskActions.putTaskFailure),
+      TaskActions.putTaskFailure,
+      TaskActions.patchTaskFailure
+    ),
     tap(({ error }) => {
       const massage = error?.message || 'Произошла ошибка при работе с задачами';
       this.toastService.showToast(massage);
