@@ -24,6 +24,7 @@ export class MainCalendarComponent implements OnInit{
 
   ngOnInit(): void {
     this.buildCalendare();
+    this.store.dispatch(loadMeetings());
   }
 
   buildCalendare() : void{
