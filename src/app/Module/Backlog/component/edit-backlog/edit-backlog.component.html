@@ -64,17 +64,8 @@
 
   <!-- Автор задачи -->
   <div class="form-group">
-    <label for="reporter">Автор</label>
-    <select id="reporter" formControlName="reporter" [compareWith]="compareUsers">
-      <option [ngValue]="null" disabled>Выберите автора</option>
-      <option *ngFor="let user of users" [ngValue]="user">
-        {{ user.name }}
-      </option>
-    </select>
-
-    <small class="error" *ngIf="taskForm.controls.reporter.touched && taskForm.controls.reporter.invalid">
-      Необходимо выбрать автора
-    </small>
+    <label>Автор</label>
+    <span class="reporter-name">{{ task?.reporter?.name }}</span>
   </div>
 
   <!-- Метки (Labels) -->

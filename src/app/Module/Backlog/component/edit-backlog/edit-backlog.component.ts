@@ -56,7 +56,7 @@ export class EditBacklogComponent implements OnInit, OnChanges {
       status: [Status.InProgress, Validators.required],
       estimate: [0, [Validators.required, Validators.min(0)]],
       assignee: this.fb.control<User | null>(null),
-      reporter: this.fb.control<User | null>(null, /*Validators.required*/ ),
+      reporter: this.fb.control<User | null>({  value: null,disabled: true }),
       labels: [''],
       sprint: [1, [Validators.required, Validators.min(1)]],
       prior: [Prior.Medium, Validators.required]

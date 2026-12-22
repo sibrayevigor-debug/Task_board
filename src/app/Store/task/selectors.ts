@@ -1,6 +1,7 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 import { Status } from '../../Models/task';
 import { TasksState } from './reducer';
+import { selectCurrentUser } from '../user/selectors';
 
 // Получаем весь срез состояния 'tasks' 
 export const selectTasksState = createFeatureSelector<TasksState>('tasks');
@@ -11,9 +12,8 @@ export const selectAllTasks = createSelector(
   (state) => state.tasks
 );
 
-// находит конкретную задачу по её ID
-export const selectTaskById = (id: string) =>
-  createSelector(
+  // находит конкретную задачу по её ID
+  export const selectTaskById = (id: string) => createSelector(
     selectAllTasks,
     (tasks) => tasks.find((task) => String(task.id) === String(id))
   );
@@ -22,6 +22,12 @@ export const selectTaskById = (id: string) =>
   export const selectTaskFilter = createSelector(
     selectTasksState,
     (state) => state.filter
+  )
+
+  // Селектор для получения флага loading
+  export const loadindSpinerTasks = createSelector(
+      selectTasksState,
+      (state: TasksState) => state.loading
   )
 
   // Получаем задачи, отфильтрованные по всем активным полям из Store
@@ -84,21 +90,29 @@ export const selectTaskById = (id: string) =>
       )
     }
   )
-// Новый селектор для получения флага loading
-  export const loadindSpinerTasks = createSelector(
-      selectTasksState,
-      (state: TasksState) => state.loading
-  )
+
+  // Получаем задачи, отфильтрованные по CurrentUser
+  export const selectCurrentUserTasks = createSelector(
+    selectFilteredTasks,
+    selectCurrentUser,
+    (tasks, currentUser) => {
+      if (!currentUser) return [];
+      return tasks.filter((tasks) => 
+        String(tasks.assignee?.id) === String(currentUser.id) ||
+        String(tasks.reporter?.id) === String(currentUser.id)
+    )
+    }
+  );
 
   // находит конкретную задачу по её состаянию(InProgress)
-export const selectInProgressTasks = createSelector(
-    selectFilteredTasks,
+  export const selectInProgressTasks = createSelector(
+    selectCurrentUserTasks,
     (tasks) => tasks.filter((task) => task.status === Status.InProgress)
   );
 
-// находит конкретную задачу по её состаянию(Completed)
-export const selectCompletedTasks = createSelector(
-    selectFilteredTasks,
+  // находит конкретную задачу по её состаянию(Completed)
+  export const selectCompletedTasks = createSelector(
+    selectCurrentUserTasks,
     (tasks) => tasks.filter((task) => task.status === Status.Completed)
   );
 

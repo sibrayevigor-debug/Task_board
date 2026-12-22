@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
-import { EMPTY, Observable, switchMap, map} from 'rxjs';
+import {combineLatest, EMPTY, Observable, switchMap, map} from 'rxjs';
 
 import { Task } from '../../../../Models/task';
 import { User } from '../../../../Models/user';
 import { loadTaskById, putTask, deletTask } from '../../../../Store/task/actions';
 import { selectTaskById } from '../../../../Store/task/selectors';
-import { selectAllUsers } from '../../../../Store/user/selectors';
+import { selectAllUsers, selectCurrentUser } from '../../../../Store/user/selectors';
 
 @Component({
   selector: 'app-backlog-information',
@@ -15,31 +15,54 @@ import { selectAllUsers } from '../../../../Store/user/selectors';
   styleUrls: ['./backlog-information.component.css']
 })
 export class BacklogInformationComponent {
+  // Поток со списком всех пользователей из NgRx Store
    users$: Observable<User[]> = this.store.select(selectAllUsers);
+
+   // Поток с текущим авторизованным пользователем
+   currentUser$: Observable<User | null> = this.store.select(selectCurrentUser);
+
+   // Определяем, включён ли режим редактирования по query-параметру ?edit=true в URL
    isEditing$: Observable<boolean> = this.route.queryParamMap.pipe(
    map(params => params.get('edit') === 'true'));
+
+   // Получаем id задачи из параметров маршрута, запрашиваем её в Store и подписываемся на выборку по id
    task$: Observable<Task| undefined> = this.route.paramMap.pipe(switchMap(params => {
     const id = params.get('id');
     if (!id)  return EMPTY;
     this.store.dispatch(loadTaskById({id}));
     return this.store.select(selectTaskById(id));
    })
-  );
+   );
+   // Вычисляем, может ли текущий пользователь редактировать задачу:
+   // нужен авторизованный пользователь, активный режим edit=true и загруженная задача
+   canEdit$:Observable<boolean> = combineLatest([
+    this.currentUser$,
+    this.isEditing$,
+    this.task$]).pipe(
+      map(([currentUser, isEditing, task]) =>{
+        if (!currentUser || !isEditing|| !task){
+         return false
+        }
+        return currentUser.name === task.reporter?.name ||
+               currentUser.name === task.assignee?.name     
+      })
+    );
+  
 
    constructor(
     private route: ActivatedRoute,
     private router: Router,
     private store: Store){}
 
-  onSaveTask(updatedTask: Task): void {
+   // Сохраняет изменения задачи и убирает query-параметры (выходит из режима ?edit=true)
+   onSaveTask(updatedTask: Task): void {
     this.store.dispatch(putTask({ task: updatedTask }));
     this.router.navigate([],{relativeTo: this.route, queryParams:{}})
-  }
-
-  onDeleteTask(id: string | number): void {
+   }
+   
+   // Удаляет задачу по id и перенаправляет пользователя на общий список задач
+   onDeleteTask(id: string | number): void {
     this.store.dispatch(deletTask({ id }));
     this.router.navigate(['/tasks']);
-  }
-
-  
+   }
 }
