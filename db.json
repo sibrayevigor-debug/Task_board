@@ -99,5 +99,14 @@
       "id": "Ot08fD1k3BA"
     }
   ],
+  "meetings": [
+    {
+      "id": "1",
+      "name": "Дейли стендап",
+      "description": "Обсуждение задач спринта",
+      "date": "2026-12-22",
+      "userIds": ["1", "2"]
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
