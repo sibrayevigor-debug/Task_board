@@ -23,12 +23,12 @@ const routes: Routes = [
 @NgModule({
   declarations: [
     MainBoardComponent,
-    CompanentBoard,
-    DragDropModule 
+    CompanentBoard
   ],
   imports: [
     CommonModule,
     ReactiveFormsModule,
+    DragDropModule,
     SharedModule,
     RouterModule.forChild(routes),
     StoreModule.forFeature('tasks', tasksReducer),

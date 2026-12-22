@@ -3,15 +3,13 @@ import { Store } from '@ngrx/store';
 import {  Observable } from 'rxjs';
 
 import { Task,} from '../../../../Models/task';
-import { loadTasks } from '../../../../Store/task/actions';
+import { loadTasks, patchTask } from '../../../../Store/task/actions';
 import {
   selectInProgressTasks,
   selectCompletedTasks,
-  selectFilteredTasks,
   loadindSpinerTasks
 } from '../../../../Store/task/selectors';
 
-import { patchTask } from '../../../../Store/task/actions';
 
 @Component({
   selector: 'app-main-board',
