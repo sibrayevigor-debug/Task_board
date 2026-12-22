@@ -33,20 +33,40 @@ export class BacklogInformationComponent {
     return this.store.select(selectTaskById(id));
    })
    );
-   // Вычисляем, может ли текущий пользователь редактировать задачу:
-   // нужен авторизованный пользователь, активный режим edit=true и загруженная задача
-   canEdit$:Observable<boolean> = combineLatest([
-    this.currentUser$,
-    this.isEditing$,
-    this.task$]).pipe(
-      map(([currentUser, isEditing, task]) =>{
-        if (!currentUser || !isEditing|| !task){
-         return false
+
+   // Проверяем, является ли текущий пользователь автором (reporter) задачи
+   isReporter$:Observable<boolean> = combineLatest([
+      this.currentUser$,
+      this.task$
+    ]).pipe(
+      map(([currentUser, task]) =>{
+        if (!currentUser || !task){
+          return false
         }
-        return currentUser.name === task.reporter?.name ||
-               currentUser.name === task.assignee?.name     
+        return currentUser.name === task.reporter?.name
       })
+    )
+
+   // Редактирование разрешаем только автору и только при активном параметре ?edit=true
+    canEditReporter$:Observable<boolean> = combineLatest([
+      this.isReporter$,
+      this.isEditing$, 
+    ]).pipe(
+      map(([isReporter, isEditing]) => isReporter && isEditing)
     );
+
+    // Проверяем, является ли текущий пользователь исполнителем (assignee) задачи
+   isAssignee$:Observable<boolean> = combineLatest([
+      this.currentUser$,
+      this.task$
+    ]).pipe(
+      map(([currentUser, task]) =>{
+        if (!currentUser || !task){
+          return false
+        }
+        return currentUser.name === task.assignee?.name
+      })
+    )
   
 
    constructor(

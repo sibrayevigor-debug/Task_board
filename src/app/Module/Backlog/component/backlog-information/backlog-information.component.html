@@ -1,6 +1,6 @@
 <ng-container *ngIf="task$ | async as task">
   <!-- Режим просмотра (одинарный клик) -->
-  <div *ngIf="!(isEditing$ | async); else editTpl">
+  <div *ngIf="!(canEditReporter$ | async); else editTpl">
     <h2>{{ task.name }}</h2>
     <p>{{ task.description }}</p>
     <p><strong>Статус:</strong> {{ task.status }}</p>
@@ -22,7 +22,7 @@
   </ng-template>
 
   <app-delet-backlog
-    [id]="task.id"
-    (delete)="onDeleteTask($event)">
-  </app-delet-backlog>
-</ng-container>
+  *ngIf="isReporter$ | async"
+  [id]="task.id"
+  (delete)="onDeleteTask($event)">
+</app-delet-backlog>
