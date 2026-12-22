@@ -61,9 +61,9 @@ export class AdditionBacklogComponent implements OnInit ,OnChanges {
     });
   }
 
-   // Обработчик отправки формы
-   onSubmit(): void{
-     // Если форма заполнена с ошибками — помечаем все поля как «тронутые»  и прерываем отправку
+  // Обработчик отправки формы
+  onSubmit(): void{
+    // Если форма заполнена с ошибками — помечаем все поля как «тронутые»  и прерываем отправку
     if (this.taskForm.invalid) {
       this.taskForm.markAllAsTouched();
       return;

@@ -1,9 +1,13 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
+
 import { Meeting } from '../../../../Models/meeting';
 import { loadMeetings } from '../../../../Store/meeting/action';
 import { selectCurrentUserMeetings } from '../../../../Store/meeting/selector';
+import { User } from '../../../../Models/user';
+import { loadUsers } from '../../../../Store/user/action';
+import { selectAllUsers } from '../../../../Store/user/selectors'
 
 @Component({
   selector: 'app-main-calendar',
@@ -15,6 +19,9 @@ export class MainCalendarComponent implements OnInit{
   // Поток митингов текущего пользователя
   userMeetings$: Observable<Meeting[]> = this.store.select(selectCurrentUserMeetings);
 
+  // Поток всех пользователей из стора
+  users$: Observable<User[]> = this.store.select(selectAllUsers);
+
   currentData = new Date();
   selectData: Date | null = null;
   days: (Date | null)[] = [];
@@ -25,6 +32,7 @@ export class MainCalendarComponent implements OnInit{
   ngOnInit(): void {
     this.buildCalendare();
     this.store.dispatch(loadMeetings());
+    this.store.dispatch(loadUsers());
   }
 
   buildCalendare() : void{
