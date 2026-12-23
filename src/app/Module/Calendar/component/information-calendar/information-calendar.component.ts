@@ -7,7 +7,7 @@ import { Meeting, MeetingRole } from '../../../../Models/meeting';
 import { User } from '../../../../Models/user';
 import {selectCurrentUserMeetings } from '../../../../Store/meeting/selector';
 import { selectAllUsers, selectCurrentUser } from '../../../../Store/user/selectors';
-import { deletMeeting } from 'src/app/Store/meeting/action';
+import { deletMeeting, putMeeting } from 'src/app/Store/meeting/action';
 
 @Component({
   selector: 'app-information-calendar',
@@ -17,6 +17,9 @@ import { deletMeeting } from 'src/app/Store/meeting/action';
 export class InformationCalendarComponent implements OnInit{
 
   private route = inject(ActivatedRoute);
+
+  // Встреча, открытая в данный момент в режиме редактирования (null — режим просмотра)
+  editingMeeting: Meeting | null = null;
 
   // Поток всех пользователей из сторе
   users$: Observable<User[]> = this.store.select(selectAllUsers);
@@ -39,6 +42,16 @@ export class InformationCalendarComponent implements OnInit{
   ){}
 
   ngOnInit(): void {}
+
+  // Переключает выбранную карточку митинга в режим редактирования
+  startEdit(meeting: Meeting): void {
+    this.editingMeeting = meeting;
+  }
+
+  // Отменяет редактирование и возвращает карточку в режим просмотра
+  cancelEdit(): void {
+    this.editingMeeting = null;
+  }
 
   //Проверяет, является ли текущий пользователь создателем (reporter) встречи.
   isReporter(meeting: Meeting, currentUser: User | null): boolean {
@@ -81,8 +94,14 @@ export class InformationCalendarComponent implements OnInit{
   }
 
   // Удаляет задачу по id и перенаправляет пользователя на общий список задач
-    onDeleteMeeting(id: string | number): void {
-      this.store.dispatch(deletMeeting({ id }));
-      this.router.navigate(['/calendar']);
-    }
+  onDeleteMeeting(id: string | number): void {
+    this.store.dispatch(deletMeeting({ id }));
+    this.router.navigate(['/calendar']);
+  }
+
+  // Отправляет обновлённые данные митинга в Store и закрывает форму редактирования
+  onEditMeeting(updatedMeeting: Meeting): void {
+    this.store.dispatch(putMeeting({ meeting: updatedMeeting }));
+    this.editingMeeting = null;
+  }
 }

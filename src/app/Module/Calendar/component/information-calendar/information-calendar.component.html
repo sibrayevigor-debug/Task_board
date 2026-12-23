@@ -5,30 +5,50 @@
     На выбранную дату митингов нет.
   </p>
 
-<div class="meetings-column" *ngIf="{ user: currentUser$ | async, users: users$ | async } as vm">
+  <div class="meetings-column" *ngIf="{ user: currentUser$ | async, users: users$ | async } as vm">
     <div 
       class="meeting-card" 
       *ngFor="let m of meetings"
       [class.my-meeting]="isReporter(m, vm.user) && !isParticipant(m, vm.user)"
       [class.organizer-meeting]="isReporter(m, vm.user) && isParticipant(m, vm.user)">
-      
-      <div class="meeting-info">
-        <div class="card-header">
-          <strong>{{ m.name }}</strong>
-          <span class="role-badge">
-            {{ getUserRoleLabel(m, vm.user) }}
-          </span>
+
+      <!-- 1. Добавлено условие переключения на шаблон #editMode -->
+      <ng-container *ngIf="editingMeeting?.id !== m.id; else editMode">
+        <div class="meeting-info">
+          <div class="card-header">
+            <strong>{{ m.name }}</strong>
+            <span class="role-badge">
+              {{ getUserRoleLabel(m, vm.user) }}
+            </span>
+          </div>
+
+          <p *ngIf="m.description">{{ m.description }}</p>
+          <!-- Используем vm.users вместо повторного users$ | async -->
+          <small>Участники: {{ getParticipantNames(m.userIds, vm.users) }}</small>
         </div>
 
-        <p *ngIf="m.description">{{ m.description }}</p>
-        <small>Участники: {{ getParticipantNames(m.userIds, users$ | async) }}</small>
-      </div>
+        <!-- 2. Блок кнопок для создателя встречи -->
+        <div class="card-actions" *ngIf="isReporter(m, vm.user)">
+          <button type="button" (click)="startEdit(m)">Редактировать</button>
 
-      <app-delet-component
-        *ngIf="isReporter(m, vm.user) && m.id !== undefined"
-        [id]="m.id"
-        (delete)="onDeleteMeeting($event)">
-      </app-delet-component>
+          <app-delet-component
+            *ngIf="m.id !== undefined"
+            [id]="m.id"
+            (delete)="onDeleteMeeting($event)">
+          </app-delet-component>
+        </div>
+      </ng-container>
+
+      <!-- РЕЖИМ РЕДАКТИРОВАНИЯ -->
+      <ng-template #editMode>
+        <app-edit-calendar
+          [meeting]="m"
+          [users]="vm.users"
+          (edit)="onEditMeeting($event)">
+        </app-edit-calendar>
+        <button type="button" (click)="cancelEdit()">Отмена</button>
+      </ng-template>
+
     </div>
   </div>
 </div>
