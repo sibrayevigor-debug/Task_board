@@ -1,5 +1,7 @@
-import { Component , OnInit, OnChanges, Input, SimpleChanges} from '@angular/core';
+import { Component , OnInit, OnChanges, Input} from '@angular/core';
+
 import { Meeting } from '../../../../Models/meeting';
+import {User} from '../../../../Models/user';
 
 @Component({
   selector: 'app-grid-calendar',
@@ -9,6 +11,9 @@ import { Meeting } from '../../../../Models/meeting';
 export class GridCalendarComponent implements OnInit, OnChanges {
 
   @Input() meeting:  Meeting[] | null = [];
+  @Input() currentUser: User | null = null;
+
+
   meetingsByDate: Record<string, Meeting[]> = {};
   currentData = new Date();
   selectData: Date | null = null;
@@ -61,6 +66,13 @@ export class GridCalendarComponent implements OnInit, OnChanges {
   isSelect(day:Date | null): boolean{
     if (!day || !this.selectData) return false;
     return day.toDateString() === this.selectData.toDateString();
+  }
+
+  isReporter(meeting: Meeting): boolean {
+    if(!this.currentUser || meeting.reporter == null){
+      return false;
+    }
+    return String(meeting.reporter) === String(this.currentUser.id)
   }
 
   isToday(day: Date | null): boolean{

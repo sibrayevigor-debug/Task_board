@@ -20,7 +20,10 @@
       <div>{{ day ? day.getDate() : '' }}</div>
 
       <div class="day-meetings" *ngIf="day">
-        <div class="meeting-badge" *ngFor="let m of meetingsByDate[formatData(day)]">
+        <div 
+        class="meeting-badge" 
+        *ngFor="let m of meetingsByDate[formatData(day)]"
+        [class.my-meeting]="isReporter(m)">
            {{ m.name }}
         </div>
       </div>

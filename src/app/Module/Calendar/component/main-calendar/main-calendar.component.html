@@ -1,5 +1,8 @@
 <div class="calendar-page">
-  <app-grid-calendar [meeting]="userMeetings$ | async"></app-grid-calendar>
+  <app-grid-calendar 
+    [meeting]="userMeetings$ | async"
+    [currentUser]="currentUser$ | async">
+  </app-grid-calendar>
 
   <div class="day-details">
     <router-outlet></router-outlet>

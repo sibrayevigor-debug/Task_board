@@ -91,3 +91,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* Другой цвет, если текущий пользователь — создатель (reporter) */
+.meeting-badge.my-meeting {
+  color: #c0151d;
+  background-color: #fde3e9;
+
+}
