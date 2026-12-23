@@ -7,7 +7,11 @@
       *ngFor="let task of tasks$ | async"
       [routerLink]="['/tasks', task.id]"
       (dblclick)="onEditTask(task)"
-      routerLinkActive="selected">
+      routerLinkActive="selected"
+      #rla="routerLinkActive"
+      [tooltip]="rla.isActive 
+        ? 'Dblclick on an element to edit it if you are the reporter or assignee executing the task' 
+        : 'Click on an item to view'">
       {{ task.name }}
     </li>
   </ul>

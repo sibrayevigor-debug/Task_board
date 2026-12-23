@@ -120,4 +120,14 @@ export class GridCalendarComponent implements OnInit, OnChanges {
     const localDate = new Date(data.getTime() - offset * 60 * 1000);
     return localDate.toISOString().split('T')[0]
   }
+
+  // Формирует текст подсказки для ячейки дня, если на эту дату есть встреч
+  getDayTooltip(day :CalendarDay | null): string{
+
+    if (!day) return '';
+    const meeting = this.meetingsByDate[day.dateStr];
+    if(!meeting?.length) return '';
+    return "Click on an meeting to view"
+  }
+
 }

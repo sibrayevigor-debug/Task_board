@@ -28,7 +28,7 @@
 /* Фон выбранного элемента */
 .task-item.selected {
   background-color: #a7be20;
-  cursor: default;
+  cursor: pointer;
 }
 
 /* Блок справа для компонента из router-outlet */

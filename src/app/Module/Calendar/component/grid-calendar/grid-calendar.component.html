@@ -18,6 +18,7 @@
       [class.empty]="!day"
       [class.today]="isToday(day)"
       [class.selected]="isSelect(day)"
+      [tooltip]="getDayTooltip(day)"
       (click)="selectDate(day)"
       [routerLink]="day ? ['/calendar', day.dateStr] : null">
       

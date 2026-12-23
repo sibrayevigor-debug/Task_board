@@ -30,7 +30,9 @@ import { TooltipDirective } from './directives/tooltip-directive.directive'
     FilterComponent,
     LoadingSpinerComponent,
     ToastComponent,
-    DeletComponent
+    DeletComponent,
+    TooltipComponent,
+    TooltipDirective
   ],
   providers: [],
   bootstrap: []

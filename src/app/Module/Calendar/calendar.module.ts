@@ -5,16 +5,16 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { StoreModule } from '@ngrx/store';
 import { EffectsModule } from '@ngrx/effects';
 
-import { meetingsReducer } from '../../Store/meeting/reducer'; 
-import { MeetingEffects } from '../../Store/meeting/effects'; 
-
 import {MainCalendarComponent} from './component/main-calendar/main-calendar.component'
 import {InformationCalendarComponent} from './component/information-calendar/information-calendar.component'
-
-import { SharedModule } from '../Shared/shared.module';
 import { CreateCalendarComponent } from './component/create-calendar/create-calendar.component';
 import { EditCalendarComponent } from './component/edit-calendar/edit-calendar.component';
 import { GridCalendarComponent } from './component/grid-calendar/grid-calendar.component';
+
+import { meetingsReducer } from '../../Store/meeting/reducer'; 
+import { MeetingEffects } from '../../Store/meeting/effects'; 
+
+import { SharedModule } from '../Shared/shared.module';
 
 const routes: Routes = [
   {
