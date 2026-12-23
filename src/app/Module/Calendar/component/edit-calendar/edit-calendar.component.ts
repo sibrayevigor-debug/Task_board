@@ -14,8 +14,11 @@ import {MeetingFormService} from '../../../../Serves/meeting-form-service/meetin
 })
 export class EditCalendarComponent implements OnInit, OnChanges{
 
-  //Типизированная реактивная форма редактирования задачи
+  //Типизированная реактивная форма редактирования встречи 
   meetingForm!: FormGroup<MeetingForm>;
+
+  // Функция сравнения объектов пользователей для директивы [compareWith] в шаблоне
+  readonly compareUsers = this.meetingFormService.compareUsers;
 
   // Редактируемая события, переданная от родительского компонента
   @Input() meeting?: Meeting;
@@ -23,7 +26,7 @@ export class EditCalendarComponent implements OnInit, OnChanges{
   // Список всех пользователей для выбора участников (userIds)
   @Input() users: User[] | null = []; 
   
-  // Событие отправки обновлённых данных задачи при сохранении формы
+  // Событие отправки обновлённых данных встречи при сохранении формы
   @Output() edit = new EventEmitter<Meeting>()
 
   constructor(
@@ -43,7 +46,7 @@ export class EditCalendarComponent implements OnInit, OnChanges{
     }
   }
 
-  //Заполняет контролы формы текущими значениями редактируемой задачи
+  //Заполняет контролы формы текущими значениями редактируемой встречи
   private patchForm(meeting:Meeting): void {
 
     // Находим объект автора по его ID

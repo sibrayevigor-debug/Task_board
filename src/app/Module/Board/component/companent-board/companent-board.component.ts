@@ -54,5 +54,4 @@ export class CompanentBoard  {
     // Уведомляем родительский компонент о необходимости сохранить новый статус задачи
     this.update.emit(updatedTask);
   }
-
 }

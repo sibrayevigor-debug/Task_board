@@ -5,9 +5,11 @@ import { Observable, switchMap, map, EMPTY} from 'rxjs';
 
 import { Meeting, MeetingRole } from '../../../../Models/meeting';
 import { User } from '../../../../Models/user';
+
+import { deletMeeting, putMeeting } from '../../../../Store/meeting/action';
 import {selectCurrentUserMeetings } from '../../../../Store/meeting/selector';
 import { selectAllUsers, selectCurrentUser } from '../../../../Store/user/selectors';
-import { deletMeeting, putMeeting } from 'src/app/Store/meeting/action';
+
 
 @Component({
   selector: 'app-information-calendar',

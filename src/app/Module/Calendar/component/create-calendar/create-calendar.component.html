@@ -21,9 +21,10 @@
     <!-- Участники события -->
     <div class="form-group">
         <label for="nameUser">Участники события (удерживайте Ctrl для выбора нескольких)</label>
-        <select id="nameUser"  formControlName="nameUser" multiple>
+        <select id="nameUser"  formControlName="nameUser"  [compareWith]="compareUsers" multiple>
             <option *ngFor="let user of users" [ngValue]="user">
                 {{ user.name }}
+            </option>
         </select>
     </div>
 

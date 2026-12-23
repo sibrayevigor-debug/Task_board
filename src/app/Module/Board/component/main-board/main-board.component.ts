@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
-import { Store } from '@ngrx/store';
-import {  Observable } from 'rxjs';
+import {Component, OnInit} from '@angular/core';
+import { Store} from '@ngrx/store';
+import { Observable } from 'rxjs';
 
-import { Task,} from '../../../../Models/task';
+import { Task} from '../../../../Models/task';
+
 import { loadTasks, patchTask } from '../../../../Store/task/actions';
 import {
   selectInProgressTasks,
@@ -38,5 +39,4 @@ export class MainBoardComponent implements OnInit {
   onDrop(task: Task): void {
     this.store.dispatch(patchTask({ task }));
   }
-
 }

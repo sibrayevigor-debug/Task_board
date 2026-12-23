@@ -3,11 +3,12 @@ import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 
 import { Meeting } from '../../../../Models/meeting';
-import { createMeeting, loadMeetings } from '../../../../Store/meeting/action';
-import { selectCurrentUserMeetings } from '../../../../Store/meeting/selector';
 import { User } from '../../../../Models/user';
+
 import { loadUsers } from '../../../../Store/user/action';
 import { selectAllUsers, selectCurrentUser } from '../../../../Store/user/selectors'
+import { createMeeting, loadMeetings } from '../../../../Store/meeting/action';
+import { selectCurrentUserMeetings } from '../../../../Store/meeting/selector';
 
 @Component({
   selector: 'app-main-calendar',

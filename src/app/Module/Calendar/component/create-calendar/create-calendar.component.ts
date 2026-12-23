@@ -1,4 +1,4 @@
-import { Component, OnInit, SimpleChanges, Output, EventEmitter, Input } from '@angular/core';
+import { Component, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, Input } from '@angular/core';
 import { FormGroup} from '@angular/forms';
 
 import {User} from '../../../../Models/user';
@@ -12,9 +12,9 @@ import {MeetingFormService} from '../../../../Serves/meeting-form-service/meetin
   styleUrls: ['./create-calendar.component.css'],
   providers: [MeetingFormService]
 })
-export class CreateCalendarComponent implements OnInit{
+export class CreateCalendarComponent implements OnInit , OnChanges{
 
-  //Типизированная реактивная форма редактирования задачи
+  //Типизированная реактивная форма редактирования встречи
   meetingForm!: FormGroup<MeetingForm>;
 
   //Функция сравнения объектов пользователей для директивы `[compareWith]` в шаблоне

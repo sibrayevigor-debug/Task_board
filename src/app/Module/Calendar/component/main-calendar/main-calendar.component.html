@@ -1,19 +1,23 @@
 <div class="calendar-page">
+   <!-- Компонент сетки календаря с отображением встреч текущего пользователя -->
   <app-grid-calendar 
     [meeting]="userMeetings$ | async"
     [currentUser]="currentUser$ | async">
   </app-grid-calendar>
 
+  <!-- Область для отображения дочерних маршрутов (список и редактирование встреч выбранного дня) -->
   <div class="day-details">
     <router-outlet></router-outlet>
   </div>
 </div>
 
+<!-- Форма создания новой встречи -->
 <app-create-calendar
   [users]="(users$ | async) || []"
   [currentUser]="currentUser$ | async"
   (create)="onCreateMeeting($event)">
 </app-create-calendar>
 
+<!-- Компонент всплывающих уведомлений (тостов) -->
 <app-toast-component></app-toast-component>
 
