@@ -4,7 +4,8 @@ import { ReactiveFormsModule } from '@angular/forms';
 
 import {FilterComponent} from './component/filter-component/filter-component.component';
 import {LoadingSpinerComponent } from './component/loading-spiner-component/loading-spiner-component.component'
-import {ToastComponent} from './component/toast-component/toast-component.component'
+import {ToastComponent} from './component/toast-component/toast-component.component';
+import { DeletComponent } from './component/delet-component/delet-component.component'
 
 
 
@@ -13,7 +14,8 @@ import {ToastComponent} from './component/toast-component/toast-component.compon
   declarations: [
     FilterComponent,
     LoadingSpinerComponent,
-    ToastComponent
+    ToastComponent,
+    DeletComponent,
 
   ],
   imports: [
@@ -23,7 +25,8 @@ import {ToastComponent} from './component/toast-component/toast-component.compon
   exports:[
     FilterComponent,
     LoadingSpinerComponent,
-    ToastComponent
+    ToastComponent,
+    DeletComponent
   ],
   providers: [],
   bootstrap: []

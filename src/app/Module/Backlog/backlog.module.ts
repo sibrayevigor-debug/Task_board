@@ -12,7 +12,6 @@ import { MainBacklogComponent } from './component/main-backlog/main-backlog.comp
 import {BacklogInformationComponent } from './component/backlog-information/backlog-information.component';
 import { AdditionBacklogComponent } from './component/addition-backlog/addition-backlog.component';
 import { EditBacklogComponent } from './component/edit-backlog/edit-backlog.component';
-import { DeletBacklogComponent } from './component/delet-backlog/delet-backlog.component';
 import { UpdateStatusBacklogComponent } from './component/update-status-backlog/update-status-backlog.component'
 
 import {SharedModule} from '../Shared/shared.module';
@@ -31,7 +30,6 @@ const routes: Routes = [
     BacklogInformationComponent,
     AdditionBacklogComponent,
     EditBacklogComponent,
-    DeletBacklogComponent,
     UpdateStatusBacklogComponent,
   ],
   imports: [

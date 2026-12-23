@@ -35,9 +35,9 @@
   </ng-template>
 
   <!-- Удаление задачи (только для автора) -->
-  <app-delet-backlog
+  <app-delet-component
   *ngIf="isReporter$ | async"
   [id]="task.id"
   (delete)="onDeleteTask($event)">
-  </app-delet-backlog>
+  </app-delet-component>
 </ng-container>
