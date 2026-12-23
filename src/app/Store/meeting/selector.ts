@@ -2,7 +2,7 @@ import { createFeatureSelector, createSelector } from '@ngrx/store';
 import { MeetingState } from './reducer';
 import { selectCurrentUser } from '../user/selectors';
 
-// Получаем весь срез состояния 'tasks' 
+// Получаем весь срез состояния 'meetings' 
 export const selectMeetingsState = createFeatureSelector<MeetingState>('meetings');
 
 // Получаем массив всех задач
@@ -12,7 +12,7 @@ export const selectAllMeetings = createSelector(
 );
 
 // Получаем статус загрузки (для отображения спиннера)
-export const loadindSpinerTasks = createSelector(
+export const loadindSpinerMeetings = createSelector(
       selectMeetingsState,
       (state) => state.loading
   )

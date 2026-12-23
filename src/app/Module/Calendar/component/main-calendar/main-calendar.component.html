@@ -1,14 +1,16 @@
 <div class="calendar-page">
    <!-- Компонент сетки календаря с отображением встреч текущего пользователя -->
-  <app-grid-calendar 
-    [meeting]="userMeetings$ | async"
-    [currentUser]="currentUser$ | async">
-  </app-grid-calendar>
+  <ng-container *ngIf="!(isLoading$ | async); else spinnerTpl">
+    <app-grid-calendar 
+      [meeting]="userMeetings$ | async"
+      [currentUser]="currentUser$ | async">
+    </app-grid-calendar>
 
-  <!-- Область для отображения дочерних маршрутов (список и редактирование встреч выбранного дня) -->
-  <div class="day-details">
-    <router-outlet></router-outlet>
-  </div>
+    <!-- Область для отображения дочерних маршрутов (список и редактирование встреч выбранного дня) -->
+    <div class="day-details">
+      <router-outlet></router-outlet>
+    </div>
+  </ng-container>
 </div>
 
 <!-- Форма создания новой встречи -->
@@ -21,3 +23,6 @@
 <!-- Компонент всплывающих уведомлений (тостов) -->
 <app-toast-component></app-toast-component>
 
+<ng-template #spinnerTpl>
+<app-loading-spiner-component></app-loading-spiner-component>
+</ng-template>

@@ -1,22 +1,28 @@
 <div class="login-wrapper">
-  <div class="login-card">
-    <h2>Вход в систему</h2>
+  <ng-container *ngIf="!(isLoading$ | async); else spinnerTpl">
+    <div class="login-card">
+      <h2>Вход в систему</h2>
 
-    <app-select-login
-      [users]="user$ | async"
-      [isLoading]="isLoading$ | async"
-      (login)="onLogin($event)">
-    </app-select-login>
+      <app-select-login
+        [users]="user$ | async"
+        [isLoading]="isLoading$ | async"
+        (login)="onLogin($event)">
+      </app-select-login>
 
-    <div class="divider">
-      <span>или</span>
+      <div class="divider">
+        <span>или</span>
+      </div>
+
+      <app-addition-login
+        [isLoading]="isLoading$ | async"
+        (create)="onCreate($event)">
+      </app-addition-login>
     </div>
-
-    <app-addition-login
-      [isLoading]="isLoading$ | async"
-      (create)="onCreate($event)">
-    </app-addition-login>
-  </div>
+  </ng-container>
 </div>
+
+<ng-template #spinnerTpl>
+<app-loading-spiner-component></app-loading-spiner-component>
+</ng-template>
 
 <app-toast-component></app-toast-component>

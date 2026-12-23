@@ -43,7 +43,7 @@
     {
       "name": "x",
       "description": "",
-      "status": "COMPLETED",
+      "status": "IN_PROGRESS",
       "estimate": 0,
       "assignee": {
         "id": "1",
@@ -61,7 +61,7 @@
     {
       "name": "ssss",
       "description": "ww",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "estimate": 2,
       "assignee": {
         "id": "1",

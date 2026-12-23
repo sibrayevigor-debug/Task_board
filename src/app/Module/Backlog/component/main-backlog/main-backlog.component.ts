@@ -7,7 +7,7 @@ import { Task } from '../../../../Models/task';
 import { User } from '../../../../Models/user';
 import { loadTasks , createTask } from '../../../../Store/task/actions';
 import { selectFilteredTasks , loadindSpinerTasks} from '../../../../Store/task/selectors';
-import { selectAllUsers , selectCurrentUser} from '../../../../Store/user/selectors';
+import { selectAllUsers , selectCurrentUser ,} from '../../../../Store/user/selectors';
 
 @Component({
   selector: 'app-main-backlog',
