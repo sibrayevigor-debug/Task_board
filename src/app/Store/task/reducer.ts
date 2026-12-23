@@ -90,10 +90,11 @@ export const tasksReducer = createReducer( initialState,
   on(TaskActions.deletTask, (state) => ({ ...state,loading: true,error: null
   })),
 
-  // Когда задача успешно удалена
-  on(TaskActions.deletTaskSuccess,  (state, { id }) => ({...state,  
-    tasks : state.tasks.filter(t => t.id !== id),
-    loading: false 
+// Когда задача успешно удалена
+  on(TaskActions.deletTaskSuccess, (state, { id }) => ({
+    ...state,
+    tasks: state.tasks.filter(t => String(t.id) !== String(id)),
+    loading: false
   })),
 
   // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
@@ -119,7 +120,7 @@ export const tasksReducer = createReducer( initialState,
   // --- ИЗМЕНЕНИЕ ЗАДАЧИ ---
 
   // Когда отправлено действие patchTask: включаем индикатор загрузки и очищаем старые ошибки
-  on(TaskActions.patchTask, (state) => ({ ...state,loading: true,error: null
+  on(TaskActions.patchTask, (state) => ({ ...state,error: null
   })),
 
   // Когда задача успешно изменина
