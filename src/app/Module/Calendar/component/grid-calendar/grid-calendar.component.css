@@ -85,7 +85,7 @@
   font-size: 11px;
   padding: 2px 6px;
   border-radius: 4px;
-  background-color: #e3f2fd;
+  background-color: #e5e3fd;
   color: #1565c0;
   white-space: nowrap;
   overflow: hidden;
@@ -96,5 +96,10 @@
 .meeting-badge.my-meeting {
   color: #c0151d;
   background-color: #fde3e9;
+}
 
+/* И создатель, и участник (Организатор) */
+.meeting-badge.organizer-meeting {
+  background-color: #e6f2e0;
+  color: #004d40;
 }

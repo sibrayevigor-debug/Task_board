@@ -23,7 +23,8 @@
         <div 
         class="meeting-badge" 
         *ngFor="let m of meetingsByDate[formatData(day)]"
-        [class.my-meeting]="isReporter(m)">
+        [class.my-meeting]="isReporter(m) && !isParticipant(m)"
+        [class.organizer-meeting]="isReporter(m) && isParticipant(m)">
            {{ m.name }}
         </div>
       </div>

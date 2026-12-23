@@ -5,17 +5,18 @@
     На выбранную дату митингов нет.
   </p>
 
-  <div class="meetings-column">
+<div class="meetings-column" *ngIf="{ user: currentUser$ | async, users: users$ | async } as vm">
     <div 
       class="meeting-card" 
       *ngFor="let m of meetings"
-      [class.my-meeting]="isReporter(m, currentUser$ | async)">
+      [class.my-meeting]="isReporter(m, vm.user) && !isParticipant(m, vm.user)"
+      [class.organizer-meeting]="isReporter(m, vm.user) && isParticipant(m, vm.user)">
       
       <div class="meeting-info">
         <div class="card-header">
           <strong>{{ m.name }}</strong>
           <span class="role-badge">
-            {{ isReporter(m, currentUser$ | async) ? 'Создатель' : 'Участник' }}
+            {{ getUserRoleLabel(m, vm.user) }}
           </span>
         </div>
 

@@ -3,7 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable, switchMap, map, EMPTY} from 'rxjs';
 
-import { Meeting } from '../../../../Models/meeting';
+import { Meeting, MeetingRole } from '../../../../Models/meeting';
 import { User } from '../../../../Models/user';
 import {selectCurrentUserMeetings } from '../../../../Store/meeting/selector';
 import { selectAllUsers, selectCurrentUser } from '../../../../Store/user/selectors';
@@ -46,6 +46,25 @@ export class InformationCalendarComponent implements OnInit{
     }
     return String(meeting.reporter) === String(currentUser.id);
   }
+
+  // Проверяет, есть ли текущий пользователь в списке участников (userIds)
+  isParticipant(meeting: Meeting, currentUser: User | null): boolean {
+    if (!currentUser || !meeting.userIds) {
+      return false;
+    }
+    return meeting.userIds.some(id => String(id) === String(currentUser.id));
+  } 
+
+  // Возвращает роль пользователя для отображения в бейдже карточки
+getUserRoleLabel(meeting: Meeting, currentUser: User | null): MeetingRole {
+  const creator = this.isReporter(meeting, currentUser);
+  const participant = this.isParticipant(meeting, currentUser);
+
+  if (creator && participant) return MeetingRole.Organizer;
+  if (creator) return MeetingRole.Creator;
+  if (participant) return MeetingRole.Participant;
+  return MeetingRole.None;
+}
 
   //Преобразует массив ID участников в строку с их именами.
   getParticipantNames(userIds: (number | string)[], users: User[] | null): string {

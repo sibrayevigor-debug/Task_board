@@ -69,10 +69,13 @@ export class GridCalendarComponent implements OnInit, OnChanges {
   }
 
   isReporter(meeting: Meeting): boolean {
-    if(!this.currentUser || meeting.reporter == null){
-      return false;
-    }
+    if(!this.currentUser || meeting.reporter == null) return false;
     return String(meeting.reporter) === String(this.currentUser.id)
+  }
+
+  isParticipant(meeting: Meeting): boolean {
+    if(!this.currentUser || !meeting.userIds) return false;
+    return meeting.userIds.some(id => String(id) === String(this.currentUser!.id));
   }
 
   isToday(day: Date | null): boolean{

@@ -39,6 +39,9 @@
 
 /* Оформление для СОЗДАТЕЛЯ (reporter) */
 .meeting-card.my-meeting {
-  background-color: #df92b0; /* ваш насыщенный фон */
-  color: #000000;
+  background-color: #df92b0; 
+}
+
+.meeting-card.organizer-meeting{
+  background-color: #92dfa3; 
 }

@@ -1,3 +1,10 @@
+export enum MeetingRole {
+  Organizer = 'Организатор',
+  Creator = 'Создатель',
+  Participant = 'Участник',
+  None = ''
+}
+
 export interface Meeting{
     id?: number | string;
     name: string;
