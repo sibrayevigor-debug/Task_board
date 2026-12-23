@@ -2,53 +2,47 @@ import { Component, OnInit, SimpleChanges, Output, EventEmitter, Input } from '@
 import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
 
 import {User} from '../../../../Models/user';
-import { Meeting } from '../../../../Models/meeting';
+import {Meeting , MeetingForm} from '../../../../Models/meeting';
 
-export interface MeetingForm {
-  name: FormControl<string>;
-  reporter:FormControl<User | null>;
-  description: FormControl<string>;
-  date:FormControl<string>;
-  nameUser: FormControl<User[]>;
-}
+import {MeetingFormService} from '../../../../Serves/meeting-form-service/meeting-form-service.service'
 
 @Component({
   selector: 'app-create-calendar',
   templateUrl: './create-calendar.component.html',
-  styleUrls: ['./create-calendar.component.css']
+  styleUrls: ['./create-calendar.component.css'],
+  providers: [MeetingFormService]
 })
 export class CreateCalendarComponent implements OnInit{
 
+  //Типизированная реактивная форма редактирования задачи
   meetingForm!: FormGroup<MeetingForm>;
 
+  //Функция сравнения объектов пользователей для директивы `[compareWith]` в шаблоне
+  readonly compareUsers = this.meetingFormService.compareUsers;
+
+  //Список всех пользователей для выбора участников встречи
   @Input() users: User[] = [];
+
+  //Текущий авторизованный пользователь (подставляется как автор встречи)
   @Input() currentUser: User | null = null;
+
+  // Событие отправки данных новой встречи (без поля `id`) родительскому компоненту
   @Output() create = new EventEmitter<Omit<Meeting, 'id'>>()
 
   constructor(
-    private fb: FormBuilder
-  ){}
+      private meetingFormService: MeetingFormService
+  ) {}
 
+  //Инициализирует форму и заполняет её данными, если объект `meeting` уже передан на момент создания компонента
   ngOnInit(): void {
-    this.initForm();
-    if (this.currentUser) 
-      this.meetingForm.controls.reporter.setValue(this.currentUser);
+    this.meetingForm = this.meetingFormService.createForm(this.currentUser)
   }
 
+  // Обновляем форму, если @Input() meeting пришёл асинхронно (например, из NgRx Store)
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['currentUser'] && this.currentUser && this.meetingForm) {
       this.meetingForm.controls.reporter.setValue(this.currentUser);
       }
-  }
-
-  private initForm(): void {
-    this.meetingForm = this.fb.nonNullable.group({
-      name: ['', Validators.required],
-      reporter: this.fb.control<User | null>({  value: null,disabled: true }),
-      description: [''],
-      date: ['', Validators.required],
-      nameUser: [[] as User[], Validators.required]
-    });
   }
 
   // Обработчик отправки формы
@@ -69,16 +63,14 @@ export class CreateCalendarComponent implements OnInit{
       return;
     }
 
-    // Формируем объект задачи без поля id (Omit<Task, 'id'>) для отправки в сервис
-    const newMeeting: Omit<Meeting, 'id'> = {
+    // Отправляем действия. 
+    this.create.emit({
       name: raw.name,
       description: raw.description,
       date: raw.date,
       reporter: reporter.id,
       userIds: raw.nameUser.map(user => user.id)
-    };
-
-    this.create.emit(newMeeting);
+    });
 
     // Сбрасываем форму к начальным значениям
     this.meetingForm.reset();

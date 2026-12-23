@@ -1,6 +1,6 @@
-import {User} from './user'
 import { FormControl } from '@angular/forms';
 
+import {User} from './user'
 
 export enum Status {
   InProgress = 'IN_PROGRESS',

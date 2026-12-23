@@ -1,7 +1,7 @@
-import { Component, OnInit, OnChanges, Input, Output, EventEmitter, SimpleChanges } from '@angular/core';
+import {Component, OnInit, OnChanges, Input, Output, EventEmitter, SimpleChanges } from '@angular/core';
 import {FormGroup} from '@angular/forms';
 
-import { Task, Status, TaskForm} from '../../../../Models/task';
+import {Task, Status, TaskForm} from '../../../../Models/task';
 import {User} from '../../../../Models/user';
 
 import {TaskFormService} from '../../../../Serves/task-form.service/task-form-service.service'
@@ -35,7 +35,7 @@ export class AdditionBacklogComponent implements OnInit ,OnChanges {
     private taskFormService: TaskFormService
   ) {}
 
-  //Инициализирует форму и заполняет её данными, если объект `task` уже передан на момент создания компонента.
+  //Инициализирует форму и заполняет её данными, если объект `task` уже передан на момент создания компонента
   ngOnInit(): void {
     this.taskForm = this.taskFormService.createForm(this.currentUser)
   }
