@@ -4,18 +4,18 @@
   
   <!-- Название задачи -->
   <div class="form-group">
-    <label for="name">Название задачи</label>
+    <label for="name">name</label>
     <input id="name" type="text" formControlName="name" placeholder="Введите название" />
     
     <!-- Сообщение об ошибке, если поле тронули и оно невалидно -->
     <small class="error" *ngIf="taskForm.controls.name.touched && taskForm.controls.name.invalid">
-      Обязательное поле (минимум 3 символа)
+      Required field (minimum 3 characters)
     </small>
   </div>
 
   <!-- Описание -->
   <div class="form-group">
-    <label for="description">Описание</label>
+    <label for="description">description</label>
     <textarea id="description" formControlName="description" rows="3" placeholder="Подробности задачи"></textarea>
   </div>
 
@@ -27,13 +27,13 @@
       id="status"
       [checked]="taskForm.controls.status.value === Status.Completed"
       (change)="onStatusChange($event)"/>
-    Выполнено
+    Completed
     </label>
   </div>
 
   <!-- Приоритет (Enum Prior) -->
   <div class="form-group">
-    <label for="prior">Приоритет</label>
+    <label for="prior">Prior</label>
     <select id="prior" formControlName="prior">
       <option *ngFor="let pr of priors" [value]="pr">{{ pr }}</option>
     </select>
@@ -41,21 +41,21 @@
 
   <!-- Оценка (Estimate) -->
   <div class="form-group">
-    <label for="estimate">Оценка (часы/баллы)</label>
+    <label for="estimate">Estimate</label>
     <input id="estimate" type="number" formControlName="estimate" min="0" />
   </div>
 
   <!-- Спринт -->
   <div class="form-group">
-    <label for="sprint">Спринт</label>
+    <label for="sprint">sprint</label>
     <input id="sprint" type="number" formControlName="sprint" min="1" />
   </div>
 
    <!-- Исполнитель -->
   <div class="form-group">
-    <label for="assignee">Исполнитель</label>
+    <label for="assignee">assignee</label>
     <select id="assignee" formControlName="assignee" [compareWith]="compareUsers">
-      <option [ngValue]="null">Не назначен</option>
+      <option [ngValue]="null">Not assigned</option>
       <option *ngFor="let user of users" [ngValue]="user">
         {{ user.name }}
       </option>
@@ -64,13 +64,13 @@
 
   <!-- Автор задачи -->
   <div class="form-group">
-    <label>Автор</label>
+    <label>reporter</label>
     <span class="reporter-name">{{ task?.reporter?.name }}</span>
   </div>
 
   <!-- Метки (Labels) -->
   <div class="form-group">
-    <label for="labels">Метки</label>
+    <label for="labels">Labels</label>
     <input id="labels" type="text" formControlName="labels" placeholder="Например: frontend, bug" />
   </div>
 

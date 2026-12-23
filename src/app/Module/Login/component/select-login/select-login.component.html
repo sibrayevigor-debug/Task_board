@@ -1,15 +1,15 @@
 <form (ngSubmit)="onSubmit()">
-  <label for="user-select">Выберите пользователя:</label>
+  <label for="user-select">Select a user:</label>
   
   <select id="user-select" [formControl]="selectedUserControl" [disabled]="!!isLoading">
-    <option [ngValue]="null" disabled>-- Выберите из списка --</option>
+    <option [ngValue]="null" disabled>-- Select from the list --</option>
     <option *ngFor="let user of users" [ngValue]="user">
       {{ user.name }}
     </option>
   </select>
 
-  <button type="submit" [disabled]="selectedUserControl.invalid || isLoading">
-    Войти
+  <button type="submit" [disabled]="selectedUserControl.invalid || isLoading"> 
+    Log in
   </button>
 
 </form>

@@ -2,25 +2,25 @@
 
     <!-- Название задачи -->
     <div class="form-group">
-        <label for="name">Название события</label>
-        <input id="name" type="text" formControlName="name" placeholder="Введите название" />
+        <label for="name">name</label>
+        <input id="name" type="text" formControlName="name" placeholder="Enter a name" />
     </div>
 
     <!-- Описание -->
     <div class="form-group">
-        <label for="description">Описание</label>
-        <textarea id="description" formControlName="description" rows="3" placeholder="Подробности задачи"></textarea>
+        <label for="description">description</label>
+        <textarea id="description" formControlName="description" rows="3" placeholder="Meetings details"></textarea>
     </div>
 
     <!-- Дата события -->
     <div class="form-group">
-        <label for="date">Дата события</label>
-        <input id="date" type="date" formControlName="date" placeholder="Введите дату" />
+        <label for="date">date</label>
+        <input id="date" type="date" formControlName="date" placeholder="Enter the date" />
     </div>
 
     <!-- Участники события -->
     <div class="form-group">
-        <label for="nameUser">Участники события (удерживайте Ctrl для выбора нескольких)</label>
+        <label for="nameUser">Event participants (hold down Ctrl to select multiple)</label>
         <select id="nameUser"  formControlName="nameUser"  [compareWith]="compareUsers" multiple>
             <option *ngFor="let user of users" [ngValue]="user">
                 {{ user.name }}
@@ -28,5 +28,5 @@
         </select>
     </div>
 
-    <button type="submit" [disabled]="meetingForm.invalid">Создать событие</button>
+    <button type="submit" [disabled]="meetingForm.invalid">Create an event</button>
 </form>

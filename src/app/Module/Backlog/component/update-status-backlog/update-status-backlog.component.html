@@ -9,14 +9,14 @@
                 id="status"
                 [checked]="task.status === Status.Completed"
                 (change)="onStatusChange($event)"/>
-            Выполнено
+            Completed
         </label>
     </div>
-    <p><strong>Приоритет:</strong> {{ task.prior }}</p>
-    <p><strong>Оценка:</strong> {{ task.estimate }}</p>
-    <p><strong>Спринт:</strong> {{ task.sprint }}</p>
-    <p><strong>Исполнитель:</strong> {{ task.assignee?.name || 'Не назначен' }}</p>
-    <p><strong>Автор:</strong> {{ task.reporter?.name }}</p>
-    <p><strong>Метки:</strong> {{ task.labels }}</p>
+    <p><strong>Priority:</strong> {{ task.prior }}</p>
+    <p><strong>Estimate:</strong> {{ task.estimate }}</p>
+    <p><strong>Sprint:</strong> {{ task.sprint }}</p>
+    <p><strong>Assignee:</strong> {{ task.assignee?.name || 'Unassigned' }}</p>
+    <p><strong>Reporter:</strong> {{ task.reporter?.name }}</p>
+    <p><strong>Labels:</strong> {{ task.labels }}</p>
 </div>
 

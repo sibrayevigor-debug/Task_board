@@ -1,7 +1,7 @@
 <div class="login-wrapper">
   <ng-container *ngIf="!(isLoading$ | async); else spinnerTpl">
     <div class="login-card">
-      <h2>Вход в систему</h2>
+      <h2>Log in</h2>
 
       <app-select-login
         [users]="user$ | async"
@@ -10,7 +10,7 @@
       </app-select-login>
 
       <div class="divider">
-        <span>или</span>
+        <span>or</span>
       </div>
 
       <app-addition-login

@@ -4,25 +4,25 @@
   <input 
     type="text" 
     formControlName="search" 
-    placeholder="Название, описание, метки..." />
+    placeholder="Title, description, tags..." />
 
   <select formControlName="status">
-    <option value="">Все статусы</option>
+    <option value="">All statuses</option>
     <option *ngFor="let st of statuses" [value]="st">{{ st }}</option>
   </select>
 
   <select formControlName="prior">
-    <option value="">Все приоритеты</option>
+    <option value="">All priorities</option>
     <option *ngFor="let pr of priors" [value]="pr">{{ pr }}</option>
   </select>
 
-  <input type="number" formControlName="estimate" min="0" placeholder="Оценка (ч)" />
+  <input type="number" formControlName="estimate" min="0" placeholder="Estimate (h)" />
 
-  <input type="number" formControlName="sprint" min="1" placeholder="Спринт" />
+  <input type="number" formControlName="sprint" min="1" placeholder="Sprint" />
 
-  <input type="text" formControlName="assigneeName" placeholder="Исполнитель..." />
+  <input type="text" formControlName="assigneeName" placeholder="Executor..." />
 
-  <input type="text" formControlName="reporterName" placeholder="Автор..." />
+  <input type="text" formControlName="reporterName" placeholder="Author..." />
 
-  <button type="button" (click)="resetFilters()">Сбросить</button>
+  <button type="button" (click)="resetFilters()">Reset</button>
 </form>

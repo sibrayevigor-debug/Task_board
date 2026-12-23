@@ -3,9 +3,9 @@ import { FormControl } from '@angular/forms';
 import {User} from './user'
 
 export enum MeetingRole {
-  Organizer = 'Организатор',
-  Creator = 'Создатель',
-  Participant = 'Участник',
+  Organizer = 'Organizer',
+  Creator = 'Creator',
+  Participant = 'Participant',
   None = ''
 }
 

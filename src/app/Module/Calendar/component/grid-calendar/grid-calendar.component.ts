@@ -32,7 +32,7 @@ export class GridCalendarComponent implements OnInit, OnChanges {
   // Массив ячеек сетки календаря 
   days: (CalendarDay | null)[] = [];
   // Заголовки дней недели
-  weekDays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+  weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
   // При инициализации компонента строим сетку для текущего месяца
   ngOnInit(): void {

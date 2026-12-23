@@ -1,9 +1,9 @@
 <div class="meetings-container" *ngIf="meetings$ | async as meetings">
-  <h3>Запланированные митинги ({{ meetings.length }})</h3>
+  <h3>Scheduled meetings ({{ meetings.length }})</h3>
 
   <!-- Заглушка, если на выбранный день встреч не запланировано -->
   <p *ngIf="meetings.length === 0" class="empty-text">
-    На выбранную дату митингов нет.
+    There are no meetings on the selected date
   </p>
 
   <!-- Заглушка, если на выбранный день встреч не запланировано -->
@@ -26,12 +26,12 @@
 
           <p *ngIf="m.description">{{ m.description }}</p>
           <!-- Используем vm.users вместо повторного users$ | async -->
-          <small>Участники: {{ getParticipantNames(m.userIds, vm.users) }}</small>
+          <small>Participants: {{ getParticipantNames(m.userIds, vm.users) }}</small>
         </div>
 
         <!-- Блок кнопок для создателя встречи -->
         <div class="card-actions" *ngIf="isReporter(m, vm.user)">
-          <button type="button" (click)="startEdit(m)">Редактировать</button>
+          <button type="button" (click)="startEdit(m)">Edit</button>
 
           <app-delet-component
             *ngIf="m.id !== undefined"
@@ -50,7 +50,7 @@
         </app-edit-calendar>
 
         <!-- Кнопка выхода из режима редактирования без сохранения -->
-        <button type="button" (click)="cancelEdit()">Отмена</button>
+        <button type="button" (click)="cancelEdit()">Cancel</button>
       </ng-template>
 
     </div>
