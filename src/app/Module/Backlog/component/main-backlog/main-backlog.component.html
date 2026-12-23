@@ -1,7 +1,10 @@
+<!-- Компонент фильтрации задач (обновляет параметры фильтра в NgRx Store) -->
 <app-filter-component></app-filter-component>
 
 <div class="backlog-layout">
 <ng-container *ngIf="!(isLoading$ | async); else spinnerTpl">
+
+   <!-- Список отфильтрованных задач -->
   <ul class="task-list">
     <li class="task-item" 
       *ngFor="let task of tasks$ | async"
@@ -17,20 +20,25 @@
   </ul>
 </ng-container>
 
+<!-- Шаблон индикатора загрузки (отображается во время получения данных с сервера) -->
 <ng-template #spinnerTpl>
 <app-loading-spiner-component></app-loading-spiner-component>
 </ng-template>
 
+<!-- Контейнер для дочернего маршрута -->
 <div class="task-details-container">
     <router-outlet></router-outlet>
   </div>
 </div>
 
+<!-- Форма создания новой задачи:-->
 <app-addition-backlog
   [users]="users$ | async"
   [currentUser]="currentUser$ | async"
   (create)="onCreateTask($event)">
 </app-addition-backlog>
+
+<!-- Глобальный компонент всплывающих уведомлений (тостов) об успехах или ошибках -->
 <app-toast-component></app-toast-component>
 
 

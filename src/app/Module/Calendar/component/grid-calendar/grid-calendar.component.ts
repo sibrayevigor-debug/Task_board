@@ -129,5 +129,4 @@ export class GridCalendarComponent implements OnInit, OnChanges {
     if(!meeting?.length) return '';
     return "Click on an meeting to view"
   }
-
 }

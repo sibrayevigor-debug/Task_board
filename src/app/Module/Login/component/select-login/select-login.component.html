@@ -1,6 +1,7 @@
 <form (ngSubmit)="onSubmit()">
   <label for="user-select">Select a user:</label>
   
+  <!-- Выпадающий список пользователей, привязанный к реактивному контролу selectedUserControl -->
   <select id="user-select" [formControl]="selectedUserControl" [disabled]="!!isLoading">
     <option [ngValue]="null" disabled>-- Select from the list --</option>
     <option *ngFor="let user of users" [ngValue]="user">
@@ -8,6 +9,7 @@
     </option>
   </select>
 
+  <!-- Кнопка входа: заблокирована, пока не выбран пользователь или активна загрузка -->
   <button type="submit" [disabled]="selectedUserControl.invalid || isLoading"> 
     Log in
   </button>

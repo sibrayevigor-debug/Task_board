@@ -1,17 +1,19 @@
 <form (ngSubmit)="onCreate()" class="form-group">
   <label for="newUserName">Add a new user:</label>
   
+  <!-- Поле ввода имени, привязанное к реактивному контролу createUserControl -->
   <input
-    id="newUserName"
-    type="text"
-    [formControl]="createUserControl"
-    placeholder="Enter your name"
-    [disabled]="!!isLoading" />
+  id="newUserName"
+  type="text"
+  [formControl]="createUserControl"
+  placeholder="Enter your name"
+  [disabled]="!!isLoading" />
 
+  <!-- Кнопка отправки формы-->
   <button 
-    type="submit" 
-    class="btn-secondary" 
-    [disabled]="!createUserControl.value.trim() || isLoading">
-    Create and sign in
+  type="submit" 
+  class="btn-secondary" 
+  [disabled]="!createUserControl.value.trim() || isLoading">
+  Create and sign in
   </button>
 </form>

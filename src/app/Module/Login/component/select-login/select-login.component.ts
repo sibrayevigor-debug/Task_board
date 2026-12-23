@@ -8,16 +8,23 @@ import { User } from '../../../../Models/user';
   styleUrls: ['./select-login.component.css']
 })
 export class SelectLoginComponent {
-@Input() users: User[] | null = [];
-@Input() isLoading: boolean | null = false;
-@Output() login = new EventEmitter<User>();
 
-// Отдельный контрол для выбора пользователя
+  // Список доступных пользователей для выбора, переданный из родительского компонента
+  @Input() users: User[] | null = [];
+
+  // Флаг состояния загрузки (блокирует повторную отправку во время запроса)
+  @Input() isLoading: boolean | null = false;
+
+  // Событие выбора пользователя для входа в систему
+  @Output() login = new EventEmitter<User>();
+
+  // Отдельный контрол для выбора пользователя
   selectedUserControl = new FormControl<User | null>(null, {
     validators: [Validators.required]
   });
 
-    onSubmit(): void {
+  // Обработчик отправки формы выбора пользователя
+  onSubmit(): void {
     const user = this.selectedUserControl.value;
     if (!user) return;
     

@@ -1,28 +1,38 @@
 <form [formGroup]="filterForm" class="filters-panel" autocomplete="off">
+
+  <!-- Фильтр по точному ID задачи -->
   <input type="number" formControlName="id" min="1" placeholder="ID" />
 
+  <!-- Текстовый поиск по названию, описанию и тегам -->
   <input 
     type="text" 
     formControlName="search" 
     placeholder="Title, description, tags..." />
 
+  <!-- Фильтр по приоритету задачи (пустая строка '' соответствует всем приоритетам) -->
   <select formControlName="status">
     <option value="">All statuses</option>
     <option *ngFor="let st of statuses" [value]="st">{{ st }}</option>
   </select>
 
+   <!-- Фильтр по приоритету задачи (пустая строка '' соответствует всем приоритетам) -->
   <select formControlName="prior">
     <option value="">All priorities</option>
     <option *ngFor="let pr of priors" [value]="pr">{{ pr }}</option>
   </select>
 
+  <!-- Фильтр по оценке трудозатрат в часах -->
   <input type="number" formControlName="estimate" min="0" placeholder="Estimate (h)" />
 
+  <!-- Фильтр по номеру спринта -->
   <input type="number" formControlName="sprint" min="1" placeholder="Sprint" />
 
+  <!-- Поиск по имени исполнителя -->
   <input type="text" formControlName="assigneeName" placeholder="Executor..." />
 
+  <!-- Поиск по имени автора (создателя) задачи -->
   <input type="text" formControlName="reporterName" placeholder="Author..." />
 
+  <!-- Кнопка сброса всех фильтров к начальным значениям (type="button" предотвращает отправку формы) -->
   <button type="button" (click)="resetFilters()">Reset</button>
 </form>

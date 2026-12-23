@@ -11,17 +11,22 @@ import { selectAllUsers, loadindSpinerUsers } from '../../../../Store/user/selec
   styleUrls: ['./main-login.component.css']
 })
 
-
 export class MainLoginComponent {
+
+   // Поток со списком всех доступных пользователей из NgRx Store
   user$ : Observable<User[]> = this.store.select(selectAllUsers);
+
+  // Поток состояния загрузки (используется для блокировки кнопок/полей в дочерних формах)
   isLoading$: Observable<boolean> = this.store.select(loadindSpinerUsers);
 
   constructor(private store: Store) {}
 
- onLogin(user: User): void {
+  // Обрабатывает выбор существующего пользователя для входа в систему
+  onLogin(user: User): void {
     this.store.dispatch(UserActions.selectUser({ id: user.id }));
   }
 
+   // Обрабатывает создание нового пользователя и последующий вход
   onCreate(name: string): void {
     this.store.dispatch(UserActions.createUsers({ users: { name } }));
   }

@@ -1,6 +1,9 @@
 <h1>Board</h1>
+
+<!-- Компонент фильтрации задач (обновляет параметры фильтра в NgRx Store) -->
 <app-filter-component></app-filter-component>
 
+<!-- Основной компонент -->
 <app-companent-board
   *ngIf="!(isLoading$ | async); else spinnerTpl"
   [inProgressTask]="inProgressTask$ | async"
@@ -8,8 +11,10 @@
   (update)="onDrop($event)">
 </app-companent-board>
 
+<!-- Шаблон индикатора загрузки (отображается во время первичного запроса задач) -->
 <ng-template #spinnerTpl>
   <app-loading-spiner-component></app-loading-spiner-component>
 </ng-template>
 
+<!-- Глобальный компонент всплывающих уведомлений (тостов) для отображения ошибок и статусов операций -->
 <app-toast-component></app-toast-component>

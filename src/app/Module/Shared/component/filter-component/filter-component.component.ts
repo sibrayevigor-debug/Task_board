@@ -17,6 +17,7 @@ export class FilterComponent implements OnInit, OnDestroy{
   statuses = Object.values(Status);
   priors = Object.values(Prior);
 
+  // Реактивная форма фильтрации (nonNullable гарантирует строгие типы при reset)
   filterForm = this.fb.nonNullable.group({
     id: [null as number | null],
     search: [''],
@@ -40,6 +41,7 @@ export class FilterComponent implements OnInit, OnDestroy{
     });
   }
 
+  // Сбрасывает поля формы без повторного вызова valueChanges и очищает фильтр в Store
   resetFilters(): void {
     this.filterForm.reset({
       id: null,
@@ -58,5 +60,4 @@ export class FilterComponent implements OnInit, OnDestroy{
   ngOnDestroy(): void {
     this.sub?.unsubscribe();
   }
-
 }

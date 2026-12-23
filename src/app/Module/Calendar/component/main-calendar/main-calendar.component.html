@@ -20,9 +20,11 @@
   (create)="onCreateMeeting($event)">
 </app-create-calendar>
 
-<!-- Компонент всплывающих уведомлений (тостов) -->
-<app-toast-component></app-toast-component>
 
+<!-- Шаблон индикатора загрузки (отображается во время первичного запроса задач) -->
 <ng-template #spinnerTpl>
 <app-loading-spiner-component></app-loading-spiner-component>
 </ng-template>
+
+<!-- Глобальный компонент всплывающих уведомлений (тостов) для отображения ошибок и статусов операций -->
+<app-toast-component></app-toast-component>

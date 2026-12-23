@@ -1,18 +1,22 @@
 <div class="login-wrapper">
+   <!-- Показываем форму входа, если загрузка не активна; иначе подставляем шаблон спиннера #spinnerTpl -->
   <ng-container *ngIf="!(isLoading$ | async); else spinnerTpl">
     <div class="login-card">
       <h2>Log in</h2>
 
+      <!-- Компонент выбора существующего пользователя из списка -->
       <app-select-login
         [users]="user$ | async"
         [isLoading]="isLoading$ | async"
         (login)="onLogin($event)">
       </app-select-login>
 
+      <!-- Визуальный разделитель между двумя способами входа -->
       <div class="divider">
         <span>or</span>
       </div>
 
+      <!-- Компонент создания нового пользователя и автоматического входа -->
       <app-addition-login
         [isLoading]="isLoading$ | async"
         (create)="onCreate($event)">
@@ -21,8 +25,10 @@
   </ng-container>
 </div>
 
+<!-- Шаблон индикатора загрузки (отображается внутри .login-wrapper на время запроса) -->
 <ng-template #spinnerTpl>
 <app-loading-spiner-component></app-loading-spiner-component>
 </ng-template>
 
+<!-- Глобальный компонент всплывающих уведомлений (тостов) для ошибок авторизации -->
 <app-toast-component></app-toast-component>
