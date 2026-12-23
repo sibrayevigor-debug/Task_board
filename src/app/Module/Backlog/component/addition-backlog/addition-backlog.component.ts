@@ -1,64 +1,50 @@
 import { Component, OnInit, OnChanges, Input, Output, EventEmitter, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
+import {FormGroup} from '@angular/forms';
 
-import { Task, Status, Prior} from '../../../../Models/task';
+import { Task, Status, TaskForm} from '../../../../Models/task';
 import {User} from '../../../../Models/user';
 
-export interface TaskForm {
-  name: FormControl<string>;
-  description: FormControl<string>;
-  status: FormControl<Status>;
-  estimate: FormControl<number>;
-  assignee: FormControl<User | null>;
-  reporter: FormControl<User | null>;
-  labels: FormControl<string>;
-  sprint: FormControl<number>;
-  prior: FormControl<Prior>;
-}
+import {TaskFormService} from '../../../../Serves/task-form.service/task-form-service.service'
 
 @Component({
   selector: 'app-addition-backlog',
   templateUrl: './addition-backlog.component.html',
-  styleUrls: ['./addition-backlog.component.css']
+  styleUrls: ['./addition-backlog.component.css'],
+  providers: [TaskFormService]
 })
 export class AdditionBacklogComponent implements OnInit ,OnChanges {
+
+  //Типизированная реактивная форма редактирования задачи
   taskForm!: FormGroup<TaskForm>;
 
-  readonly statuses = Object.values(Status);
-  readonly priors = Object.values(Prior);
+  //Справочники статусов, приоритетов и функция сравнения пользователей из сервиса
+  readonly statuses = this.taskFormService.statuses;
+  readonly priors = this.taskFormService.priors;
+  readonly compareUsers = this.taskFormService.compareUsers;
 
+  // Список всех пользователей для выбора исполнителя (`assignee`)
   @Input() users: User[] | null = [];
+
+  // Текущий авторизованный пользователь (подставляется как автор новой задачи)
   @Input() currentUser: User | null = null;
+
+  // Событие отправки обновлённых данных задачи при сохранении формы
   @Output() create = new EventEmitter<Omit<Task, 'id'>>()
 
   constructor(
-    private fb: FormBuilder,
-  ) {};
+    private taskFormService: TaskFormService
+  ) {}
 
+  //Инициализирует форму и заполняет её данными, если объект `task` уже передан на момент создания компонента.
   ngOnInit(): void {
-    this.initForm();
-    if (this.currentUser) 
-       this.taskForm.controls.reporter.setValue(this.currentUser);
+    this.taskForm = this.taskFormService.createForm(this.currentUser)
   }
 
+  // Обновляем форму, если @Input() task пришёл асинхронно (например, из NgRx Store)
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['currentUser'] && this.currentUser && this.taskForm) {
       this.taskForm.controls.reporter.setValue(this.currentUser);
     }
-  }
-
-  private initForm(): void {
-    this.taskForm = this.fb.nonNullable.group({
-      name: ['', [Validators.required, ]],
-      description: [''],
-      status: [Status.InProgress, Validators.required],
-      estimate: [0, [Validators.required, Validators.min(0)]],
-      assignee: this.fb.control<User | null>(null),
-      reporter: this.fb.control<User | null>({ value: this.currentUser, disabled: true }),
-      labels: [''],
-      sprint: [1, [Validators.required, Validators.min(1)]],
-      prior: [Prior.Medium, Validators.required] // по умолчанию 'MEDIUM'
-    });
   }
 
   // Обработчик отправки формы
@@ -73,16 +59,13 @@ export class AdditionBacklogComponent implements OnInit ,OnChanges {
     // Получаем значения формы в локальную переменную (не свойство класса)
     const raw = this.taskForm.getRawValue();
 
-    // Формируем объект задачи без поля id (Omit<Task, 'id'>) для отправки в сервис
-    const newTask: Omit<Task, 'id'> = {
+   // Отправляем действия. 
+    this.create.emit({
     ...raw,
     status: Status.InProgress,
-    assignee: raw.assignee ?? undefined,
+    assignee: raw.assignee,
     reporter: this.currentUser 
-    };
-
-   // Отправляем действия. 
-    this.create.emit(newTask);
+    });
 
     // Сбрасываем форму к начальным значениям
     this.taskForm.reset();

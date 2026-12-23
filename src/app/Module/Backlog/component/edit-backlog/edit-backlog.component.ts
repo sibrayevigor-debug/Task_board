@@ -1,45 +1,45 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges, Output, EventEmitter } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
+import { FormGroup} from '@angular/forms';
 
-import { Task, Status, Prior } from '../../../../Models/task';
+import { Task, Status, TaskForm } from '../../../../Models/task';
 import { User } from '../../../../Models/user';
 
-export interface TaskForm {
-  name: FormControl<string>;
-  description: FormControl<string>;
-  status: FormControl<Status>;
-  estimate: FormControl<number>;
-  assignee: FormControl<User | null>;
-  reporter: FormControl<User | null>;
-  labels: FormControl<string>;
-  sprint: FormControl<number>;
-  prior: FormControl<Prior>;
-}
+import {TaskFormService} from '../../../../Serves/task-form.service/task-form-service.service'
 
 @Component({
   selector: 'app-edit-backlog',
   templateUrl: './edit-backlog.component.html',
-  styleUrls: ['./edit-backlog.component.css']
+  styleUrls: ['./edit-backlog.component.css'],
+  providers: [TaskFormService]
 })
 export class EditBacklogComponent implements OnInit, OnChanges {
-  @Input() task?: Task;
-  @Input() users: User[] | null = []; 
-  @Output() edit = new EventEmitter<Task>()
 
+  //Типизированная реактивная форма редактирования задачи
   taskForm!: FormGroup<TaskForm>;
 
-  // Списки значений из Enum для *ngFor в HTML
-  statuses = Object.values(Status);
-  priors = Object.values(Prior);
+  //Справочники статусов, приоритетов и функция сравнения пользователей из сервиса
+  readonly statuses = this.taskFormService.statuses;
+  readonly priors = this.taskFormService.priors;
+  readonly compareUsers = this.taskFormService.compareUsers;
   readonly Status = Status;
 
-  constructor(private fb: FormBuilder,) {};
+  // Редактируемая задача, переданная от родительского компонента
+  @Input() task?: Task;
 
+   // Список всех пользователей для выбора исполнителя (assignee)
+  @Input() users: User[] | null = []; 
+
+  // Событие отправки обновлённых данных задачи при сохранении формы
+  @Output() edit = new EventEmitter<Task>()
+
+  constructor(
+    private taskFormService: TaskFormService
+  ) {};
+
+  //Инициализирует форму и заполняет её данными, если объект `task` уже передан на момент создания компонента.
   ngOnInit(): void {
-    this.initForm();
-    if (this.task) {
-      this.patchForm(this.task);
-    }
+    this.taskForm = this.taskFormService.createForm();
+    if (this.task) this.patchForm(this.task);
   }
 
   // Обновляем форму, если @Input() task пришёл асинхронно (например, из NgRx Store)
@@ -49,54 +49,30 @@ export class EditBacklogComponent implements OnInit, OnChanges {
     }
   }
 
-  private initForm(): void {
-    this.taskForm = this.fb.nonNullable.group({
-      name: ['', [Validators.required, Validators.minLength(3)]],
-      description: [''],
-      status: [Status.InProgress, Validators.required],
-      estimate: [0, [Validators.required, Validators.min(0)]],
-      assignee: this.fb.control<User | null>(null),
-      reporter: this.fb.control<User | null>({  value: null,disabled: true }),
-      labels: [''],
-      sprint: [1, [Validators.required, Validators.min(1)]],
-      prior: [Prior.Medium, Validators.required]
-    });
-  }
-
+  //Заполняет контролы формы текущими значениями редактируемой задачи
   private patchForm(task: Task): void {
     this.taskForm.patchValue({
-      name: task.name,
-      description: task.description,
-      status: task.status,
-      estimate: task.estimate,
+      ...task,
       assignee: task.assignee ?? null,
       reporter: task.reporter ?? null,
-      labels: task.labels,
-      sprint: task.sprint,
-      prior: task.prior
     });
   }
 
-  // Тот самый недостающий метод для (ngSubmit)="onSubmit()"
+  //Обработчик отправки формы `(ngSubmit)`.
   onSubmit(): void {
     if (this.taskForm.invalid || !this.task) {
       this.taskForm.markAllAsTouched();
       return;
     }
 
-    const editTask: Task = {
-      ...this.task,
-      ...this.taskForm.getRawValue()
-    } as Task;
-
     // Отправляем действие. 
-    this.edit.emit(editTask)
+    this.edit.emit({
+      ... this.task,
+      ...this.taskForm.getRawValue()
+    })
   }
 
-  compareUsers(u1: User | null, u2: User | null): boolean {
-  return u1 && u2 ? u1.id === u2.id : u1 === u2;
-  }
-
+   //Обработчик переключателя (чекбокса) выполнения задачи.
   onStatusChange(event : Event): void{
     const isChecked = (event.target as HTMLInputElement).checked;
     this.taskForm.patchValue({
