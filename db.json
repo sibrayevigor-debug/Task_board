@@ -112,35 +112,14 @@
       ]
     },
     {
-      "name": "RRR",
-      "description": "TTTTT",
+      "name": "77",
+      "description": "ффф",
       "date": "2026-12-22",
-      "reporter": "1",
-      "userIds": [
-        "1",
-        "2"
-      ],
-      "id": "3PV4njXsNqc"
-    },
-    {
-      "name": "ss",
-      "description": "EEE",
-      "date": "2026-12-23",
-      "reporter": "1",
-      "userIds": [
-        "_pKUewOsbGE"
-      ],
-      "id": "OetH3J5Ma7o"
-    },
-    {
-      "name": "eee",
-      "description": "rrr",
-      "date": "2026-12-24",
       "reporter": "2",
       "userIds": [
-        "RaaUAtqGRGk"
+        "1"
       ],
-      "id": "XxYYp-twrfY"
+      "id": "0Ik1-V1WH8o"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

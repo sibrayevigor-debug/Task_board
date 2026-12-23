@@ -19,7 +19,7 @@ export class MainCalendarComponent {
   // Поток митингов текущего пользователя
   userMeetings$: Observable<Meeting[]> = this.store.select(selectCurrentUserMeetings);
 
-  // Поток всех пользователей из стора
+  // Поток всех пользователей из сторе
   users$: Observable<User[]> = this.store.select(selectAllUsers);
 
   //Поток данных текущего вошедшего пользователя (используется как автор встречи)

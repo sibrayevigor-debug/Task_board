@@ -1,18 +1,28 @@
 <div class="meetings-container" *ngIf="meeting$ | async as meetings">
   <h3>Запланированные митинги ({{ meetings.length }})</h3>
 
-  <!-- Если на этот день встреч нет -->
   <p *ngIf="meetings.length === 0" class="empty-text">
     На выбранную дату митингов нет.
   </p>
 
-  <!-- Список карточек митингов -->
-  <div class="meeting-card" *ngFor="let m of meetings">
-    <div class="meeting-info">
-      <strong>{{ m.name }}</strong>
-      <p *ngIf="m.description">{{ m.description }}</p>
-      <small>ID участников: {{ m.userIds.join(', ') }}</small>
-    </div>
+  <div class="meetings-column">
+    <div 
+      class="meeting-card" 
+      *ngFor="let m of meetings"
+      [class.my-meeting]="isReporter(m, currentUser$ | async)">
+      
+      <div class="meeting-info">
+        <div class="card-header">
+          <strong>{{ m.name }}</strong>
+          <span class="role-badge">
+            {{ isReporter(m, currentUser$ | async) ? 'Создатель' : 'Участник' }}
+          </span>
+        </div>
 
+        <p *ngIf="m.description">{{ m.description }}</p>
+        <small>Участники: {{ getParticipantNames(m.userIds, users$ | async) }}</small>
+      </div>
+    </div>
   </div>
 </div>
+

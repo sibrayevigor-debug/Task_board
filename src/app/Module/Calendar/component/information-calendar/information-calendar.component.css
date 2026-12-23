@@ -7,3 +7,38 @@
 .day-details {
   min-width: 320px;
 }
+
+.meetings-column {    
+  gap: 12px;            
+  align-items: stretch; 
+  margin-top: 12px;
+}
+
+.meeting-card {
+  flex: 1 1 220px;      
+  max-width: 300px;     
+  background-color: #9293df;
+  color: #000000;
+  padding: 12px 16px;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  word-break: break-word;
+}
+
+.meeting-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meeting-info p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Оформление для СОЗДАТЕЛЯ (reporter) */
+.meeting-card.my-meeting {
+  background-color: #df92b0; /* ваш насыщенный фон */
+  color: #000000;
+}
