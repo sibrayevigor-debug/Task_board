@@ -17,9 +17,6 @@ import { UpdateStatusBacklogComponent } from './component/update-status-backlog/
 
 import {SharedModule} from '../Shared/shared.module';
 
-
-
-
 const routes: Routes = [
   { path: '', component: MainBacklogComponent,
     children: [

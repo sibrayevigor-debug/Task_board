@@ -23,7 +23,15 @@
         <p *ngIf="m.description">{{ m.description }}</p>
         <small>Участники: {{ getParticipantNames(m.userIds, users$ | async) }}</small>
       </div>
+
+      <app-delet-calendar
+        *ngIf="isReporter(m, vm.user) && m.id !== undefined"
+        [id]="m.id"
+        (delete)="onDeleteMeeting($event)">
+      </app-delet-calendar>
     </div>
   </div>
 </div>
+
+
 

@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable, switchMap, map, EMPTY} from 'rxjs';
 
@@ -7,6 +7,7 @@ import { Meeting, MeetingRole } from '../../../../Models/meeting';
 import { User } from '../../../../Models/user';
 import {selectCurrentUserMeetings } from '../../../../Store/meeting/selector';
 import { selectAllUsers, selectCurrentUser } from '../../../../Store/user/selectors';
+import { deletMeeting } from 'src/app/Store/meeting/action';
 
 @Component({
   selector: 'app-information-calendar',
@@ -33,9 +34,9 @@ export class InformationCalendarComponent implements OnInit{
   }));
 
   constructor(
-    private store: Store
+    private store: Store,
+    private router: Router,
   ){}
-
 
   ngOnInit(): void {}
 
@@ -56,15 +57,15 @@ export class InformationCalendarComponent implements OnInit{
   } 
 
   // Возвращает роль пользователя для отображения в бейдже карточки
-getUserRoleLabel(meeting: Meeting, currentUser: User | null): MeetingRole {
-  const creator = this.isReporter(meeting, currentUser);
-  const participant = this.isParticipant(meeting, currentUser);
+  getUserRoleLabel(meeting: Meeting, currentUser: User | null): MeetingRole {
+    const creator = this.isReporter(meeting, currentUser);
+    const participant = this.isParticipant(meeting, currentUser);
 
-  if (creator && participant) return MeetingRole.Organizer;
-  if (creator) return MeetingRole.Creator;
-  if (participant) return MeetingRole.Participant;
-  return MeetingRole.None;
-}
+    if (creator && participant) return MeetingRole.Organizer;
+    if (creator) return MeetingRole.Creator;
+    if (participant) return MeetingRole.Participant;
+    return MeetingRole.None;
+  }
 
   //Преобразует массив ID участников в строку с их именами.
   getParticipantNames(userIds: (number | string)[], users: User[] | null): string {
@@ -78,4 +79,10 @@ getUserRoleLabel(meeting: Meeting, currentUser: User | null): MeetingRole {
       })
     .join(', ');
   }
+
+  // Удаляет задачу по id и перенаправляет пользователя на общий список задач
+    onDeleteMeeting(id: string | number): void {
+      this.store.dispatch(deletMeeting({ id }));
+      this.router.navigate(['/calendar']);
+    }
 }
