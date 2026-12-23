@@ -3,11 +3,11 @@ import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 
 import { Meeting } from '../../../../Models/meeting';
-import { loadMeetings } from '../../../../Store/meeting/action';
+import { createMeeting, loadMeetings } from '../../../../Store/meeting/action';
 import { selectCurrentUserMeetings } from '../../../../Store/meeting/selector';
 import { User } from '../../../../Models/user';
 import { loadUsers } from '../../../../Store/user/action';
-import { selectAllUsers } from '../../../../Store/user/selectors'
+import { selectAllUsers, selectCurrentUser } from '../../../../Store/user/selectors'
 
 @Component({
   selector: 'app-main-calendar',
@@ -22,10 +22,16 @@ export class MainCalendarComponent {
   // Поток всех пользователей из стора
   users$: Observable<User[]> = this.store.select(selectAllUsers);
 
+  currentUser$: Observable<User | null> = this.store.select(selectCurrentUser);
+
   constructor(private store: Store) { }
 
   ngOnInit(): void {
     this.store.dispatch(loadMeetings());
     this.store.dispatch(loadUsers());
-    }
+  }
+
+  onCreateMeeting(newMeeting: Omit<Meeting, 'id'>): void {
+      this.store.dispatch(createMeeting({ meeting: newMeeting }));
+  }
 }

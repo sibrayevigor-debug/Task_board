@@ -63,13 +63,14 @@ export class AdditionBacklogComponent implements OnInit ,OnChanges {
 
   // Обработчик отправки формы
   onSubmit(): void{
+
     // Если форма заполнена с ошибками — помечаем все поля как «тронутые»  и прерываем отправку
     if (this.taskForm.invalid) {
       this.taskForm.markAllAsTouched();
       return;
     }
 
-     // Получаем значения формы в локальную переменную (не свойство класса)
+    // Получаем значения формы в локальную переменную (не свойство класса)
     const raw = this.taskForm.getRawValue();
 
     // Формируем объект задачи без поля id (Omit<Task, 'id'>) для отправки в сервис

@@ -6,5 +6,9 @@
   </div>
 </div>
 
-<app-create-calendar [users]="(users$ | async) || []"></app-create-calendar>
+<app-create-calendar
+  [users]="(users$ | async) || []"
+  [currentUser]="currentUser$ | async"
+  (create)="onCreateMeeting($event)">
+</app-create-calendar>
 

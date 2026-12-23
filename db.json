@@ -43,7 +43,7 @@
     {
       "name": "x",
       "description": "",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "estimate": 0,
       "assignee": {
         "id": "1",
@@ -103,9 +103,34 @@
     {
       "id": "1",
       "name": "Дейли стендап",
+      "reporter": "1",
       "description": "Обсуждение задач спринта",
       "date": "2026-12-22",
-      "userIds": ["1", "2"]
+      "userIds": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "RRR",
+      "description": "TTTTT",
+      "date": "2026-12-22",
+      "reporter": "1",
+      "userIds": [
+        "1",
+        "2"
+      ],
+      "id": "3PV4njXsNqc"
+    },
+    {
+      "name": "ss",
+      "description": "EEE",
+      "date": "2026-12-23",
+      "reporter": "1",
+      "userIds": [
+        "_pKUewOsbGE"
+      ],
+      "id": "OetH3J5Ma7o"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
