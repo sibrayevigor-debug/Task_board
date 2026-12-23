@@ -87,6 +87,5 @@ export class EditCalendarComponent implements OnInit, OnChanges{
       reporter:  raw.reporter ? raw.reporter.id : this.meeting.reporter,
       userIds: raw.nameUser.map(user => user.id)
     });
-
   }
 }

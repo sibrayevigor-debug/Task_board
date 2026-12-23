@@ -1,13 +1,17 @@
 <div class="calendar">
+    <!-- Шапка календаря: навигация по месяцам и отображение текущего месяца и года -->
   <div class="calendar-header">
     <button type="button" (click)="changeMouth(-1)">←</button>
     <span class="month-title">{{ currentData | date:'LLLL yyyy' }}</span>
     <button type="button" (click)="changeMouth(1)">→</button>
   </div>
 
+   <!-- Сетка календаря -->
   <div class="calendar-grid">
+    <!-- Заголовки дней недели (Пн - Вс) -->
     <div class="weekday" *ngFor="let w of weekDays">{{ w }}</div>
 
+    <!-- Ячейка отдельного дня (null используется для пустых ячеек в начале месяца) -->
     <div
       class="day"
       *ngFor="let day of days"
@@ -15,14 +19,17 @@
       [class.today]="isToday(day)"
       [class.selected]="isSelect(day)"
       (click)="selectDate(day)"
-      [routerLink]="day ? ['/calendar', formatData(day)] : null">
+      [routerLink]="day ? ['/calendar', day.dateStr] : null">
       
-      <div>{{ day ? day.getDate() : '' }}</div>
+      <!-- Число месяца (пусто, если ячейка не относится к текущему месяцу) -->
+      <div>{{ day ? day.date.getDate() : '' }}</div>
 
+      <!-- Список встреч (бейджей) внутри ячейки выбранного дня -->
       <div class="day-meetings" *ngIf="day">
+         <!-- Бейдж конкретной встречи с цветовой подсветкой роли текущего пользователя -->
         <div 
         class="meeting-badge" 
-        *ngFor="let m of meetingsByDate[formatData(day)]"
+        *ngFor="let m of meetingsByDate[day.dateStr]"
         [class.my-meeting]="isReporter(m) && !isParticipant(m)"
         [class.organizer-meeting]="isReporter(m) && isParticipant(m)">
            {{ m.name }}

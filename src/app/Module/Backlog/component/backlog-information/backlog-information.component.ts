@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import {combineLatest, EMPTY, Observable, switchMap, map} from 'rxjs';
@@ -15,6 +15,11 @@ import { selectAllUsers, selectCurrentUser } from '../../../../Store/user/select
   styleUrls: ['./backlog-information.component.css']
 })
 export class BacklogInformationComponent {
+
+  //Зависимости (все в едином стиле через inject)
+    private route = inject(ActivatedRoute);
+    private store = inject(Store);
+    private router = inject(Router);
   
   // Поток со списком всех пользователей из NgRx Store
   users$: Observable<User[]> = this.store.select(selectAllUsers);
@@ -67,13 +72,6 @@ export class BacklogInformationComponent {
     })
   );
   
-
-  constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private store: Store
-  ){}
-
   // Сохраняет изменения задачи и убирает query-параметры (выходит из режима ?edit=true)
   onSaveTask(updatedTask: Task): void {
     this.store.dispatch(putTask({ task: updatedTask }));

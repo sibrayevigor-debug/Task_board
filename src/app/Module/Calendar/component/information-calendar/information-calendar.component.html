@@ -1,4 +1,4 @@
-<div class="meetings-container" *ngIf="meeting$ | async as meetings">
+<div class="meetings-container" *ngIf="meetings$ | async as meetings">
   <h3>Запланированные митинги ({{ meetings.length }})</h3>
 
   <p *ngIf="meetings.length === 0" class="empty-text">

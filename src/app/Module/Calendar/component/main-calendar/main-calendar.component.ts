@@ -14,8 +14,11 @@ import { selectAllUsers, selectCurrentUser } from '../../../../Store/user/select
   templateUrl: './main-calendar.component.html',
   styleUrls: ['./main-calendar.component.css']
 })
-export class MainCalendarComponent {
+export class MainCalendarComponent implements OnInit{
 
+  //Зависимости (все в едином стиле через inject)
+  private store = inject(Store);
+ 
   // Поток митингов текущего пользователя
   userMeetings$: Observable<Meeting[]> = this.store.select(selectCurrentUserMeetings);
 
@@ -24,8 +27,6 @@ export class MainCalendarComponent {
 
   //Поток данных текущего вошедшего пользователя (используется как автор встречи)
   currentUser$: Observable<User | null> = this.store.select(selectCurrentUser);
-
-  constructor(private store: Store) { }
 
   //При инициализации компонента запрашиваем актуальные списки
   ngOnInit(): void {

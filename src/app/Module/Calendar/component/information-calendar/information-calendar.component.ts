@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable, switchMap, map, EMPTY} from 'rxjs';
@@ -14,9 +14,12 @@ import { deletMeeting, putMeeting } from 'src/app/Store/meeting/action';
   templateUrl: './information-calendar.component.html',
   styleUrls: ['./information-calendar.component.css']
 })
-export class InformationCalendarComponent implements OnInit{
+export class InformationCalendarComponent {
 
+  //Зависимости (все в едином стиле через inject)
   private route = inject(ActivatedRoute);
+  private store = inject(Store);
+  private router = inject(Router);
 
   // Встреча, открытая в данный момент в режиме редактирования (null — режим просмотра)
   editingMeeting: Meeting | null = null;
@@ -28,7 +31,7 @@ export class InformationCalendarComponent implements OnInit{
   currentUser$: Observable<User | null> = this.store.select(selectCurrentUser);
 
   // Получаем дату из параметров маршрута (:date) и фильтруем митинги текущего пользователя за этот день
-  meeting$: Observable<Meeting[]> = this.route.paramMap.pipe(switchMap(params => {
+  meetings$: Observable<Meeting[]> = this.route.paramMap.pipe(switchMap(params => {
     const date = params.get('date');
     if (!date)  return EMPTY;
     return this.store.select(selectCurrentUserMeetings).pipe(
@@ -36,12 +39,6 @@ export class InformationCalendarComponent implements OnInit{
     )
   }));
 
-  constructor(
-    private store: Store,
-    private router: Router,
-  ){}
-
-  ngOnInit(): void {}
 
   // Переключает выбранную карточку митинга в режим редактирования
   startEdit(meeting: Meeting): void {
