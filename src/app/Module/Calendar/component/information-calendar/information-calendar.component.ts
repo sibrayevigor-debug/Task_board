@@ -30,8 +30,6 @@ export class InformationCalendarComponent implements OnInit{
     
   }
 
-  
-
   constructor(
       private store: Store
     ){}

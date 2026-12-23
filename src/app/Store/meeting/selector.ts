@@ -24,7 +24,8 @@ export const selectCurrentUserMeetings = createSelector(
     (meetings, currentUser) => {
       if (!currentUser) return [];
       return meetings.filter((meeting) => 
-        meeting.userIds.some(id => String(id) === String(currentUser.id)) 
+        meeting.userIds.some(id => String(id) === String(currentUser.id)) ||
+        String(meeting.reporter) === String(currentUser.id)
       );
     }
   );

@@ -1,4 +1,4 @@
-import { Component , OnInit, Input} from '@angular/core';
+import { Component , OnInit, OnChanges, Input, SimpleChanges} from '@angular/core';
 import { Meeting } from '../../../../Models/meeting';
 
 @Component({
@@ -6,9 +6,10 @@ import { Meeting } from '../../../../Models/meeting';
   templateUrl: './grid-calendar.component.html',
   styleUrls: ['./grid-calendar.component.css']
 })
-export class GridCalendarComponent implements OnInit {
+export class GridCalendarComponent implements OnInit, OnChanges {
 
   @Input() meeting:  Meeting[] | null = [];
+  meetingsByDate: Record<string, Meeting[]> = {};
   currentData = new Date();
   selectData: Date | null = null;
   days: (Date | null)[] = [];
@@ -18,6 +19,13 @@ export class GridCalendarComponent implements OnInit {
     this.buildCalendare();
   }
 
+  ngOnChanges(): void {
+    this.meetingsByDate ={};
+    for (const m of this.meeting ?? []){
+      (this.meetingsByDate[m.date] ??=[]).push(m);
+    }
+  }
+
   buildCalendare() : void{
     this.days = [];
     const year = this.currentData.getFullYear();
@@ -25,8 +33,6 @@ export class GridCalendarComponent implements OnInit {
 
     const firstDayIndex =(new Date(year, month, 1).getDay() + 6) % 7;
     const daysInMouth = new Date(year, month+1, 0).getDate();
-
-    
 
     for(let i =0; i < firstDayIndex; i++){
       this.days.push(null);
