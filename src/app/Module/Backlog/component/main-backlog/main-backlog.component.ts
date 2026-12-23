@@ -19,17 +19,27 @@ export class MainBacklogComponent implements OnInit {
 
   constructor(
     private store: Store,
-    private route: Router ) {}
+    private route: Router 
+  ) {}
 
+  //Поток отфильтрованных задач для отображения в списке Backlog
   tasks$: Observable<Task[]> = this.store.select(selectFilteredTasks);
+
+  //Поток состояния загрузки задач (используется для показа спиннера)
   isLoading$: Observable<boolean> = this.store.select(loadindSpinerTasks);
+
+  // Поток всех пользователей из стора
   users$: Observable<User[]> = this.store.select(selectAllUsers);
+
+  //Поток данных текущего вошедшего пользователя (используется как автор встречи)
   currentUser$: Observable<User | null> = this.store.select(selectCurrentUser);
 
+  //При инициализации компонента запрашиваем актуальные списки
   ngOnInit(): void {
     this.store.dispatch(loadTasks());
   }
 
+  //Обработчик события создания новой встречи из дочернего компонента формы.
   onCreateTask(newTask: Omit<Task, 'id'>): void {
     this.store.dispatch(createTask({ task: newTask }));
   }

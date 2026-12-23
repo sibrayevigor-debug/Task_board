@@ -22,16 +22,19 @@ export class MainCalendarComponent {
   // Поток всех пользователей из стора
   users$: Observable<User[]> = this.store.select(selectAllUsers);
 
+  //Поток данных текущего вошедшего пользователя (используется как автор встречи)
   currentUser$: Observable<User | null> = this.store.select(selectCurrentUser);
 
   constructor(private store: Store) { }
 
+  //При инициализации компонента запрашиваем актуальные списки
   ngOnInit(): void {
     this.store.dispatch(loadMeetings());
     this.store.dispatch(loadUsers());
   }
 
+  //Обработчик события создания новой встречи из дочернего компонента формы.
   onCreateMeeting(newMeeting: Omit<Meeting, 'id'>): void {
-      this.store.dispatch(createMeeting({ meeting: newMeeting }));
+    this.store.dispatch(createMeeting({ meeting: newMeeting }));
   }
 }

@@ -88,8 +88,4 @@ export class AdditionBacklogComponent implements OnInit ,OnChanges {
     this.taskForm.reset();
     this.taskForm.controls.reporter.setValue(this.currentUser);
   }
-
-  compareUsers(u1: User | null, u2: User | null): boolean {
-  return u1 && u2 ? u1.id === u2.id : u1 === u2;
-}
 }

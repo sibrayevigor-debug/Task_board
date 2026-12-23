@@ -15,6 +15,7 @@ import { selectAllUsers, selectCurrentUser } from '../../../../Store/user/select
   styleUrls: ['./backlog-information.component.css']
 })
 export class BacklogInformationComponent {
+  
   // Поток со списком всех пользователей из NgRx Store
   users$: Observable<User[]> = this.store.select(selectAllUsers);
 
