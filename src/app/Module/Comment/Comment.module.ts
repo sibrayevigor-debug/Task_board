@@ -12,13 +12,6 @@ import{ MainCommentComponent } from './component/main-comment/main-comment.compo
 
 import {SharedModule} from '../Shared/shared.module';
 
-const routes: Routes = [
-  { path: '', component: MainCommentComponent,
-    children: [
-      { path: ':id', component: MainCommentComponent }
-    ]
-  }
-];
 
 @NgModule({
   declarations: [
@@ -28,9 +21,11 @@ const routes: Routes = [
     CommonModule,
     ReactiveFormsModule,
     SharedModule,
-    RouterModule.forChild(routes),
     StoreModule.forFeature('comments', commentsReducer),
     EffectsModule.forFeature([CommentEffects])
+  ],
+  exports: [
+    MainCommentComponent 
   ],
   providers: [],
   bootstrap: []

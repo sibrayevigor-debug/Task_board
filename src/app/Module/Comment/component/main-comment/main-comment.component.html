@@ -1,1 +1,6 @@
-<p>main-comment works!</p>
+<ul class="comment-list">
+  <li class="comment-item" *ngFor="let comment of comments$ | async">
+    {{ comment.userId }}
+    {{ comment.message }}
+  </li>
+</ul>

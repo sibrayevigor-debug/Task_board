@@ -4,7 +4,7 @@
       "id": "1",
       "name": "Настроить маршрутизацию",
       "description": "Добавить lazy-loading модули для Backlog и Board",
-      "status": "COMPLETED",
+      "status": "IN_PROGRESS",
       "estimate": 3,
       "assignee": {
         "id": 1,
@@ -43,7 +43,7 @@
     {
       "name": "x",
       "description": "",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "estimate": 0,
       "assignee": {
         "id": "1",
@@ -59,7 +59,7 @@
       "id": "r3SsSnjwZWc"
     },
     {
-      "name": "ssss",
+      "name": "ssssжж",
       "description": "ww",
       "status": "COMPLETED",
       "estimate": 2,
@@ -132,6 +132,23 @@
       "id": "LrEjQB9yEIQ"
     }
   ],
-  "comments":[],
+  "comments": [{
+      "id": "1",
+      "message": "Маршрутизация настроена, осталось проверить lazy-loading.",
+      "userId": "1",
+      "taskId": "r3SsSnjwZWc"
+    },
+    {
+      "id": "2",
+      "message": "Отлично, проверю сегодня после стендапа.",
+      "userId": "2",
+      "taskId": "yHVfQvEN2h8"
+    },
+    {
+      "id": "3",
+      "message": "Нужно уточнить детали по этой задаче.",
+      "userId": "1",
+      "taskId": "yHVfQvEN2h8"
+    }],
   "$schema": "./node_modules/json-server/schema.json"
 }
