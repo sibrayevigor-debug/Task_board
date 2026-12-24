@@ -9,13 +9,16 @@ import { commentsReducer } from '../../Store/comment/reducer';
 import { CommentEffects } from '../../Store/comment/effects';
 
 import{ MainCommentComponent } from './component/main-comment/main-comment.component'
+import { CreateCommentComponent } from './component/create-comment/create-comment.component';
 
 import {SharedModule} from '../Shared/shared.module';
 
 
+
 @NgModule({
   declarations: [
-    MainCommentComponent
+    MainCommentComponent,
+    CreateCommentComponent
   ],
   imports: [
     CommonModule,
