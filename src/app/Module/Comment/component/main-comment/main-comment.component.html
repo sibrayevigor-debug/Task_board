@@ -2,6 +2,13 @@
   <li class="comment-item" *ngFor="let comment of comments">
     <strong>{{ getName(comment.userId, users$ | async) }}:</strong>
     {{ comment.message }}
+
+    <app-delet-component
+    *ngIf="isCommentAuthor(comment, currentUser$ | async)"
+    [id]="comment.id"
+    (delete)="onDeleteTask($event)">
+    </app-delet-component>
+
   </li>
 </ul>
 

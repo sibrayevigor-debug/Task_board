@@ -5,7 +5,7 @@ import {combineLatest, EMPTY, Observable, switchMap, map} from 'rxjs';
 
 import { Comment } from '../../../../Models/comment';
 import { User } from '../../../../Models/user';
-import { loadCommentTaskId, createComment } from '../../../../Store/comment/action';
+import { loadCommentTaskId, createComment, deletComment } from '../../../../Store/comment/action';
 import { selectCommentsByTaskId } from '../../../../Store/comment/selector';
 import { selectAllUsers, selectCurrentUser } from '../../../../Store/user/selectors';
 
@@ -40,6 +40,12 @@ export class MainCommentComponent {
     return this.store.select(selectCommentsByTaskId(taskId));
   }));
 
+  // Проверяем, является ли текущий пользователь автором (reporter) задачи
+  isCommentAuthor(comment: Comment, currentUser: User| null): boolean {
+    if(!currentUser) return false
+    return String(currentUser.id) === String(comment.userId)
+  }
+
   //Преобразует ID участника в строку с их именум.
   getName(userId: number | string, users: User[] | null): string {
 
@@ -50,7 +56,12 @@ export class MainCommentComponent {
   }
 
   //Обработчик события создания нового коментария из дочернего компонента формы.
-    onCreateComment(newComment: Omit<Comment, 'id'>): void {
-      this.store.dispatch(createComment({ comment: newComment }));
-    }
+  onCreateComment(newComment: Omit<Comment, 'id'>): void {
+    this.store.dispatch(createComment({ comment: newComment }));
+  }
+
+  // Удаляет задачу по id и перенаправляет пользователя на общий список задач
+  onDeleteTask(id: string | number): void {
+    this.store.dispatch(deletComment({ id }));
+  }
 }

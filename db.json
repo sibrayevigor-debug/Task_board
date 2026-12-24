@@ -174,12 +174,6 @@
       "userId": "1",
       "taskId": "1",
       "id": "ai_DGIL7r4c"
-    },
-    {
-      "message": "ddd",
-      "userId": "2",
-      "taskId": "1",
-      "id": "wPtTtN7HZK0"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
