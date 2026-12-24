@@ -13,8 +13,6 @@ import { CreateCommentComponent } from './component/create-comment/create-commen
 
 import {SharedModule} from '../Shared/shared.module';
 
-
-
 @NgModule({
   declarations: [
     MainCommentComponent,

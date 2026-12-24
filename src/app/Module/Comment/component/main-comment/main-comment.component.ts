@@ -5,9 +5,9 @@ import {combineLatest, EMPTY, Observable, switchMap, map} from 'rxjs';
 
 import { Comment } from '../../../../Models/comment';
 import { User } from '../../../../Models/user';
-import { loadCommentTaskId } from '../../../../Store/comment/action';
+import { loadCommentTaskId, createComment } from '../../../../Store/comment/action';
 import { selectCommentsByTaskId } from '../../../../Store/comment/selector';
-import { selectAllUsers } from '../../../../Store/user/selectors';
+import { selectAllUsers, selectCurrentUser } from '../../../../Store/user/selectors';
 
 @Component({
   selector: 'app-main-comment',
@@ -23,6 +23,14 @@ export class MainCommentComponent {
 
   // Поток всех пользователей из сторе
   users$: Observable<User[]> = this.store.select(selectAllUsers);
+  
+  // Поток с текущим авторизованным пользователем
+  currentUser$: Observable<User | null> = this.store.select(selectCurrentUser);
+
+  // Поток с текущим id
+  taskId$: Observable<string | null> = this.route.paramMap.pipe(
+    map(params => params.get('id'))
+  )
 
   // Получаем taskId коминтария из параметров маршрута, запрашиваем её в Store и подписываемся на выборку по id
   comments$: Observable<Comment[] | undefined> = this.route.paramMap.pipe(switchMap(params => {
@@ -40,4 +48,9 @@ export class MainCommentComponent {
     const user = users.find(u => String(u.id) === String(userId));
     return user ? user.name : `ID: ${userId}`
   }
+
+  //Обработчик события создания нового коментария из дочернего компонента формы.
+    onCreateComment(newComment: Omit<Comment, 'id'>): void {
+      this.store.dispatch(createComment({ comment: newComment }));
+    }
 }

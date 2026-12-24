@@ -1,8 +1,5 @@
 import { FormControl } from '@angular/forms';
 
-import {User} from './user'
-import {Task} from './task'
-
 export interface Comment{
     id: number | string;
     message: string;

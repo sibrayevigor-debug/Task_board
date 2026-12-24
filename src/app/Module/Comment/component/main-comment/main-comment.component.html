@@ -1,8 +1,12 @@
-<ng-container *ngIf="users$ | async as users">
-  <ul class="comment-list">
-    <li class="comment-item" *ngFor="let comment of comments$ | async">
-      <strong>{{ getName(comment.userId, users) }}:</strong>
-      {{ comment.message }}
-    </li>
+<ul class="comment-list" *ngIf="comments$ | async as comments">
+  <li class="comment-item" *ngFor="let comment of comments">
+    <strong>{{ getName(comment.userId, users$ | async) }}:</strong>
+    {{ comment.message }}
+  </li>
 </ul>
-</ng-container>
+
+<app-create-comment
+  [currentTaskId]="taskId$ | async"
+  [currentUserId]="(currentUser$ | async)?.id ?? null"
+  (create)="onCreateComment($event)">
+</app-create-comment>

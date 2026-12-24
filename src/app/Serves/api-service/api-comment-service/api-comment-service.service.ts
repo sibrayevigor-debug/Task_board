@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 
 import { Comment } from '../../../Models/comment'
 
@@ -16,7 +16,9 @@ export class ApiCommentService {
 
   // GET: поиск коминтария по taskId
   getCommentByTaskId(taskId: string | number): Observable<Comment[]> {
-  return this.http.get<Comment[]>(`${this.apiUrl}?taskId=${taskId}`);
+  return this.http.get<Comment[]>(this.apiUrl).pipe(
+    map(comments => comments.filter(c => String(c.taskId) === String(taskId)))
+  );
   }
 
   // POST: создать нового коминтария на сервере
