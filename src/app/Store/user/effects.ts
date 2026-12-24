@@ -5,7 +5,7 @@ import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap, tap } from 'rxjs/operators';
 
 import { ToastService } from '../../Serves/toast-service.service/toast-service.service'; 
-import { ApiUserService } from '../../Serves/api-user-service/api-user-service.service';
+import { ApiUserService } from '../../Serves/api-service/api-user-service/api-user-service.service';
 import * as UserActions from './action';
 
 @Injectable()

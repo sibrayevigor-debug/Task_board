@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-import {Task , Status} from '../../Models/task'
+import {Task , Status} from '../../../Models/task'
 
 @Injectable({
   providedIn: 'root'

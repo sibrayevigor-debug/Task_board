@@ -4,7 +4,7 @@ import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap, tap } from 'rxjs/operators';
 
 import { ToastService } from '../../Serves/toast-service.service/toast-service.service'; 
-import { ApiMeetingService } from '../../Serves/api-meeting-service/api-meeting-service.service';
+import { ApiMeetingService } from '../../Serves/api-service/api-meeting-service/api-meeting-service.service';
 import * as MeetingActions from './action';
 
 @Injectable()

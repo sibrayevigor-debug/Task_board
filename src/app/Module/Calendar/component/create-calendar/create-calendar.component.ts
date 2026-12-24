@@ -4,7 +4,7 @@ import { FormGroup} from '@angular/forms';
 import {User} from '../../../../Models/user';
 import {Meeting , MeetingForm} from '../../../../Models/meeting';
 
-import {MeetingFormService} from '../../../../Serves/meeting-form-service/meeting-form-service.service'
+import {MeetingFormService} from '../../../../Serves/form-service/meeting-form-service/meeting-form-service.service'
 
 @Component({
   selector: 'app-create-calendar',
