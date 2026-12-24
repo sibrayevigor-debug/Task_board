@@ -10,7 +10,8 @@ import { UsersEffects } from './Store/user/effects';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 
-import {SharedModule} from './Module/Shared/shared.module'
+import {SharedModule} from './Module/Shared/shared.module';
+
 
 @NgModule({
   declarations: [
