@@ -1,14 +1,29 @@
 <ul class="comment-list" *ngIf="comments$ | async as comments">
   <li class="comment-item" *ngFor="let comment of comments">
     <strong>{{ getName(comment.userId, users$ | async) }}:</strong>
-    {{ comment.message }}
 
-    <app-delet-component
-    *ngIf="isCommentAuthor(comment, currentUser$ | async)"
-    [id]="comment.id"
-    (delete)="onDeleteTask($event)">
-    </app-delet-component>
+    <!-- Обычный режим просмотра -->
+    <ng-container *ngIf="updateComment?.id !== comment.id; else updateMode">
+      <span>{{ comment.message }}</span>
 
+      <ng-container *ngIf="isCommentAuthor(comment, currentUser$ | async)">
+        <button type="button" (click)="startUpdate(comment)">Update</button>
+        <app-delet-component
+          [id]="comment.id"
+          (delete)="onDeleteTask($event)">
+        </app-delet-component>
+      </ng-container>
+    </ng-container>
+
+    <!-- Режим редактирования -->
+    <ng-template #updateMode>
+      <app-update-comment
+        [comment]="comment"
+        (update)="onUpdateComment($event)"
+        (cancel)="cancelUpdate()">
+      </app-update-comment>
+      <button type="button" (click) ='cancelUpdate()'>Cancel</button>
+    </ng-template>
   </li>
 </ul>
 

@@ -2,14 +2,14 @@ import { Component, OnChanges, Input, Output, EventEmitter, SimpleChanges } from
 import { FormGroup } from '@angular/forms';
 
 import { Comment, CommentForm } from '../../../../Models/comment';
-import { User } from '../../../../Models/user';
 
 import { CommentFormServiceService } from '../../../../Serves/form-service/comment-form-service/comment-form-service.service'
 
 @Component({
   selector: 'app-create-comment',
   templateUrl: './create-comment.component.html',
-  styleUrls: ['./create-comment.component.css']
+  styleUrls: ['./create-comment.component.css'],
+  providers: [CommentFormServiceService]
 })
 export class CreateCommentComponent implements  OnChanges{
 

@@ -5,7 +5,7 @@ import {combineLatest, EMPTY, Observable, switchMap, map} from 'rxjs';
 
 import { Comment } from '../../../../Models/comment';
 import { User } from '../../../../Models/user';
-import { loadCommentTaskId, createComment, deletComment } from '../../../../Store/comment/action';
+import { loadCommentTaskId, createComment, deletComment, patchComment } from '../../../../Store/comment/action';
 import { selectCommentsByTaskId } from '../../../../Store/comment/selector';
 import { selectAllUsers, selectCurrentUser } from '../../../../Store/user/selectors';
 
@@ -19,7 +19,9 @@ export class MainCommentComponent {
   //Зависимости (все в едином стиле через inject)
   private route = inject(ActivatedRoute);
   private store = inject(Store);
-  private router = inject(Router);
+
+  // Коминтарий, открытая в данный момент в режиме редактирования (null — режим просмотра)
+  updateComment: Comment | null = null;
 
   // Поток всех пользователей из сторе
   users$: Observable<User[]> = this.store.select(selectAllUsers);
@@ -39,6 +41,17 @@ export class MainCommentComponent {
     this.store.dispatch(loadCommentTaskId({taskId}));
     return this.store.select(selectCommentsByTaskId(taskId));
   }));
+
+  // Переключает выбранную карточку митинга в режим редактирования
+  startUpdate(comment: Comment): void {
+    this.updateComment = comment;
+  }
+  
+  // Отменяет редактирование и возвращает карточку в режим просмотра
+  cancelUpdate(): void {
+    this.updateComment = null;
+  }
+
 
   // Проверяем, является ли текущий пользователь автором (reporter) задачи
   isCommentAuthor(comment: Comment, currentUser: User| null): boolean {
@@ -60,8 +73,13 @@ export class MainCommentComponent {
     this.store.dispatch(createComment({ comment: newComment }));
   }
 
-  // Удаляет задачу по id и перенаправляет пользователя на общий список задач
+  // Удаляет задачу по id 
   onDeleteTask(id: string | number): void {
     this.store.dispatch(deletComment({ id }));
+  }
+
+  onUpdateComment(updatedComment: Comment): void {
+  this.store.dispatch(patchComment({ comment: updatedComment }));
+  this.updateComment = null;
   }
 }

@@ -1,0 +1,20 @@
+<!-- Привязываем форму к объекту commentForm и вешаем обработчик отправки (ngSubmit) -->
+<form [formGroup]="commentForm" (ngSubmit)="onSubmit()" class="comment-form">
+    <!-- Сообщение -->
+    <div class="form-group">
+        <div class="form-group">
+            <label for="message">comment</label>
+            <textarea id="message" formControlName="message" ></textarea>
+        </div>
+
+        <!-- Вывод ошибки валидации, если пользователь коснулся поля и оставил его пустым -->
+        <div *ngIf="commentForm.controls.message.invalid && commentForm.controls.message.touched" class="error">
+        Enter your comment text
+        </div>
+    </div>
+
+    <!-- Кнопка отправки (type="submit" автоматически вызывает ngSubmit) -->
+    <button type="submit" [disabled]="commentForm.invalid">
+        Save
+    </button>
+</form>
