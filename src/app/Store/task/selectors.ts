@@ -68,7 +68,7 @@ export const selectFilteredTasks = createSelector(
       //Проверка по исполнителю
       const matchAssignee =
       !filters.assigneeName ||
-      (tasks.assignee !== undefined) && tasks.assignee?.name.toLocaleLowerCase().includes(assignee);
+      !!tasks.assignee?.some(u => u.name.toLocaleLowerCase().includes(assignee))
 
       //Проверка по автору
       const matchReporter =
@@ -97,7 +97,7 @@ export const selectCurrentUserTasks = createSelector(
   (tasks, currentUser) => {
     if (!currentUser) return [];
     return tasks.filter((tasks) => 
-    String(tasks.assignee?.id) === String(currentUser.id) ||
+    !!tasks.assignee?.some(u => String(u.id) === String(currentUser.id)) ||
     String(tasks.reporter?.id) === String(currentUser.id)
     )
   }

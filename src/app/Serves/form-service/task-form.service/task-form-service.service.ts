@@ -22,7 +22,7 @@ export class TaskFormService {
       description: [''],
       status: [Status.InProgress, Validators.required],
       estimate: [0, [Validators.required, Validators.min(0)]],
-      assignee: this.fb.control<User | null>(null),
+      assignee: this.fb.control<User[] | null>([]),
       reporter: this.fb.control<User | null>({ value: reporter, disabled: true }),
       labels: [''],
       sprint: [1, [Validators.required, Validators.min(1)]],

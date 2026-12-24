@@ -51,12 +51,12 @@ export class EditBacklogComponent implements OnInit, OnChanges {
 
   //Заполняет контролы формы текущими значениями редактируемой задачи
   private patchForm(task: Task): void {
-    this.taskForm.patchValue({
-      ...task,
-      assignee: task.assignee ?? null,
-      reporter: task.reporter ?? null,
-    });
-  }
+  this.taskForm.patchValue({
+    ...task,
+    assignee: task.assignee ?? [],
+    reporter: task.reporter ?? null,
+  });
+}
 
   //Обработчик отправки формы `(ngSubmit)`.
   onSubmit(): void {
@@ -65,14 +65,17 @@ export class EditBacklogComponent implements OnInit, OnChanges {
       return;
     }
 
+    const raw = this.taskForm.getRawValue();
+
     // Отправляем действие. 
     this.edit.emit({
-      ... this.task,
-      ...this.taskForm.getRawValue()
-    })
+    ...this.task,
+    ...raw,
+    assignee: raw.assignee?.length ? raw.assignee : null,
+    });
   }
 
-   //Обработчик переключателя (чекбокса) выполнения задачи.
+  //Обработчик переключателя (чекбокса) выполнения задачи.
   onStatusChange(event : Event): void{
     const isChecked = (event.target as HTMLInputElement).checked;
     this.taskForm.patchValue({

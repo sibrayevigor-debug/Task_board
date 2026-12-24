@@ -63,10 +63,20 @@
       "description": "ww",
       "status": "COMPLETED",
       "estimate": 2,
-      "assignee": {
-        "id": "1",
-        "name": "Алексей"
-      },
+      "assignee": [
+        {
+          "id": "2",
+          "name": "Мария"
+        },
+        {
+          "name": "sssss",
+          "id": "_pKUewOsbGE"
+        },
+        {
+          "name": "ssss",
+          "id": "RaaUAtqGRGk"
+        }
+      ],
       "reporter": {
         "id": "2",
         "name": "Мария"
@@ -75,6 +85,30 @@
       "sprint": 3,
       "prior": "MEDIUM",
       "id": "BlWHar6FK2Q"
+    },
+    {
+      "name": "еее",
+      "description": "кк",
+      "status": "IN_PROGRESS",
+      "estimate": 0,
+      "assignee": [
+        {
+          "id": "2",
+          "name": "Мария"
+        },
+        {
+          "name": "sssss",
+          "id": "_pKUewOsbGE"
+        }
+      ],
+      "reporter": {
+        "id": "2",
+        "name": "Мария"
+      },
+      "labels": "ее",
+      "sprint": 1,
+      "prior": "MEDIUM",
+      "id": "MAT80QHYEn4"
     }
   ],
   "users": [

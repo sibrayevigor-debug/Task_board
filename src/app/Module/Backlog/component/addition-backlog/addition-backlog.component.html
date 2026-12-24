@@ -38,12 +38,10 @@
     <input id="sprint" type="number" formControlName="sprint" min="1" />
   </div>
 
-  <!-- Исполнитель (Объект User, необязательное поле) -->
+  <!-- Исполнители (Массив объектов User[], необязательное поле) -->
   <div class="form-group">
-    <label for="assignee">assignee</label>
-    <!-- Для привязки объектов (User или null) используется [ngValue] -->
-    <select id="assignee" formControlName="assignee">
-      <option [ngValue]="null">Not assigned</option>
+    <label for="assignee">Assignee (hold down Ctrl/Cmd to select multiple)</label>
+    <select id="assignee" formControlName="assignee" multiple [compareWith]="compareUsers">
       <option *ngFor="let user of users" [ngValue]="user">
         {{ user.name }}
       </option>

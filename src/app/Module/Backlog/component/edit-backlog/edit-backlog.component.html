@@ -51,11 +51,10 @@
     <input id="sprint" type="number" formControlName="sprint" min="1" />
   </div>
 
-   <!-- Исполнитель -->
+  <!-- Исполнители -->
   <div class="form-group">
     <label for="assignee">assignee</label>
-    <select id="assignee" formControlName="assignee" [compareWith]="compareUsers">
-      <option [ngValue]="null">Not assigned</option>
+    <select id="assignee" formControlName="assignee" multiple [compareWith]="compareUsers">
       <option *ngFor="let user of users" [ngValue]="user">
         {{ user.name }}
       </option>

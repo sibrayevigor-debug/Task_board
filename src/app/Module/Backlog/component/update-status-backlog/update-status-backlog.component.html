@@ -15,7 +15,15 @@
     <p><strong>Priority:</strong> {{ task.prior }}</p>
     <p><strong>Estimate:</strong> {{ task.estimate }}</p>
     <p><strong>Sprint:</strong> {{ task.sprint }}</p>
-    <p><strong>Assignee:</strong> {{ task.assignee?.name || 'Unassigned' }}</p>
+    <p>
+        <strong>Assignee:</strong>
+        <ng-container *ngIf="task.assignee?.length; else unassignedTpl">
+            <span *ngFor="let user of task.assignee; let last = last">
+                {{ user.name }}{{ !last ? ', ' : '' }}
+            </span>
+        </ng-container>
+        <ng-template #unassignedTpl>Unassigned</ng-template>
+    </p>
     <p><strong>Reporter:</strong> {{ task.reporter?.name }}</p>
     <p><strong>Labels:</strong> {{ task.labels }}</p>
 </div>

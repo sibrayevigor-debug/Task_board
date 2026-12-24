@@ -63,7 +63,7 @@ export class AdditionBacklogComponent implements OnInit ,OnChanges {
     this.create.emit({
     ...raw,
     status: Status.InProgress,
-    assignee: raw.assignee,
+    assignee: raw.assignee?.length ? raw.assignee : null,
     reporter: this.currentUser 
     });
 

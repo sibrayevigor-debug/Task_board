@@ -68,7 +68,7 @@ export class BacklogInformationComponent {
   ]).pipe(
     map(([currentUser, isEditing, task, isReporter]) => {
       if (!currentUser || !isEditing || !task || isReporter) return false;
-      return currentUser.name === task.assignee?.name;
+      return !!task.assignee?.some(u => u.name === currentUser.name);
     })
   );
   

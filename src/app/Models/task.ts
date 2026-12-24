@@ -20,7 +20,7 @@ export interface Task {
   description: string;
   status: Status;
   estimate: number;
-  assignee: User | null;
+  assignee: User[] | null;
   reporter: User | null;
   labels: string;
   sprint:number;
@@ -43,7 +43,7 @@ export interface TaskForm {
   description: FormControl<string>;
   status: FormControl<Status>;
   estimate: FormControl<number>;
-  assignee: FormControl<User | null>;
+  assignee: FormControl<User[] | null>;
   reporter: FormControl<User | null>;
   labels: FormControl<string>;
   sprint: FormControl<number>;
