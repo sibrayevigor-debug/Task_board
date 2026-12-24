@@ -1,6 +1,8 @@
-<ul class="comment-list">
-  <li class="comment-item" *ngFor="let comment of comments$ | async">
-    {{ comment.userId }}
-    {{ comment.message }}
-  </li>
+<ng-container *ngIf="users$ | async as users">
+  <ul class="comment-list">
+    <li class="comment-item" *ngFor="let comment of comments$ | async">
+      <strong>{{ getName(comment.userId, users) }}:</strong>
+      {{ comment.message }}
+    </li>
 </ul>
+</ng-container>

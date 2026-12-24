@@ -4,8 +4,10 @@ import { Store } from '@ngrx/store';
 import {combineLatest, EMPTY, Observable, switchMap, map} from 'rxjs';
 
 import { Comment } from '../../../../Models/comment';
+import { User } from '../../../../Models/user';
 import { loadCommentTaskId } from '../../../../Store/comment/action';
 import { selectCommentsByTaskId } from '../../../../Store/comment/selector';
+import { selectAllUsers } from '../../../../Store/user/selectors';
 
 @Component({
   selector: 'app-main-comment',
@@ -19,6 +21,9 @@ export class MainCommentComponent {
   private store = inject(Store);
   private router = inject(Router);
 
+  // Поток всех пользователей из сторе
+  users$: Observable<User[]> = this.store.select(selectAllUsers);
+
   // Получаем taskId коминтария из параметров маршрута, запрашиваем её в Store и подписываемся на выборку по id
   comments$: Observable<Comment[] | undefined> = this.route.paramMap.pipe(switchMap(params => {
     const taskId = params.get('id');
@@ -26,4 +31,13 @@ export class MainCommentComponent {
     this.store.dispatch(loadCommentTaskId({taskId}));
     return this.store.select(selectCommentsByTaskId(taskId));
   }));
+
+  //Преобразует ID участника в строку с их именум.
+  getName(userId: number | string, users: User[] | null): string {
+
+    if (!users?.length) return `ID: ${userId}`;
+
+    const user = users.find(u => String(u.id) === String(userId));
+    return user ? user.name : `ID: ${userId}`
+  }
 }
