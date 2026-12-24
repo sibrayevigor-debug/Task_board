@@ -13,9 +13,9 @@ export const selectAllMeetings = createSelector(
 
 // Получаем статус загрузки (для отображения спиннера)
 export const loadindSpinerMeetings = createSelector(
-      selectMeetingsState,
-      (state) => state.loading
-  )
+  selectMeetingsState,
+  (state) => state.loading
+)
 
 // Митинги только для текущего авторизованного пользователя
 export const selectCurrentUserMeetings = createSelector(
