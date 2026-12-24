@@ -1,4 +1,5 @@
 import { createReducer, on } from '@ngrx/store';
+
 import { Task , TaskFilter} from '../../Models/task';
 import * as TaskActions from './actions';
 
@@ -32,9 +33,10 @@ export const initialState: TasksState = {
 
 // создаёт новое состояние на основе старого и пришедшего Action
 export const tasksReducer = createReducer( initialState,
-   // --- ЗАГРУЗКА ЗАДАЧИ ---
 
-   // Когда отправлено действие loadTasks: включаем индикатор загрузки и очищаем старые ошибки
+// --- ЗАГРУЗКА ЗАДАЧИ ---
+
+  // Когда отправлено действие loadTasks: включаем индикатор загрузки и очищаем старые ошибки
   on(TaskActions.loadTasks, (state) => ({ ...state,loading: true,error: null
   })),
 
@@ -47,7 +49,7 @@ export const tasksReducer = createReducer( initialState,
   })),
 
 
-  // --- СОЗДАНИЕ ЗАДАЧИ ---
+// --- СОЗДАНИЕ ЗАДАЧИ ---
 
   // Когда отправлено действие createTask: включаем индикатор загрузки и очищаем старые ошибки
   on(TaskActions.createTask, (state) => ({ ...state,loading: true,error: null
@@ -84,13 +86,13 @@ export const tasksReducer = createReducer( initialState,
     on(TaskActions.loadTaskByIdFailure, (state, { error }) => ({...state, loading: false, error
   })),
 
-  // --- УДАЛЕНИЕ ЗАДАЧИ ---
+// --- УДАЛЕНИЕ ЗАДАЧИ ---
 
   // Когда отправлено действие deletTask: включаем индикатор загрузки и очищаем старые ошибки
   on(TaskActions.deletTask, (state) => ({ ...state,loading: true,error: null
   })),
 
-// Когда задача успешно удалена
+  // Когда задача успешно удалена
   on(TaskActions.deletTaskSuccess, (state, { id }) => ({
     ...state,
     tasks: state.tasks.filter(t => String(t.id) !== String(id)),
@@ -101,7 +103,7 @@ export const tasksReducer = createReducer( initialState,
    on(TaskActions.deletTaskFailure, (state, { error }) => ({...state, loading: false, error
   })),
 
-  // --- ПОЛНОЕ ИЗМЕНЕНИЯ ЗАДАЧИ ---
+// --- ПОЛНОЕ ИЗМЕНЕНИЯ ЗАДАЧИ ---
 
   // Когда отправлено действие putTask: включаем индикатор загрузки и очищаем старые ошибки
   on(TaskActions.putTask, (state) => ({ ...state,loading: true,error: null
@@ -117,7 +119,7 @@ export const tasksReducer = createReducer( initialState,
    on(TaskActions.putTaskFailure, (state, { error }) => ({...state, loading: false, error
   })),
 
-  // --- ИЗМЕНЕНИЕ ЗАДАЧИ ---
+// --- ИЗМЕНЕНИЕ ЗАДАЧИ ---
 
   // Когда отправлено действие patchTask: включаем индикатор загрузки и очищаем старые ошибки
   on(TaskActions.patchTask, (state) => ({ ...state,error: null
@@ -133,7 +135,7 @@ export const tasksReducer = createReducer( initialState,
    on(TaskActions.patchTaskFailure, (state, { error }) => ({...state, loading: false, error
   })),
 
-  // --- ПРИМЕНЕНИЕ ФИЛЬТРА ---
+// --- ПРИМЕНЕНИЕ ФИЛЬТРА ---
 
   // Действие отправляется из FilterComponent
   on(TaskActions.setTaskFilter, (state, { filter }) => ({ ...state,filter

@@ -17,9 +17,9 @@ import { selectAllUsers, selectCurrentUser } from '../../../../Store/user/select
 export class BacklogInformationComponent {
 
   //Зависимости (все в едином стиле через inject)
-    private route = inject(ActivatedRoute);
-    private store = inject(Store);
-    private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private store = inject(Store);
+  private router = inject(Router);
   
   // Поток со списком всех пользователей из NgRx Store
   users$: Observable<User[]> = this.store.select(selectAllUsers);

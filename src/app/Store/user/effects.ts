@@ -5,12 +5,13 @@ import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap, tap } from 'rxjs/operators';
 
 import { ToastService } from '../../Serves/toast-service.service/toast-service.service'; 
-import { ApiUserService } from '../../Serves/api-user-service/api-user-service.service';
+import { ApiUserService } from '../../Serves/api-service/api-user-service/api-user-service.service';
 import * as UserActions from './action';
 
 @Injectable()
 export class UsersEffects {
-// Загрузка списка пользователей при открытии экрана входа
+
+// --- ЗАГРУЗКА ВСЕХ ПОЛЬЗОВАТЕЛЕЙ ---
     loadUsers$ = createEffect(()=>
         this.actions$.pipe(ofType(UserActions.loadUsers),
           switchMap(() => this.apiService.getUser().pipe(
@@ -21,7 +22,7 @@ export class UsersEffects {
         )
       );
 
-// Создание нового пользователя на сервере (json-server)
+// --- СОЗДАНИЕ ПОЛЬЗОВАТЕЛЯ ---
   createUsers$ = createEffect(() =>
     this.actions$.pipe(ofType(UserActions.createUsers),
       // Вызываем асинхронный метод сервиса для сохранения задачи
@@ -35,21 +36,21 @@ export class UsersEffects {
     )
   );
 
-  // Редирект на основной экран (/tasks) после выбора существующего или создания нового юзера
+// --- ПЕРЕНАПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯ ---
   redirectAfterLogin$ = createEffect(() =>
     this.actions$.pipe(ofType(UserActions.selectUser, UserActions.createUsers),
       tap(() => this.router.navigate(['/tasks']))
     ),{dispatch :false}
   );
 
-  // Сообщение при неудачи
+// --- УВЕДОМЛЕНИЯ (TOASTS) ОБ ОШИБКАХ ---
   taskFailureToast$ = createEffect(() =>
       this.actions$.pipe(ofType(
         UserActions.createUsersFailure,
         UserActions.loadUsersFailure
         ),
       tap(({ error }) => {
-        const massage = error?.message || 'Произошла ошибка при работе с пользователями';
+        const massage = error?.message || 'An error occurred while working with user';
         this.toastService.showToast(massage);
       }
       )),
@@ -57,11 +58,10 @@ export class UsersEffects {
     );
 
 
-
-    constructor(
-      private actions$: Actions, 
-      private apiService: ApiUserService,
-      private toastService:ToastService,
-      private router: Router
-    ) {}
+  constructor(
+    private actions$: Actions, 
+    private apiService: ApiUserService,
+    private toastService:ToastService,
+    private router: Router
+  ) {}
 }

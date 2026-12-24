@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { FormBuilder, FormGroup, Validators} from '@angular/forms';
 
-import { MeetingForm} from '../../Models/meeting';
-import {User} from '../../Models/user';
+import { MeetingForm} from '../../../Models/meeting';
+import {User} from '../../../Models/user';
 
 @Injectable({
   providedIn: 'root'

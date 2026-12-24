@@ -1,0 +1,14 @@
+import { FormControl } from '@angular/forms';
+
+export interface Comment{
+    id: number | string;
+    message: string;
+    userId:number | string;
+    taskId:number | string;
+}
+
+export interface CommentForm {
+    message: FormControl<string>;
+    userId: FormControl<string | number | null>;
+    taskId: FormControl<string | number | null>;
+}
