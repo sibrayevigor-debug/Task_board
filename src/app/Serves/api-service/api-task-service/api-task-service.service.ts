@@ -33,12 +33,12 @@ export class ApiTaskService {
 
   // DELET: удаление задачи
   deletItem(id: string | number):  Observable<void>{
-      return this.http.delete<void>(`${this.apiUrl}/${id}`)
+    return this.http.delete<void>(`${this.apiUrl}/${id}`)
   }
 
   // PATCH: изменение задачи
   patchItem(id: string | number, status: Status):  Observable<void>{
-      return this.http.patch<void>(`${this.apiUrl}/${id}`, { status })
+    return this.http.patch<void>(`${this.apiUrl}/${id}`, { status })
   }
 
   // PUT: полное обновление задачи

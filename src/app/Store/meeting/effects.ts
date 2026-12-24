@@ -76,13 +76,13 @@ export class MeetingEffects {
   tap((action) =>{
     switch (action.type){
       case MeetingActions.createMeetingSuccess.type:
-        this.toastService.showToast('Событие успешно создана');
+        this.toastService.showToast('Meeting successfully created');
         break;
       case MeetingActions.deletMeetingSuccess.type:
-        this.toastService.showToast('Событие успешно удалена');
+        this.toastService.showToast('Meeting successfully deleted');
         break;
       case  MeetingActions.putMeetingSuccess.type:
-        this.toastService.showToast('Событие успешно изменина')
+        this.toastService.showToast('Meeting successfully updated')
         break;
       }
     } )
@@ -100,16 +100,16 @@ export class MeetingEffects {
         MeetingActions.putMeetingFailure,
       ),
       tap(({ error }) => {
-        const massage = error?.message || 'Произошла ошибка при работе с событиями';
+        const massage = error?.message || 'An error occurred while working with meeting';
         this.toastService.showToast(massage);
       }
-      )),
-      {dispatch: false}
-    );
+    )),
+    {dispatch: false}
+  );
 
   constructor(
-      private actions$: Actions, 
-      private apiService: ApiMeetingService,
-      private toastService:ToastService
-    ) {}
+    private actions$: Actions, 
+    private apiService: ApiMeetingService,
+    private toastService:ToastService
+  ) {}
 }

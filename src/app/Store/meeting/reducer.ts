@@ -71,7 +71,7 @@ export const meetingsReducer = createReducer( initialState,
    on(MeetingActions.createMeetingFailure, (state, { error }) => ({...state, loading: false, error
   })),
 
- // --- УДАЛЕНИЕ СОБЫТИЯ ---
+// --- УДАЛЕНИЕ СОБЫТИЯ ---
 
   // Когда отправлено действие deletMeeting: включаем индикатор загрузки и очищаем старые ошибки
   on(MeetingActions.deletMeeting, (state) => ({ ...state,loading: true,error: null
@@ -87,19 +87,19 @@ export const meetingsReducer = createReducer( initialState,
    on(MeetingActions.deletMeetingFailure, (state, { error }) => ({...state, loading: false, error
   })),
 
-  // --- ПОЛНОЕ ИЗМЕНЕНИЯ СОБЫТИЯ ---
+// --- ПОЛНОЕ ИЗМЕНЕНИЯ СОБЫТИЯ ---
   
-    // Когда отправлено действие putTask: включаем индикатор загрузки и очищаем старые ошибки
-    on(MeetingActions.putMeeting, (state) => ({ ...state,loading: true,error: null
-    })),
+  // Когда отправлено действие putTask: включаем индикатор загрузки и очищаем старые ошибки
+  on(MeetingActions.putMeeting, (state) => ({ ...state,loading: true,error: null
+  })),
   
-    // Когда событие успешно изменино
-    on(MeetingActions.putMeetingSuccess,  (state, { meeting }) => ({...state,  
-      meetings : state.meetings.map(m =>  String(m.id) === String(meeting.id)? meeting : m),
-      loading: false 
-    })),
+  // Когда событие успешно изменино
+  on(MeetingActions.putMeetingSuccess,  (state, { meeting }) => ({...state,  
+    meetings : state.meetings.map(m =>  String(m.id) === String(meeting.id)? meeting : m),
+    loading: false 
+  })),
   
-    // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
-     on(MeetingActions.putMeetingFailure, (state, { error }) => ({...state, loading: false, error
-    })),
+  // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
+  on(MeetingActions.putMeetingFailure, (state, { error }) => ({...state, loading: false, error
+  })),
 )

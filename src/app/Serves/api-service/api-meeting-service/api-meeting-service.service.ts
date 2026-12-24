@@ -10,7 +10,7 @@ import { Meeting } from '../../../Models/meeting'
 export class ApiMeetingService {
 
   // Базовый URL Fake API (json-server)
- private readonly apiUrl = 'http://localhost:3000/meetings';
+  private readonly apiUrl = 'http://localhost:3000/meetings';
 
   constructor(private http: HttpClient) { }
 
@@ -25,7 +25,7 @@ export class ApiMeetingService {
   }
 
   // POST: создать нового события на сервере
-  setMeeting(meeting: Omit< Meeting, 'id'>): Observable< Meeting>{
+  setMeeting(meeting: Omit< Meeting, 'id'>): Observable<Meeting>{
     return this.http.post<Meeting>(this.apiUrl, meeting)
   }
 
