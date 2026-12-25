@@ -12,7 +12,7 @@
   </app-table-poker>
 
   <app-estimate-form-poker
-    *ngIf="session.status === 'revealed'"
+    *ngIf="session.status === 'revealed' && (isReporter$ | async)"
     [form]="estimateForm"
     [average]="averageEstimate$ | async"
     [loading]="(isLoading$ | async) || false"
@@ -30,9 +30,9 @@
 <ng-template #selectTaskTpl>
   <div class="task-selector">
     <h2>Select a task to estimate in Planning Poker:</h2>
-    <ul *ngIf="allTasks$ | async as tasks">
+    <ul *ngIf="Tasks$ | async as tasks">
       <li *ngFor="let task of tasks">
-        <span>#{{ task.name }}</span>
+        <span>{{ task.name }}</span>
         <button type="button" [routerLink]="['/poker', task.id]">Estimate</button>
       </li>
     </ul>

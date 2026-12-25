@@ -103,6 +103,34 @@ export const selectCurrentUserTasks = createSelector(
   }
 );
 
+// Проверка, является ли текущий пользователь автором (reporter) конкретной задачи
+export const  selectIsTaskReporter = (id: string) => createSelector(
+  selectCurrentUser,
+  selectTaskById(id),
+  (currentUser, task) => {
+    if(!currentUser || !task) return false
+    return String(task.reporter?.id) === String(currentUser.id) 
+  }
+)
+
+// Проверка, является ли текущий пользователь исполнителем (assignee) конкретной задачи
+export const selectIsTaskAssignee = (id: string) => createSelector(
+  selectCurrentUser,
+  selectTaskById(id),
+  (currentUser, task) => {
+    if(!currentUser || !task) return false
+    return !!task.assignee?.some((u) => String(u.id) === String(currentUser.id)); 
+  }
+)
+
+// Общий селектор прав на управление/оценку задачи (автор ИЛИ исполнитель)
+export const selectCanManageTask = (id: string) => createSelector(
+  selectIsTaskReporter(id),
+  selectIsTaskAssignee(id),
+  (isReporter, isAssignee) =>
+    isReporter || isAssignee
+)
+
 // находит конкретную задачу по её состаянию(InProgress)
 export const selectInProgressTasks = createSelector(
   selectCurrentUserTasks,

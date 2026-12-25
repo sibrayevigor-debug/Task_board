@@ -157,6 +157,30 @@
       "sprint": 1,
       "prior": "MEDIUM",
       "id": "WO1u_ErLJJc"
+    },
+    {
+      "name": "ddd",
+      "description": "dd",
+      "status": "IN_PROGRESS",
+      "estimate": 0,
+      "assignee": [
+        {
+          "id": "1",
+          "name": "Алексей"
+        },
+        {
+          "id": "2",
+          "name": "Мария"
+        }
+      ],
+      "reporter": {
+        "name": "ssss",
+        "id": "RaaUAtqGRGk"
+      },
+      "labels": "",
+      "sprint": 1,
+      "prior": "MEDIUM",
+      "id": "H_cXnnTg0FI"
     }
   ],
   "users": [

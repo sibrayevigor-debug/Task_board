@@ -3,15 +3,21 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { combineLatest, Observable, Subject } from 'rxjs';
-import { filter, map, take, takeUntil } from 'rxjs/operators';
+import { filter, map, switchMap, takeUntil } from 'rxjs/operators';
 
-import { Task } from '../../../../Models/task'
-
+import { Task } from '../../../../Models/task';
+import { User } from '../../../../Models/user';
 import { PokerCard, PokerSession, PokerVote } from '../../../../Models/poker';
+
 import * as PokerActions from '../../../../Store/poker/actions';
 import * as PokerSelectors from '../../../../Store/poker/selectors';
 import { selectCurrentUser } from '../../../../Store/user/selectors';
-import { selectAllTasks } from '../../../../Store/task/selectors';
+import {
+  selectAllTasks,
+  selectIsTaskReporter,
+  selectIsTaskAssignee,
+  selectCanManageTask
+} from '../../../../Store/task/selectors';
 
 // Интерфейс строгой типизации для реактивной формы итоговой оценки
 interface EstimateForm {
@@ -27,15 +33,35 @@ export class MainPokerComponent implements OnDestroy, OnInit {
 
   private destroy$ = new Subject<void>();
 
-  // Потоки данных из Poker Store
+  // --- ПОТОКИ СОСТОЯНИЯ PLANNING POKER ---
   deck$: Observable<PokerCard[]> = this.store.select(PokerSelectors.selectPokerDeck);
   session$: Observable<PokerSession | null> = this.store.select(PokerSelectors.selectCurrentSession);
   visibleVotes$: Observable<PokerVote[]> = this.store.select(PokerSelectors.selectVisibleVotes);
   averageEstimate$: Observable<number | null> = this.store.select(PokerSelectors.selectAverageEstimate);
-  allTasks$: Observable<Task[]> = this.store.select(selectAllTasks);
-
-  // Поток состояния загрузки
   isLoading$: Observable<boolean> = this.store.select(PokerSelectors.loadindSpinerTasks);
+
+  // --- ПОТОКИ ЗАДАЧ И ПОЛЬЗОВАТЕЛЕЙ ---
+  Tasks$: Observable<Task[]> = this.store.select(selectAllTasks);
+  currentUser$: Observable<User | null> = this.store.select(selectCurrentUser);
+  
+ // Поток валидного ID задачи из URL (/poker/:id)
+  private taskId$: Observable<string> = this.route.paramMap.pipe(
+    map((params) => params.get('id')),
+    filter((id): id is string => !!id)
+  );
+
+  // --- ПРОВЕРКА РОЛЕЙ ЧЕРЕЗ СЕЛЕКТОРЫ STORE ---
+  isReporter$: Observable<boolean> = this.taskId$.pipe(
+    switchMap((id) => this.store.select(selectIsTaskReporter(id)))
+  );
+
+  isAssignee$: Observable<boolean> = this.taskId$.pipe(
+    switchMap((id) => this.store.select(selectIsTaskAssignee(id)))
+  );
+
+  canManageTask$: Observable<boolean> = this.taskId$.pipe(
+    switchMap((id) => this.store.select(selectCanManageTask(id)))
+  );
 
   // Реактивная форма для утверждения итоговой оценки
   estimateForm = new FormGroup<EstimateForm>({
@@ -45,6 +71,7 @@ export class MainPokerComponent implements OnDestroy, OnInit {
     ])
   });
 
+  // Сохраняем ID текущего пользователя и оцениваемой задачи для отправки в экшены
   currentUserId: string | number | null = null;
   currentTaskId: string | number | null = null;
 
@@ -58,11 +85,10 @@ export class MainPokerComponent implements OnDestroy, OnInit {
     // Берём ID задачи из роута и реального текущего пользователя через selectCurrentUser
     combineLatest([
       this.route.paramMap.pipe(map((params) => params.get('id'))),
-      this.store.select(selectCurrentUser)
+      this.currentUser$
     ])
       .pipe(
         filter(([taskId, user]) => !!taskId && !!user),
-        take(1),
         takeUntil(this.destroy$)
       )
       .subscribe(([taskId, user]) => {
@@ -92,6 +118,7 @@ export class MainPokerComponent implements OnDestroy, OnInit {
       });
   }
 
+  // Выбор карты из колоды
   onSelectCard(card: PokerCard): void {
     if (!this.currentUserId) return;
 
@@ -103,15 +130,18 @@ export class MainPokerComponent implements OnDestroy, OnInit {
     );
   }
 
+  // Вскрытие карт на столе
   onRevealCards(): void {
     this.store.dispatch(PokerActions.revealCards());
   }
 
+  // Сброс текущего раунда голосования
   onResetVoting(): void {
     this.estimateForm.reset();
     this.store.dispatch(PokerActions.resetVoting());
   }
 
+  // Утверждение итоговой оценки и отправка PATCH-запроса на сервер
   onConfirmEstimate(): void {
     if (this.estimateForm.invalid || !this.currentTaskId) {
       this.estimateForm.markAllAsTouched();
@@ -120,6 +150,7 @@ export class MainPokerComponent implements OnDestroy, OnInit {
 
     const estimate = Number(this.estimateForm.value.finalEstimate);
 
+    // Запускаем эффект сохранения оценки
     this.store.dispatch(
       PokerActions.patchEstimate({ taskId: this.currentTaskId!, estimate })
     );
@@ -127,11 +158,13 @@ export class MainPokerComponent implements OnDestroy, OnInit {
     this.router.navigate(['/poker']);
   }
 
+   // Принудительный выход из комнаты по кнопке Exit без сохранения оценки
   onCancel(): void {
     this.store.dispatch(PokerActions.closePokerSession());
     this.router.navigate(['/poker']);
   }
 
+   // Жизненный цикл при уничтожении компонента: очищаем сессию и завершаем все RxJS-подписки
   ngOnDestroy(): void {
     this.store.dispatch(PokerActions.closePokerSession());
     this.destroy$.next();
