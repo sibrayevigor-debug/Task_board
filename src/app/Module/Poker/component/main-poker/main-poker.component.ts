@@ -9,6 +9,7 @@ import { Task } from '../../../../Models/task';
 import { User } from '../../../../Models/user';
 import { PokerCard, PokerSession, PokerVote } from '../../../../Models/poker';
 
+import { loadTasks } from '../../../../Store/task/actions';
 import * as PokerActions from '../../../../Store/poker/actions';
 import * as PokerSelectors from '../../../../Store/poker/selectors';
 import { selectCurrentUser } from '../../../../Store/user/selectors';
@@ -16,7 +17,8 @@ import {
   selectAllTasks,
   selectIsTaskReporter,
   selectIsTaskAssignee,
-  selectCanManageTask
+  selectCanManageTask,
+  selectCurrentUserTasks
 } from '../../../../Store/task/selectors';
 
 // Интерфейс строгой типизации для реактивной формы итоговой оценки
@@ -41,7 +43,7 @@ export class MainPokerComponent implements OnDestroy, OnInit {
   isLoading$: Observable<boolean> = this.store.select(PokerSelectors.loadindSpinerTasks);
 
   // --- ПОТОКИ ЗАДАЧ И ПОЛЬЗОВАТЕЛЕЙ ---
-  Tasks$: Observable<Task[]> = this.store.select(selectAllTasks);
+  Tasks$: Observable<Task[]> = this.store.select(selectCurrentUserTasks);
   currentUser$: Observable<User | null> = this.store.select(selectCurrentUser);
   
  // Поток валидного ID задачи из URL (/poker/:id)
@@ -82,6 +84,9 @@ export class MainPokerComponent implements OnDestroy, OnInit {
   ) {}
 
   ngOnInit(): void {
+
+    this.store.dispatch(loadTasks());
+    
     // Берём ID задачи из роута и реального текущего пользователя через selectCurrentUser
     combineLatest([
       this.route.paramMap.pipe(map((params) => params.get('id'))),

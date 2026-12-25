@@ -1,40 +1,45 @@
-<div class="poker-room" *ngIf="session$ | async as session; else selectTaskTpl">
-  <header class="poker-header">
-    <h2>Planning Poker — Task Estimation #{{ session.taskId }}</h2>
-    <button type="button" class="btn-cancel" (click)="onCancel()">Exit</button>
-  </header>
-
-  <app-table-poker
-    [voted]="(visibleVotes$ | async) || []"
-    [status]="session.status"
-    (revels)="onRevealCards()"
-    (reset)="onResetVoting()">
-  </app-table-poker>
-
-  <app-estimate-form-poker
-    *ngIf="session.status === 'revealed' && (isReporter$ | async)"
-    [form]="estimateForm"
-    [average]="averageEstimate$ | async"
-    [loading]="(isLoading$ | async) || false"
-    (submitEstimate)="onConfirmEstimate()">
-  </app-estimate-form-poker>
-
-  <app-deck-poker
-    [cards]="(deck$ | async) || []"
-    [disable]="session.status === 'revealed'"
-    (selectCards)="onSelectCard($event)">
-  </app-deck-poker>
-</div>
-
-<!-- Экран выбора задачи, если пользователь зашёл по /poker без ID задачи -->
-<ng-template #selectTaskTpl>
-  <div class="task-selector">
-    <h2>Select a task to estimate in Planning Poker:</h2>
+<div class="poker-layout">
+  <!-- Левая колонка: список задач остаётся видимым всегда -->
+  <aside class="task-selector">
+    <h2>Select a task:</h2>
     <ul *ngIf="Tasks$ | async as tasks">
       <li *ngFor="let task of tasks">
         <span>{{ task.name }}</span>
         <button type="button" [routerLink]="['/poker', task.id]">Estimate</button>
       </li>
     </ul>
-  </div>
-</ng-template>
+  </aside>
+
+  <!-- Правая колонка: комната голосования для выбранной задачи -->
+  <main class="poker-room" *ngIf="session$ | async as session; else emptyHintTpl">
+    <header class="poker-header">
+      <h2>Planning Poker — Task Estimation #{{ session.taskId }}</h2>
+      <button type="button" class="btn-cancel" (click)="onCancel()">Exit</button>
+    </header>
+
+    <app-table-poker
+      [voted]="(visibleVotes$ | async) || []"
+      [status]="session.status"
+      (revels)="onRevealCards()"
+      (reset)="onResetVoting()">
+    </app-table-poker>
+
+    <app-estimate-form-poker
+      *ngIf="session.status === 'revealed'"
+      [form]="estimateForm"
+      [average]="averageEstimate$ | async"
+      [loading]="(isLoading$ | async) || false"
+      (submitEstimate)="onConfirmEstimate()">
+    </app-estimate-form-poker>
+
+    <app-deck-poker
+      [cards]="(deck$ | async) || []"
+      [disable]="session.status === 'revealed'"
+      (selectCards)="onSelectCard($event)">
+    </app-deck-poker>
+  </main>
+
+  <ng-template #emptyHintTpl>
+    <p class="empty-hint">Select a task from the list on the left to begin the assessment.</p>
+  </ng-template>
+</div>
