@@ -6,7 +6,7 @@ export enum PokerCard{
     Five = '5',
     Eight = '8',
     Thirteen = '13',
-    TwentyTne = '21',
+    TwentyOne = '21',
     ThirtyFour = '34',
     FiftyFive ='55',
     EightyNine = '89',

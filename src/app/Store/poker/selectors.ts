@@ -1,0 +1,86 @@
+import { createFeatureSelector, createSelector } from '@ngrx/store';
+import { PokerCard } from '../../Models/poker';
+import { PokerState } from './reducer';
+import { createComment } from '../comment/action';
+
+// Получаем весь срез состояния 'poker' 
+export const selectPokerState = createFeatureSelector<PokerState>('poker');
+
+// Получение колоды доступных карт
+export const selectPokerDeck = createSelector(
+ selectPokerState,
+  (state) => state.card
+);
+
+// Получение текущей активной сессии
+export const selectCurrentSession = createSelector(
+ selectPokerState,
+  (state) => state.session
+);
+
+// Селектор для получения флага loading
+export const loadindSpinerTasks = createSelector(
+    selectPokerState,
+    (state) => state.loading
+)
+
+// Текущий статус голосования
+export const selectSessionStatus = createSelector(
+    selectCurrentSession,
+    (session) => session?.status ?? null
+)
+
+// ID задачи, для которой запущено текущее голосование
+export const selectSessionTaskId = createSelector(
+    selectCurrentSession,
+    (session) => session?.taskId ?? null
+)
+
+// Безопасный список голосов
+export const selectVisibleVotes = createSelector(
+    selectCurrentSession,
+    (session) => {
+        if(!session) return []
+        const isReveled = session.status === 'revealed';
+        return session.voted.map((vote) => ({
+            ...vote,
+            value: isReveled? vote.value: null
+        }))
+    }
+)
+
+// Проверка, проголосовали ли все участники в комнате
+export const selectAllParticipantsVoted = createSelector(
+    selectCurrentSession,
+    (session) =>
+        !!session &&
+        session.voted.length >0 &&
+        session.voted.every((vote) => vote.hasVoted
+    )
+);
+
+// Подсчет среднего балла после вскрытия карт (игнорирует спецкарты '?', '∞', '☕')
+export const selectAverageEstimate = createSelector(
+  selectCurrentSession,
+  (session) => {
+    if(!session || session.status !== 'revealed') return null
+   const nonNumericCards: PokerCard[] =[
+    PokerCard.Question,
+    PokerCard.Impossible,
+    PokerCard.Break
+   ];
+
+   // Оставляем только числовые оценки и преобразуем их в числа
+    const numericValues = session.voted
+    .map((vote) => vote.value)
+    .filter(
+        (val): val is PokerCard =>
+            val !== null && !nonNumericCards.includes(val)
+    )
+    .map((val) => Number(val));
+
+    if (numericValues.length === 0) return null;
+
+    const sum = numericValues.reduce((acc,num)=> acc+num,0);
+    return Math.round((sum/numericValues.length) * 10)/10
+  })
