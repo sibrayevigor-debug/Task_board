@@ -23,6 +23,10 @@ const routes: Routes = [
     loadChildren: () => import('./Module/Calendar/calendar.module').then(m => m.CalendarModule),
     canActivate: [AuthGuard]
   },
+  {
+    path :'poker',
+    loadChildren: () => import('./Module/Poker/Poker.module').then(m => m.PokerModule),
+  },
   { path: '**', redirectTo: 'login' }
 ];
 
