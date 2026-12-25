@@ -1,7 +1,7 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 import { PokerCard } from '../../Models/poker';
 import { PokerState } from './reducer';
-import { createComment } from '../comment/action';
+import { selectAllUsers } from '../user/selectors';
 
 // Получаем весь срез состояния 'poker' 
 export const selectPokerState = createFeatureSelector<PokerState>('poker');
@@ -10,13 +10,13 @@ export const selectPokerState = createFeatureSelector<PokerState>('poker');
 export const selectPokerDeck = createSelector(
  selectPokerState,
   (state) => state.card
-);
+)
 
 // Получение текущей активной сессии
 export const selectCurrentSession = createSelector(
  selectPokerState,
   (state) => state.session
-);
+)
 
 // Селектор для получения флага loading
 export const loadindSpinerTasks = createSelector(
@@ -57,7 +57,7 @@ export const selectAllParticipantsVoted = createSelector(
         session.voted.length >0 &&
         session.voted.every((vote) => vote.hasVoted
     )
-);
+)
 
 // Подсчет среднего балла после вскрытия карт (игнорирует спецкарты '?', '∞', '☕')
 export const selectAverageEstimate = createSelector(
@@ -82,5 +82,24 @@ export const selectAverageEstimate = createSelector(
     if (numericValues.length === 0) return null;
 
     const sum = numericValues.reduce((acc,num)=> acc+num,0);
-    return Math.round((sum/numericValues.length) * 10)/10
-  })
+    return Math.round((sum/numericValues.length) * 10)/10}
+)
+
+// Возвращает массив проголосовавших участников с их именами и выбранными картами (если карты вскрыты)
+export const selectVotedParticipants = createSelector(
+  selectVisibleVotes,
+  selectAllUsers,
+  (votes, users) => {
+    return votes
+      // Оставляем только тех, кто уже сделал выбор (hasVoted === true)
+      .filter((vote) => vote.hasVoted)
+      // Подтягиваем имя пользователя из UserStore по userId
+      .map((vote) => {
+        const user = users.find((u) => String(u.id) === String(vote.userId));
+        return {
+          ...vote,
+          userName: user ? user.name : `User #${vote.userId}`
+        };
+      });
+  }
+)

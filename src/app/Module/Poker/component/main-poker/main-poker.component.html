@@ -14,6 +14,9 @@
   <main class="poker-room" *ngIf="session$ | async as session; else emptyHintTpl">
     <header class="poker-header">
       <h2>Planning Poker — Task Estimation #{{ session.taskId }}</h2>
+      <div class="voting-counter" *ngIf="votedParticipants$ | async as votedList">
+        <span>Voted: <strong>{{ votedList.length }} / {{ (participantsCount$ | async) ?? 0 }}</strong></span>
+      </div>
       <button type="button" class="btn-cancel" (click)="onCancel()">Exit</button>
     </header>
 

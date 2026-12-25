@@ -7,18 +7,18 @@ import { filter, map, switchMap, takeUntil } from 'rxjs/operators';
 
 import { Task } from '../../../../Models/task';
 import { User } from '../../../../Models/user';
-import { PokerCard, PokerSession, PokerVote } from '../../../../Models/poker';
+import { PokerCard, PokerSession, PokerVote,  } from '../../../../Models/poker';
 
 import { loadTasks } from '../../../../Store/task/actions';
 import * as PokerActions from '../../../../Store/poker/actions';
 import * as PokerSelectors from '../../../../Store/poker/selectors';
 import { selectCurrentUser } from '../../../../Store/user/selectors';
 import {
-  selectAllTasks,
   selectIsTaskReporter,
   selectIsTaskAssignee,
   selectCanManageTask,
-  selectCurrentUserTasks
+  selectCurrentUserTasks,
+  selectTaskParticipantsCount
 } from '../../../../Store/task/selectors';
 
 // Интерфейс строгой типизации для реактивной формы итоговой оценки
@@ -65,6 +65,12 @@ export class MainPokerComponent implements OnDestroy, OnInit {
     switchMap((id) => this.store.select(selectCanManageTask(id)))
   );
 
+  participantsCount$: Observable<number> = this.taskId$.pipe(
+  switchMap((id) => this.store.select(selectTaskParticipantsCount(id)))
+  );
+
+  votedParticipants$ = this.store.select(PokerSelectors.selectVotedParticipants);
+
   // Реактивная форма для утверждения итоговой оценки
   estimateForm = new FormGroup<EstimateForm>({
     finalEstimate: new FormControl<number | null>(null, [
@@ -72,6 +78,8 @@ export class MainPokerComponent implements OnDestroy, OnInit {
       Validators.min(0)
     ])
   });
+
+  
 
   // Сохраняем ID текущего пользователя и оцениваемой задачи для отправки в экшены
   currentUserId: string | number | null = null;

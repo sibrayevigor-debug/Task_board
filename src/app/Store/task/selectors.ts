@@ -148,6 +148,30 @@ export const selectCanManageTask = (id: string) => createSelector(
     isReporter || isAssignee
 )
 
+/// Возвращает количество уникальных участников задачи (исполнители + автор)
+export const selectTaskParticipantsCount = (id: string) => createSelector(
+  selectTaskById(id), 
+  (task) => {
+    if (!task) return 0;
+
+    // Собираем уникальные ID через Set, чтобы не считать дважды, если автор = исполнитель
+    const participantIds = new Set<string>();
+
+    if (task.reporter?.id != null) {
+      participantIds.add(String(task.reporter.id));
+    }
+
+    if (Array.isArray(task.assignee)) {
+      task.assignee.forEach((u) => {
+        if (u?.id != null) participantIds.add(String(u.id));
+      });
+    } else if ((task.assignee as any)?.id != null) {
+      participantIds.add(String((task.assignee as any).id));
+    }
+
+    return participantIds.size;}
+);
+
 // находит конкретную задачу по её состаянию(InProgress)
 export const selectInProgressTasks = createSelector(
   selectCurrentUserTasks,
