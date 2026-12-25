@@ -4,7 +4,7 @@
       "id": "1",
       "name": "Настроить маршрутизацию",
       "description": "Добавить lazy-loading модули для Backlog и Board",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "estimate": 3,
       "assignee": {
         "id": 1,

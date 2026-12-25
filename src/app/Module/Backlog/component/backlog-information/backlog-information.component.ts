@@ -50,6 +50,11 @@ export class BacklogInformationComponent {
     switchMap((id) => this.store.select(selectIsTaskReporter(id)))
   )
 
+  // Проверяем, является ли текущий пользователь исполнителем (assignee) задачи
+  isAssignee$: Observable<boolean> = this.taskId$.pipe(
+    switchMap((id) => this.store.select(selectIsTaskAssignee(id)))
+  );
+
   // Редактирование разрешаем только автору и только при активном параметре ?edit=true
   canEditReporter$:Observable<boolean> = combineLatest([
     this.isReporter$,
@@ -60,7 +65,7 @@ export class BacklogInformationComponent {
 
   // Проверяем, является ли текущий пользователь исполнителем (assignee) задачи
   canEditAssignee$: Observable<boolean> = combineLatest([
-    this.isEditing$,
+    this.isAssignee$,
     this.isEditing$,
     this.isReporter$
   ]).pipe(

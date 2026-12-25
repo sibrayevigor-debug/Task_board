@@ -28,4 +28,5 @@ export const selectCurrentUserMeetings = createSelector(
         String(meeting.reporter) === String(currentUser.id)
       );
     }
-  );
+);
+

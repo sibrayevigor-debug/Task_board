@@ -68,7 +68,10 @@ export const selectFilteredTasks = createSelector(
       //Проверка по исполнителю
       const matchAssignee =
       !filters.assigneeName ||
-      !!tasks.assignee?.some(u => u.name.toLocaleLowerCase().includes(assignee))
+      (Array.isArray(tasks.assignee)
+        ? tasks.assignee.some((u) => u.name?.toLowerCase().includes(assignee))
+        : (tasks.assignee as any)?.name?.toLowerCase().includes(assignee));
+
 
       //Проверка по автору
       const matchReporter =
@@ -96,12 +99,22 @@ export const selectCurrentUserTasks = createSelector(
   selectCurrentUser,
   (tasks, currentUser) => {
     if (!currentUser) return [];
-    return tasks.filter((tasks) => 
-    !!tasks.assignee?.some(u => String(u.id) === String(currentUser.id)) ||
-    String(tasks.reporter?.id) === String(currentUser.id)
-    )
+    return tasks.filter((task) => {
+      const isAssignee = Array.isArray(task.assignee)
+        ? task.assignee.some(
+            (u) => String(u.id) === String(currentUser.id) || u.name === currentUser.name
+          )
+        : String((task.assignee as any)?.id) === String(currentUser.id) ||
+          (task.assignee as any)?.name === currentUser.name;
+
+      const isReporter =
+        String(task.reporter?.id) === String(currentUser.id) ||
+        task.reporter?.name === currentUser.name;
+
+      return isAssignee || isReporter;
+    });
   }
-);
+)
 
 // Проверка, является ли текущий пользователь автором (reporter) конкретной задачи
 export const  selectIsTaskReporter = (id: string) => createSelector(
@@ -118,8 +131,12 @@ export const selectIsTaskAssignee = (id: string) => createSelector(
   selectCurrentUser,
   selectTaskById(id),
   (currentUser, task) => {
-    if(!currentUser || !task) return false
-    return !!task.assignee?.some((u) => String(u.id) === String(currentUser.id)); 
+    if (!currentUser || !task || !task.assignee) return false;
+    return Array.isArray(task.assignee)
+    ? task.assignee.some(
+    (u) => String(u.id) === String(currentUser.id) || u.name === currentUser.name)
+    : String((task.assignee as any)?.id) === String(currentUser.id) ||
+    (task.assignee as any)?.name === currentUser.name;
   }
 )
 
