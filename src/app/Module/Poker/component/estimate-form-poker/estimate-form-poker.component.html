@@ -1,0 +1,17 @@
+<section class="estimate-confirm">
+    <div class="average-info" *ngIf="average !== null">
+        Recommended rating: <strong>{{ average }}</strong>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submitEstimate.emit()" class="confirm-form">
+        <label for="estimateInput">Final estimate (Story Points):</label>
+        <input id="estimateInput" type="number" formControlName="finalEstimate" placeholder="Enter a number">
+
+        <button type="submit" class="btn-success" [disabled]="form.invalid || loading">
+          {{ loading ? 'Saving...' : 'Confirm rating' }}
+        </button>
+    </form>
+    <div class="error-text" *ngIf="form.get('finalEstimate')?.invalid && form.get('finalEstimate')?.touched">
+        Enter a valid number (0 or greater)
+    </div>
+</section>

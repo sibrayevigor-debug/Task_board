@@ -7,22 +7,25 @@ import { EffectsModule } from '@ngrx/effects';
 
 import {MainPokerComponent} from './component/main-poker/main-poker.component'
 
-import { tasksReducer } from '../../Store/task/reducer';
-
+import { pockerReducer } from '../../Store/poker/reducer';
+import { PokersEffects } from '../../Store/poker/effects';
 
 import { SharedModule } from '../Shared/shared.module';
-import { from } from 'rxjs';
+import { TablePokerComponent } from './component/table-poker/table-poker.component';
+import { DeckPokerComponent } from './component/deck-poker/deck-poker.component';
+import { EstimateFormPokerComponent } from './component/estimate-form-poker/estimate-form-poker.component';
 
 const routes: Routes = [
-  {
-    path: '',
-    component: MainPokerComponent
-  }
+  { path: '', component: MainPokerComponent },
+  { path: ':id', component: MainPokerComponent }
 ];
 
 @NgModule({
   declarations: [
-    MainPokerComponent
+    MainPokerComponent,
+    TablePokerComponent,
+    DeckPokerComponent,
+    EstimateFormPokerComponent
 
   ],
   imports: [
@@ -30,8 +33,8 @@ const routes: Routes = [
     ReactiveFormsModule,
     SharedModule,
     RouterModule.forChild(routes),
-    StoreModule.forFeature('', tasksReducer),
-    EffectsModule.forFeature([])
+    StoreModule.forFeature('poker', pockerReducer),
+    EffectsModule.forFeature([PokersEffects])
 
   ],
   providers: [],

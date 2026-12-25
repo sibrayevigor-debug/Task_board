@@ -1,0 +1,18 @@
+<section class="poker-table">
+    <div class="participant-card" *ngFor="let vote of voted">
+      <div class="card-slot" [class.voted]="vote.hasVoted" [class.revealed]="status === 'revealed'">
+        <span *ngIf="status === 'revealed'">{{ vote.value || '—' }}</span>
+        <span *ngIf="status === 'voted'">{{ vote.hasVoted ? '✓' : '?' }}</span>
+      </div>
+      <div class="participant-name">User (ID: {{ vote.userId }})</div>
+    </div>
+
+    <div class="table-controls">
+      <button type="button" class="btn-primary" *ngIf="status === 'voted'" (click)="revels.emit()">
+        Reveal one's cards
+      </button>
+      <button type="button" class="btn-secondary" *ngIf="status === 'revealed'" (click)="reset.emit()">
+        Vote again
+      </button>
+    </div>
+</section>

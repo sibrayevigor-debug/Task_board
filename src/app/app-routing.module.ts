@@ -26,6 +26,7 @@ const routes: Routes = [
   {
     path :'poker',
     loadChildren: () => import('./Module/Poker/Poker.module').then(m => m.PokerModule),
+    canActivate: [AuthGuard]
   },
   { path: '**', redirectTo: 'login' }
 ];
