@@ -98,8 +98,8 @@ export const pockerReducer = createReducer( initialState,
 
 // --- УПРАВЛЕНИЕ СЕССИЕЙ ---
 
-  // Запуск новой сессии
-  on(PokerActions.startPokerSession, (state, {taskId, participantIds}) =>({... state, loading: false, error: null,
+    // Запуск новой сессии
+    on(PokerActions.startPokerSession, (state, {taskId, participantIds}) =>({... state, loading: false, error: null,
     session:{ 
         id: Date.now(), 
         taskId,   
@@ -111,7 +111,7 @@ export const pockerReducer = createReducer( initialState,
             hasVoted: false
         }))  
     },
-})),
+    })),
 
     // Закрытие сессии
     on(PokerActions.closePokerSession, (state) => ({ ...state, session: null, loading: false, error: null 
@@ -139,19 +139,20 @@ export const pockerReducer = createReducer( initialState,
     }),
 
     // Вскрытие карт
-    on(PokerActions.resetVoting, (state, {userId}) =>{
+    on(PokerActions.resetVoting, (state) => {
         if (!state.session) return state;
+
         return{
             ...state,
             session:{
                 ...state.session,
                 status: 'voted' as const,
                 finalEstimate: null,
-                voted : state.session.voted.map((vote) =>
-                    String(vote.userId) === String(userId)
-                    ?{ ...vote, value: null, hasVoted: false }
-                    :vote
-                )        
+                voted : state.session.voted.map((vote) =>({
+                    ...vote,
+                    value: null,
+                    hasVpted: false
+                }))        
             },
         };
     }),

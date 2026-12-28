@@ -2,7 +2,8 @@
 
   <!-- Кнопки управления -->
   <div class="table-controls">
-    <!-- Создатель завершает голосование -->
+
+    <!-- Создатель завершает голосование (используем ваш статус 'voted') -->
     <button
       type="button"
       class="btn-primary"
@@ -12,23 +13,26 @@
     </button>
 
     <!-- После завершения становится доступно вскрытие карт -->
-     <button
+    <button
       type="button"
       class="btn-primary"
       *ngIf="status === 'finished'"
       (click)="onReveal()">
-      Reveal one's cards
+      Reveal cards
     </button>
 
-    <!-- 3. После вскрытия переголосование недоступно, можно только отменить открытие -->
-    <ng-container *ngIf="status === 'revealed'">
-      <button type="button" class="btn-secondary" (click)="onCancelReveal()">
-        Cancel reveal
-      </button>
-    </ng-container>
+    <!-- После вскрытия (или после завершения) автор может запустить переголосование -->
+    <button
+      type="button"
+      class="btn-secondary"
+      *ngIf="isReporter && (status === 'revealed' || status === 'finished')"
+      (click)="onReset()">
+      Vote again
+    </button>
+
   </div>
 
-  <!-- Выбранная цифра текущего пользователя (или '?', если ещё не голосовал) -->
+  <!-- Карты участников (используем только существующие поля PokerVote) -->
   <div class="participant-card" *ngFor="let vote of displayedVotes">
     <div class="card-slot" [class.voted]="vote.hasVoted" [class.revealed]="status === 'revealed'">
       <span>My estimate: <strong>{{ vote.value || '?' }}</strong></span>

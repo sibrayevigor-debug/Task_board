@@ -110,7 +110,6 @@ export const revealCards = createAction(
 // Переголосование
 export const resetVoting = createAction(
     '[Poker] Cast Reset',
-    props<{ userId: string | number }>()
 )
 
 // Завершение голосования (блокировка выбора карт, разрешено вскрытие)

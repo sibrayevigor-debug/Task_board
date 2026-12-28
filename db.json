@@ -316,18 +316,20 @@
     },
     {
       "taskId": "BDXcrcVLay0",
-      "status": "revealed",
+      "status": "voted",
       "finalEstimate": null,
       "voted": [
         {
           "userId": "1",
-          "value": "3",
-          "hasVoted": true
+          "value": null,
+          "hasVoted": true,
+          "hasVpted": false
         },
         {
           "userId": "2",
-          "value": "8",
-          "hasVoted": true
+          "value": null,
+          "hasVoted": true,
+          "hasVpted": false
         }
       ],
       "id": "q-fPsbX35lQ"
