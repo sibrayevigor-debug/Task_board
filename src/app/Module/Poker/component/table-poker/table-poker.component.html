@@ -2,13 +2,26 @@
 
   <!-- Кнопки управления -->
   <div class="table-controls">
-    <button type="button" class="btn-primary" *ngIf="status === 'voted'" (click)="onReveal()">
+    <!-- Создатель завершает голосование -->
+    <button
+      type="button"
+      class="btn-primary"
+      *ngIf="status === 'voted' && isReporter"
+      (click)="onFinishVoting()">
+      Finish voting
+    </button>
+
+    <!-- После завершения становится доступно вскрытие карт -->
+     <button
+      type="button"
+      class="btn-primary"
+      *ngIf="status === 'finished'"
+      (click)="onReveal()">
       Reveal one's cards
     </button>
+
+    <!-- 3. После вскрытия переголосование недоступно, можно только отменить открытие -->
     <ng-container *ngIf="status === 'revealed'">
-      <button type="button" class="btn-secondary" (click)="onReset()">
-        Vote again
-      </button>
       <button type="button" class="btn-secondary" (click)="onCancelReveal()">
         Cancel reveal
       </button>
@@ -18,7 +31,7 @@
   <!-- Выбранная цифра текущего пользователя (или '?', если ещё не голосовал) -->
   <div class="participant-card" *ngFor="let vote of displayedVotes">
     <div class="card-slot" [class.voted]="vote.hasVoted" [class.revealed]="status === 'revealed'">
-      <span> My estimate: {{ vote.value || '?' }}</span>
+      <span>My estimate: <strong>{{ vote.value || '?' }}</strong></span>
     </div>
   </div>
 

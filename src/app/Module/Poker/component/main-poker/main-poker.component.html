@@ -26,6 +26,8 @@
       [voted]="(visibleVotes$ | async) || []"
       [status]="session.status"
       [currentUserId]="currentUserId"
+      [isReporter]="(isReporter$ | async) || false"
+      (finishVoting)="onFinishVoting()"
       (revels)="onRevealCards()"
       (reset)="onResetVoting()"
       (cancelReveal)="onCancelReveal(session)">
@@ -42,7 +44,7 @@
 
     <app-deck-poker
       [cards]="(deck$ | async) || []"
-      [disable]="session.status === 'revealed'"
+      [disable]="session.status !== 'voted'"
       (selectCards)="onSelectCard($event)">
     </app-deck-poker>
   </main>

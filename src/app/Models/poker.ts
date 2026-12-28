@@ -24,7 +24,7 @@ export interface PokerVote{
 export interface PokerSession{
     id : string | number | null;
     taskId: string | number | null;
-    status: 'voted' | 'revealed';
+    status: 'voted' | 'finished' | 'revealed';
     voted: PokerVote[],
     finalEstimate: number | null
 }

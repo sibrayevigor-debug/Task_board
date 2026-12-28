@@ -149,6 +149,7 @@ ensureSessionExists$ = createEffect(() =>
 syncSessionToServer$ = createEffect(() =>
   this.actions$.pipe(ofType(
     PokerActions.castVote,
+    PokerActions.finishVoting,
     PokerActions.revealCards,
     PokerActions.resetVoting
   ),

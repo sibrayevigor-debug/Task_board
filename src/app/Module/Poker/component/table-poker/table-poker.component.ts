@@ -9,9 +9,11 @@ import { PokerVote } from '../../../../Models/poker';
 export class TablePokerComponent {
 
   @Input() voted: PokerVote[]=[];
-  @Input() status: 'voted' | 'revealed' = 'voted';
+  @Input() status: 'voted' | 'finished' | 'revealed' = 'voted';
   @Input() currentUserId: string | number | null = null;
+  @Input() isReporter: boolean = false;
 
+  @Output() finishVoting = new EventEmitter<void>();
   @Output() revels = new EventEmitter<void>();
   @Output() reset = new EventEmitter<void>();
   @Output() cancelReveal = new EventEmitter<void>();
@@ -21,7 +23,7 @@ export class TablePokerComponent {
     (vote) => String(vote.userId) === String(this.currentUserId));
   }
 
-    // Нажатие на кнопку вскрытия карт
+  // Нажатие на кнопку вскрытия карт
   onReveal(): void {
     this.revels.emit();
   }
@@ -34,4 +36,9 @@ export class TablePokerComponent {
   onCancelReveal(): void {
     this.cancelReveal.emit();
   }
+
+  onFinishVoting(): void {
+  this.finishVoting.emit();
+  }
+
 }

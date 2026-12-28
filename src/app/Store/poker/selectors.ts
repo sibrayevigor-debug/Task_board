@@ -49,7 +49,7 @@ export const selectVisibleVotes = createSelector(
             const isMyVote = String(vote.userId) === String(currentUser?.id); 
             return {
             ...vote,
-            value: isReveled? vote.value: null
+            value: isReveled || isMyVote ? vote.value: null
         };
     });
     }

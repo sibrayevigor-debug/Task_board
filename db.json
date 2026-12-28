@@ -316,7 +316,7 @@
     },
     {
       "taskId": "BDXcrcVLay0",
-      "status": "voted",
+      "status": "revealed",
       "finalEstimate": null,
       "voted": [
         {
@@ -326,7 +326,7 @@
         },
         {
           "userId": "2",
-          "value": "55",
+          "value": "8",
           "hasVoted": true
         }
       ],

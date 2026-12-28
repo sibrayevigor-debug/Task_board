@@ -190,10 +190,14 @@ export class MainPokerComponent implements OnDestroy, OnInit {
     this.router.navigate(['/poker']);
   }
 
-   // Принудительный выход из комнаты по кнопке Exit без сохранения оценки
+  // Принудительный выход из комнаты по кнопке Exit без сохранения оценки
   onCancel(): void {
     this.store.dispatch(PokerActions.closePokerSession());
     this.router.navigate(['/poker']);
+  }
+
+  onFinishVoting(): void {
+  this.store.dispatch(PokerActions.finishVoting());
   }
 
   // Отмена вскрытия карт (возврат в режим голосования без сброса оценок)
@@ -204,7 +208,7 @@ export class MainPokerComponent implements OnDestroy, OnInit {
     this.store.dispatch(
       PokerActions.patchSession({
       id: session.id,
-      changes: { status: 'voted' }
+      changes: { status: 'finished' }
       })
     );
   }

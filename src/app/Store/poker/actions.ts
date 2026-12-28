@@ -113,6 +113,11 @@ export const resetVoting = createAction(
     props<{ userId: string | number }>()
 )
 
+// Завершение голосования (блокировка выбора карт, разрешено вскрытие)
+export const finishVoting = createAction(
+  '[Poker] Finish Voting'
+)
+
 // --- ИЗМЕНЕНИЕ ОЦЕНКИ ---
 
 // Событие начала изменения оценки (вызывается из компонента при отправке формы)

@@ -124,7 +124,10 @@ export const pockerReducer = createReducer( initialState,
         if (!state.session || state.session.status ==='revealed') return state;
 
         const updateVoited = state.session.voted.map((vote) =>
-        vote.userId === userId ? {...vote, value, hasVoted: true}: vote);
+        String(vote.userId) === String(userId)
+        ? { ...vote, value, hasVoted: true }
+        : vote
+        );
 
         return{
             ...state,
@@ -166,6 +169,18 @@ export const pockerReducer = createReducer( initialState,
         };
     }),
 
+    // Завершение голосования создателем задачи
+    on(PokerActions.finishVoting, (state) => {
+        if(!state.session) return state;
+
+        return{
+            ...state,
+            session:{
+                ...state.session,
+                status:"finished" as const
+            }
+        }
+    }),
 // --- ИЗМЕНЕНИЕ ОЦЕНКИ ---
 
     // Когда отправлено действие patchEstimate: включаем индикатор загрузки и очищаем старые ошибки
