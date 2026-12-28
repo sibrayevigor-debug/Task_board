@@ -12,7 +12,7 @@ export const loadSessionByTaskId = createAction(
 // Событие успешного ответа от сервера 
 export const loadSessionByTaskIdSuccess = createAction(
     '[Poker API] Load Poker By TaskId Task Success',
-    props<{ session: PokerSession | null }>()
+    props<{ taskId: string | number; session: PokerSession | null }>()
 )
 
 // Событие ошибки (вызывается из Effect, если сервер вернул ошибку)

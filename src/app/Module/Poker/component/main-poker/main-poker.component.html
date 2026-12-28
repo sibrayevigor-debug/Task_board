@@ -28,7 +28,7 @@
     </app-table-poker>
 
     <app-estimate-form-poker
-      *ngIf="session.status === 'revealed'"
+      *ngIf="session.status === 'revealed' && (canManageTask$ | async)"
       [form]="estimateForm"
       [average]="averageEstimate$ | async"
       [loading]="(isLoading$ | async) || false"
@@ -43,6 +43,13 @@
   </main>
 
   <ng-template #emptyHintTpl>
-    <p class="empty-hint">Select a task from the list on the left to begin the assessment.</p>
+    <div class="empty-hint">
+      <p *ngIf="!currentTaskId">
+        Select a task from the list on the left to begin the assessment.
+      </p>
+      <p *ngIf="currentTaskId && !(isLoading$ | async)">
+        The poker session has not been started yet. Please wait for the task reporter to start the estimation.
+      </p>
+    </div>
   </ng-template>
 </div>

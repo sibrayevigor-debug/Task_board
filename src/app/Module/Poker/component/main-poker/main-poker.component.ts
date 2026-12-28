@@ -3,7 +3,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { combineLatest, Observable, Subject } from 'rxjs';
-import { filter, map, switchMap, takeUntil } from 'rxjs/operators';
+import { distinctUntilChanged, filter, map, switchMap, take, takeUntil } from 'rxjs/operators';
+
 
 import { Task } from '../../../../Models/task';
 import { User } from '../../../../Models/user';
@@ -92,7 +93,6 @@ export class MainPokerComponent implements OnDestroy, OnInit {
   ) {}
 
   ngOnInit(): void {
-
     this.store.dispatch(loadTasks());
     
     // Берём ID задачи из роута и реального текущего пользователя через selectCurrentUser
@@ -102,6 +102,10 @@ export class MainPokerComponent implements OnDestroy, OnInit {
     ])
       .pipe(
         filter(([taskId, user]) => !!taskId && !!user),
+        distinctUntilChanged(
+        ([prevTaskId, prevUser], [currTaskId, currUser]) =>
+          prevTaskId === currTaskId && String(prevUser?.id) === String(currUser?.id)
+        ),
         takeUntil(this.destroy$)
       )
       .subscribe(([taskId, user]) => {
@@ -112,13 +116,11 @@ export class MainPokerComponent implements OnDestroy, OnInit {
         this.currentTaskId = validTaskId;
         this.currentUserId = validUserId;
 
-        this.store.dispatch(
-          PokerActions.startPokerSession({
-            taskId: validTaskId,
-            participantIds: [validUserId]
-          })
-        );
-      });
+        // Загружаем существующую сессию с json-server
+        this.store.dispatch(PokerActions.loadSessionByTaskId({ taskId: this.currentTaskId}));
+      }
+    );
+
 
     // Подставляем среднюю оценку в форму после вскрытия карт
     this.averageEstimate$

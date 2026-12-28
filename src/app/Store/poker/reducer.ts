@@ -51,13 +51,13 @@ export const pockerReducer = createReducer( initialState,
   })),
 
     // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
-    on(PokerActions.loadSessionByTaskIdFailure, (state, { error }) => ({...state, loading: false, error
+ on(PokerActions.loadSessionByTaskIdFailure, (state, { error }) => ({...state, loading: false, error
   })),
 
 // --- СОЗДАНИЕ СЕССИИ ---
 
   // Когда отправлено действие createSession: включаем индикатор загрузки и очищаем старые ошибки
-  on(PokerActions.createSession, (state) => ({ ...state,loading: true,error: null
+  on(PokerActions.createSession, (state, { session }) => ({ ...state, session: { ...session, id: null }, loading: true,error: null
   })),
 
   // Когда задача успешно создана: добавляем её в конец массива и выключаем загрузку
