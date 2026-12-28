@@ -152,8 +152,10 @@ export class MainPokerComponent implements OnDestroy, OnInit {
 
   // Сброс текущего раунда голосования
   onResetVoting(): void {
+    if (!this.currentUserId) return;
+
     this.estimateForm.reset();
-    this.store.dispatch(PokerActions.resetVoting());
+    this.store.dispatch(PokerActions.resetVoting({ userId: this.currentUserId }));
   }
 
   // Утверждение итоговой оценки и отправка PATCH-запроса на сервер

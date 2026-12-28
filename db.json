@@ -283,6 +283,50 @@
     }
   ],
   "poker": [
+    {
+      "taskId": "BDXcrcVLay0",
+      "status": "voted",
+      "finalEstimate": null,
+      "voted": [
+        {
+          "userId": "1",
+          "value": null,
+          "hasVoted": false
+        },
+        {
+          "userId": "2",
+          "value": "13",
+          "hasVoted": true
+        }
+      ],
+      "id": "7In7NUS9BaM"
+    },
+    {
+      "taskId": "MAT80QHYEn4",
+      "status": "voted",
+      "finalEstimate": null,
+      "voted": [
+        {
+          "userId": "2",
+          "value": null,
+          "hasVoted": false
+        }
+      ],
+      "id": "RUSjCnGhFRw"
+    },
+    {
+      "taskId": "WO1u_ErLJJc",
+      "status": "voted",
+      "finalEstimate": null,
+      "voted": [
+        {
+          "userId": "2",
+          "value": null,
+          "hasVoted": false
+        }
+      ],
+      "id": "DxLCbjRGnQg"
+    }
   ],
   "$schema": "./node_modules/json-server/schema.json"
 }

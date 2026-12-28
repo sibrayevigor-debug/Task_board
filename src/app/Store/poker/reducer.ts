@@ -136,7 +136,7 @@ export const pockerReducer = createReducer( initialState,
     }),
 
     // Вскрытие карт
-    on(PokerActions.resetVoting, (state) =>{
+    on(PokerActions.resetVoting, (state, {userId}) =>{
         if (!state.session) return state;
         return{
             ...state,
@@ -144,11 +144,11 @@ export const pockerReducer = createReducer( initialState,
                 ...state.session,
                 status: 'voted' as const,
                 finalEstimate: null,
-                voted : state.session.voted.map((vote) =>({
-                    ...vote,
-                    value: null,
-                    hasVoted: false,
-                })),
+                voted : state.session.voted.map((vote) =>
+                    String(vote.userId) === String(userId)
+                    ?{ ...vote, value: null, hasVoted: false }
+                    :vote
+                )        
             },
         };
     }),

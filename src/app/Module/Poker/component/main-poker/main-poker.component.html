@@ -23,6 +23,7 @@
     <app-table-poker
       [voted]="(visibleVotes$ | async) || []"
       [status]="session.status"
+      [currentUserId]="currentUserId"
       (revels)="onRevealCards()"
       (reset)="onResetVoting()">
     </app-table-poker>

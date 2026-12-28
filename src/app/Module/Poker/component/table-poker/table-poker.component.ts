@@ -10,8 +10,23 @@ export class TablePokerComponent {
 
   @Input() voted: PokerVote[]=[];
   @Input() status: 'voted' | 'revealed' = 'voted';
+  @Input() currentUserId: string | number | null = null;
 
   @Output() revels = new EventEmitter<void>();
   @Output() reset = new EventEmitter<void>();
 
+  get displayedVotes(): PokerVote[]{
+    if (this.status === 'revealed') return this.voted;
+    return this.voted.filter((vote)=> String(vote.userId) === String(this.currentUserId));
+  }
+
+    // Нажатие на кнопку вскрытия карт
+  onReveal(): void {
+    this.revels.emit();
+  }
+
+  // Нажатие на кнопку переголосования
+  onReset(): void {
+    this.reset.emit();
+  }
 }
