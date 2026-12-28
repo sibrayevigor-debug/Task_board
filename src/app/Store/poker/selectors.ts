@@ -93,17 +93,20 @@ export const selectAverageEstimate = createSelector(
 
 // Возвращает массив проголосовавших участников с их именами и выбранными картами (если карты вскрыты)
 export const selectVotedParticipants = createSelector(
-  selectVisibleVotes,
+  selectCurrentSession,
   selectAllUsers,
-  (votes, users) => {
-    return votes
+  (session, users) => {
+    if (!session) return [];
+
+    return session.voted
       // Оставляем только тех, кто уже сделал выбор (hasVoted === true)
-      .filter((vote) => vote.hasVoted)
+      .filter((vote) => vote.value !== null)
       // Подтягиваем имя пользователя из UserStore по userId
       .map((vote) => {
         const user = users.find((u) => String(u.id) === String(vote.userId));
         return {
           ...vote,
+          value: session.status === "revealed" ? vote.value : null,
           userName: user ? user.name : `User #${vote.userId}`
         };
       });

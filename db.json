@@ -316,18 +316,18 @@
     },
     {
       "taskId": "BDXcrcVLay0",
-      "status": "revealed",
+      "status": "voted",
       "finalEstimate": null,
       "voted": [
         {
           "userId": "1",
-          "value": "3",
+          "value": "13",
           "hasVoted": true,
           "hasVpted": false
         },
         {
           "userId": "2",
-          "value": "3",
+          "value": "21",
           "hasVoted": true,
           "hasVpted": false
         }
