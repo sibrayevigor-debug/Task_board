@@ -3,16 +3,22 @@
     Recommended rating: <strong>{{ average }}</strong>
   </div>
 
-  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="confirm-form">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="confirm-form" *ngIf="isReporter">
     <label for="estimateInput">Final estimate (Story Points):</label>
-    <input id="estimateInput" type="number" formControlName="finalEstimate" placeholder="Enter a number">
+    <input
+      id="estimateInput"
+      type="number"
+      formControlName="finalEstimate"
+      placeholder="Enter a number">
 
     <button type="submit" class="btn-success" [disabled]="form.invalid || loading">
       {{ loading ? 'Saving...' : 'Confirm rating' }}
     </button>
   </form>
 
-  <div class="error-text" *ngIf="form.get('finalEstimate')?.invalid && form.get('finalEstimate')?.touched">
+  <div
+    class="error-text"
+    *ngIf="isReporter && form.get('finalEstimate')?.invalid && form.get('finalEstimate')?.touched">
     Enter a valid number (0 or greater)
   </div>
 </section>

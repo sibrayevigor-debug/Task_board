@@ -2,7 +2,7 @@ import { createFeatureSelector, createSelector } from '@ngrx/store';
 
 import { PokerCard } from '../../Models/poker';
 import { PokerState } from './reducer';
-import { selectAllUsers } from '../user/selectors';
+import { selectAllUsers, selectCurrentUser } from '../user/selectors';
 
 // Получаем весь срез состояния 'poker' 
 export const selectPokerState = createFeatureSelector<PokerState>('poker');
@@ -40,13 +40,18 @@ export const selectSessionTaskId = createSelector(
 // Безопасный список голосов
 export const selectVisibleVotes = createSelector(
     selectCurrentSession,
-    (session) => {
+    selectCurrentUser,
+    (session, currentUser) => {
         if(!session) return []
         const isReveled = session.status === 'revealed';
-        return session.voted.map((vote) => ({
+
+        return session.voted.map((vote) => {
+            const isMyVote = String(vote.userId) === String(currentUser?.id); 
+            return {
             ...vote,
             value: isReveled? vote.value: null
-        }))
+        };
+    });
     }
 )
 

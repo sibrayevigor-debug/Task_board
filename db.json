@@ -313,6 +313,24 @@
         }
       ],
       "id": "DxLCbjRGnQg"
+    },
+    {
+      "taskId": "BDXcrcVLay0",
+      "status": "voted",
+      "finalEstimate": null,
+      "voted": [
+        {
+          "userId": "1",
+          "value": "3",
+          "hasVoted": true
+        },
+        {
+          "userId": "2",
+          "value": "55",
+          "hasVoted": true
+        }
+      ],
+      "id": "q-fPsbX35lQ"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

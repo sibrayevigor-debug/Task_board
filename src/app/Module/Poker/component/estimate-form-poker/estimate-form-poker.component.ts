@@ -11,6 +11,7 @@ export class EstimateFormPokerComponent {
   @Input({required: true}) form!: FormGroup;
   @Input() average: number | null = null;
   @Input() loading = false;
+  @Input() isReporter: boolean = false;
 
   @Output() submitEstimate = new EventEmitter<void>();
 

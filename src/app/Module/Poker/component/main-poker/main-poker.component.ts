@@ -70,6 +70,14 @@ export class MainPokerComponent implements OnDestroy, OnInit {
   switchMap((id) => this.store.select(selectTaskParticipantsCount(id)))
   );
 
+  // Поток текущей оцениваемой задачи по ID из URL
+  currentTask$: Observable<Task | undefined> = combineLatest([
+  this.Tasks$,
+  this.taskId$
+  ]).pipe(
+  map(([tasks, id]) => tasks.find((t) => String(t.id) === String(id)))
+  );
+
   votedParticipants$ = this.store.select(PokerSelectors.selectVotedParticipants);
 
   // Реактивная форма для утверждения итоговой оценки
@@ -132,6 +140,8 @@ export class MainPokerComponent implements OnDestroy, OnInit {
         this.estimateForm.patchValue({ finalEstimate: avg });
       });
   }
+
+  
 
   // Выбор карты из колоды
   onSelectCard(card: PokerCard): void {

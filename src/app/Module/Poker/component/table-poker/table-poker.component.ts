@@ -17,8 +17,8 @@ export class TablePokerComponent {
   @Output() cancelReveal = new EventEmitter<void>();
 
   get displayedVotes(): PokerVote[]{
-    if (this.status === 'revealed') return this.voted;
-    return this.voted.filter((vote)=> String(vote.userId) === String(this.currentUserId));
+    return this.voted.filter(
+    (vote) => String(vote.userId) === String(this.currentUserId));
   }
 
     // Нажатие на кнопку вскрытия карт
