@@ -40,6 +40,7 @@
       [average]="averageEstimate$ | async"
       [loading]="(isLoading$ | async) || false"
       [isReporter]="(isReporter$ | async) || false"
+      [isBlocked]="(hasSpecialCards$ | async) || false"
       (submitEstimate)="onConfirmEstimate(session.id)">
     </app-estimate-form-poker>
 

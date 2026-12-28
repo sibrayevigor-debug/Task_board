@@ -73,6 +73,9 @@ export class MainPokerComponent implements OnDestroy, OnInit {
   allParticipantsVoted$: Observable<boolean> = this.store.select(PokerSelectors.selectAllParticipantsVoted
   );
 
+  hasSpecialCards$: Observable<boolean> = this.store.select(PokerSelectors.selectHasSpecialCards
+  );
+
   // Поток текущей оцениваемой задачи по ID из URL
   currentTask$: Observable<Task | undefined> = combineLatest([
   this.Tasks$,
@@ -136,7 +139,6 @@ export class MainPokerComponent implements OnDestroy, OnInit {
     // Подставляем среднюю оценку в форму после вскрытия карт
     this.averageEstimate$
       .pipe(
-        filter((avg) => avg !== null),
         takeUntil(this.destroy$)
       )
       .subscribe((avg) => {

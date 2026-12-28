@@ -109,3 +109,19 @@ export const selectVotedParticipants = createSelector(
       });
   }
 )
+
+// проверяет, есть ли среди голосов карты с пециальными символами
+export const selectHasSpecialCards = createSelector(
+    selectCurrentSession,
+    (session) => {
+        if (!session) return false;
+
+        const specialCards: PokerCard[] =[
+            PokerCard.Break,
+            PokerCard.Impossible,
+            PokerCard.Question
+        ];
+
+        return session.voted.some((vote) => vote.value !== null && specialCards.includes(vote.value))
+    }
+)

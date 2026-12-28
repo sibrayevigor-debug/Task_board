@@ -1,6 +1,10 @@
 <section class="estimate-confirm">
-  <div class="average-info" *ngIf="average !== null">
+  <div class="average-info" *ngIf="average !== null && !isBlocked">
     Recommended rating: <strong>{{ average }}</strong>
+  </div>
+
+  <div class="warning-text" *ngIf="isBlocked">
+    Special card (?, ∞, ☕) selected. Please discuss and vote again.
   </div>
 
   <form [formGroup]="form" (ngSubmit)="onSubmit()" class="confirm-form" *ngIf="isReporter">
@@ -9,16 +13,14 @@
       id="estimateInput"
       type="number"
       formControlName="finalEstimate"
-      placeholder="Enter a number">
+      placeholder="Enter a number"
+      [disabled]="isBlocked">
 
-    <button type="submit" class="btn-success" [disabled]="form.invalid || loading">
+    <button
+      type="submit"
+      class="btn-success"
+      [disabled]="form.invalid || loading || isBlocked">
       {{ loading ? 'Saving...' : 'Confirm rating' }}
     </button>
   </form>
-
-  <div
-    class="error-text"
-    *ngIf="isReporter && form.get('finalEstimate')?.invalid && form.get('finalEstimate')?.touched">
-    Enter a valid number (0 or greater)
-  </div>
 </section>

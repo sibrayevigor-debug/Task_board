@@ -12,6 +12,8 @@ export class EstimateFormPokerComponent {
   @Input() average: number | null = null;
   @Input() loading = false;
   @Input() isReporter: boolean = false;
+  @Input() isBlocked: boolean = false;
+
 
   @Output() submitEstimate = new EventEmitter<void>();
 
