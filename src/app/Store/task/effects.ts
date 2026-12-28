@@ -100,7 +100,7 @@ export class TasksEffects {
         this.toastService.showToast('Task successfully deleted');
         break;
       case TaskActions.putTaskSuccess.type:
-        this.toastService.showToast('Task successfully updated')
+        this.toastService.showToast('Task successfully put')
         break;
       case TaskActions.patchTaskSuccess.type:
         this.toastService.showToast('Task successfully patched')

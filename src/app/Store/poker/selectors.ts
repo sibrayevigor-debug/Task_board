@@ -1,4 +1,5 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
+
 import { PokerCard } from '../../Models/poker';
 import { PokerState } from './reducer';
 import { selectAllUsers } from '../user/selectors';

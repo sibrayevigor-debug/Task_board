@@ -1,5 +1,85 @@
 import { createAction, props } from '@ngrx/store';
-import { PokerCard } from '../../Models/poker';
+import { PokerCard, PokerSession } from '../../Models/poker';
+
+// --- ЗАПРОС СЕССИИ ---
+
+// Событие запроса конкретной сессии по ID
+export const loadSessionByTaskId = createAction(
+    '[Poker API] Load Poker By TaskId',
+    props<{ taskId: string | number}>()
+)
+
+// Событие успешного ответа от сервера 
+export const loadSessionByTaskIdSuccess = createAction(
+    '[Poker API] Load Poker By TaskId Task Success',
+    props<{ session: PokerSession | null }>()
+)
+
+// Событие ошибки (вызывается из Effect, если сервер вернул ошибку)
+export const loadSessionByTaskIdFailure = createAction(
+  '[Poker API] Load Poker By TaskId Task Failure',
+  props<{ error: any }>() 
+);
+
+// --- СОЗДАНИЕ СЕССИИ ---
+
+// Событие начала создания сесии 
+export const createSession = createAction(
+  '[Poker API] Create Session', 
+  props<{ session: Omit<PokerSession, 'id'> }>() 
+);
+
+// Событие успешного ответа от сервера 
+export const createSessionSuccess = createAction(
+  '[Poker API] Create Session Success',
+  props<{ session: PokerSession }>() 
+);
+
+// Событие ошибки (вызывается из Effect, если сервер вернул ошибку)
+export const createSessionFailure = createAction(
+  '[Poker API] Create Session Failure',
+  props<{ error: any }>() 
+);
+
+// --- ИЗМЕНЕНИЕ ОЦЕНКИ ---
+
+// Событие начала изменения статуса сесии
+export const patchSession = createAction(
+  '[Poker API] Patch Session Task', 
+  props<{ id: string | number; changes: Partial<PokerSession> }>() 
+);
+
+// Событие успешного изменения 
+export const patchSessionSuccess = createAction(
+  '[Poker API] Patch Session Success',
+  props<{ session: PokerSession }>() 
+);
+
+// Событие ошибки (вызывается из Effect, если сервер вернул ошибку)
+export const patchSessionFailure = createAction(
+  '[Poker API] Patch Session Failure',
+  props<{ error: any }>() 
+);
+
+// --- УДАЛЕНИЕ ЗАДАЧИ ---
+
+// Событие начала удаления сесии
+export const deletSession = createAction(
+  '[Poker API] Delet Session', 
+  props<{id: string | number}>() 
+);
+
+// Событие успешного удаления 
+export const deletSessionSuccess = createAction(
+  '[Poker API] Delet Task Success',
+  props<{ id: string | number }>() 
+);
+
+// Событие ошибки (вызывается из Effect, если сервер вернул ошибку)
+export const deletSessionFailure = createAction(
+  '[Poker API] Delet Session Failure',
+  props<{ error: any }>() 
+);
 
 // --- УПРАВЛЕНИЕ СЕССИЕЙ ---
 

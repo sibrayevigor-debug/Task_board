@@ -40,6 +40,62 @@ export const initialState: PokerState = {
 // создаёт новое состояние на основе старого и пришедшего Action
 export const pockerReducer = createReducer( initialState,
 
+// --- ЗАПРОС СЕССИИ ---
+
+  // Когда отправлено действие loadSessionByTaskId: включаем индикатор загрузки и очищаем старые ошибки
+  on(PokerActions.loadSessionByTaskId, (state) => ({ ...state,loading: true,error: null
+  })),
+
+  // Когда задача успешно загружена: добавляем её в конец массива и выключаем загрузку
+    on(PokerActions.loadSessionByTaskIdSuccess, (state, { session }) => ({...state, session, loading: false,
+  })),
+
+    // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
+    on(PokerActions.loadSessionByTaskIdFailure, (state, { error }) => ({...state, loading: false, error
+  })),
+
+// --- СОЗДАНИЕ СЕССИИ ---
+
+  // Когда отправлено действие createSession: включаем индикатор загрузки и очищаем старые ошибки
+  on(PokerActions.createSession, (state) => ({ ...state,loading: true,error: null
+  })),
+
+  // Когда задача успешно создана: добавляем её в конец массива и выключаем загрузку
+  on(PokerActions.createSessionSuccess, (state, { session }) => ({...state,  session, loading: false
+  })),
+
+  // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
+   on(PokerActions.createSessionFailure, (state, { error }) => ({...state, loading: false, error
+  })),
+
+// --- ИЗМЕНЕНИЕ СЕССИИ ---
+
+  // Когда отправлено действие patchSession: включаем индикатор загрузки и очищаем старые ошибки
+  on(PokerActions.patchSession, (state) => ({ ...state, loading: true, error: null
+  })),
+
+  // Когда задача успешно изменина
+  on(PokerActions.patchSessionSuccess,  (state, { session }) => ({...state, session, loading: false 
+  })),
+
+  // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
+   on(PokerActions.patchSessionFailure, (state, { error }) => ({...state, loading: false, error
+  })),
+
+// --- УДАЛЕНИЕ ЗАДАЧИ ---
+
+  // Когда отправлено действие deletSession: включаем индикатор загрузки и очищаем старые ошибки
+  on(PokerActions.deletSession, (state) => ({ ...state, loading: true, error: null
+  })),
+
+  // Когда задача успешно удалена
+  on(PokerActions.deletSessionSuccess, (state, { id }) => ({...state, session: null, loading: false
+  })),
+
+  // Если произошла ошибка: выключаем загрузку и сохраняем ошибку в состояние
+   on(PokerActions.deletSessionFailure, (state, { error }) => ({...state, loading: false, error
+  })),
+
 // --- УПРАВЛЕНИЕ СЕССИЕЙ ---
 
   // Запуск новой сессии
