@@ -14,4 +14,8 @@ export class EstimateFormPokerComponent {
 
   @Output() submitEstimate = new EventEmitter<void>();
 
+  // Обработка отправки формы
+  onSubmit(): void {
+    this.submitEstimate.emit();
+  }
 }

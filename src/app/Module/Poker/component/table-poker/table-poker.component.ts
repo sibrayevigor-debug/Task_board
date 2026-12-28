@@ -14,6 +14,7 @@ export class TablePokerComponent {
 
   @Output() revels = new EventEmitter<void>();
   @Output() reset = new EventEmitter<void>();
+  @Output() cancelReveal = new EventEmitter<void>();
 
   get displayedVotes(): PokerVote[]{
     if (this.status === 'revealed') return this.voted;
@@ -28,5 +29,9 @@ export class TablePokerComponent {
   // Нажатие на кнопку переголосования
   onReset(): void {
     this.reset.emit();
+  }
+
+  onCancelReveal(): void {
+    this.cancelReveal.emit();
   }
 }

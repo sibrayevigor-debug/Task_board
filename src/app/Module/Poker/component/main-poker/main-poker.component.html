@@ -25,7 +25,8 @@
       [status]="session.status"
       [currentUserId]="currentUserId"
       (revels)="onRevealCards()"
-      (reset)="onResetVoting()">
+      (reset)="onResetVoting()"
+      (cancelReveal)="onCancelReveal(session)">
     </app-table-poker>
 
     <app-estimate-form-poker
@@ -33,7 +34,7 @@
       [form]="estimateForm"
       [average]="averageEstimate$ | async"
       [loading]="(isLoading$ | async) || false"
-      (submitEstimate)="onConfirmEstimate()">
+      (submitEstimate)="onConfirmEstimate(session.id)">
     </app-estimate-form-poker>
 
     <app-deck-poker

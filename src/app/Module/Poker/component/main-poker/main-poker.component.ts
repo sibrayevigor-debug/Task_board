@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { combineLatest, Observable, Subject } from 'rxjs';
-import { distinctUntilChanged, filter, map, switchMap, take, takeUntil } from 'rxjs/operators';
+import { distinctUntilChanged, filter, map, switchMap, takeUntil } from 'rxjs/operators';
 
 
 import { Task } from '../../../../Models/task';
@@ -159,7 +159,7 @@ export class MainPokerComponent implements OnDestroy, OnInit {
   }
 
   // Утверждение итоговой оценки и отправка PATCH-запроса на сервер
-  onConfirmEstimate(): void {
+  onConfirmEstimate(sessionId: string | number | null): void {
     if (this.estimateForm.invalid || !this.currentTaskId) {
       this.estimateForm.markAllAsTouched();
       return;
@@ -172,6 +172,11 @@ export class MainPokerComponent implements OnDestroy, OnInit {
       PokerActions.patchEstimate({ taskId: this.currentTaskId!, estimate })
     );
 
+    // Удаляем сессию покера с json-server
+    if (sessionId !== null) {
+    this.store.dispatch(PokerActions.deletSession({ id: sessionId }));
+    }
+
     this.router.navigate(['/poker']);
   }
 
@@ -181,7 +186,20 @@ export class MainPokerComponent implements OnDestroy, OnInit {
     this.router.navigate(['/poker']);
   }
 
-   // Жизненный цикл при уничтожении компонента: очищаем сессию и завершаем все RxJS-подписки
+  // Отмена вскрытия карт (возврат в режим голосования без сброса оценок)
+  onCancelReveal(session: PokerSession): void {
+    if (!session.id) return;
+
+    this.estimateForm.reset();
+    this.store.dispatch(
+      PokerActions.patchSession({
+      id: session.id,
+      changes: { status: 'voted' }
+      })
+    );
+  }
+
+  // Жизненный цикл при уничтожении компонента: очищаем сессию и завершаем все RxJS-подписки
   ngOnDestroy(): void {
     this.store.dispatch(PokerActions.closePokerSession());
     this.destroy$.next();

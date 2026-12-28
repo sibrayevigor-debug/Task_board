@@ -10,8 +10,13 @@
       <button type="button" class="btn-primary" *ngIf="status === 'voted'" (click)="onReveal()">
         Reveal one's cards
       </button>
-      <button type="button" class="btn-secondary" *ngIf="status === 'revealed'" (click)="onReset()">
-        Vote again
-      </button>
+      <ng-container *ngIf="status === 'revealed'">
+        <button type="button" class="btn-secondary" (click)="onReset()">
+          Vote again
+        </button>
+        <button type="button" class="btn-secondary" (click)="onCancelReveal()">
+          Cancel reveal
+        </button>
+      </ng-container>
     </div>
 </section>
