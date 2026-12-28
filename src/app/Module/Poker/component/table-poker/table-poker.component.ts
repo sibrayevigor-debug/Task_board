@@ -12,6 +12,7 @@ export class TablePokerComponent {
   @Input() status: 'voted' | 'finished' | 'revealed' = 'voted';
   @Input() currentUserId: string | number | null = null;
   @Input() isReporter: boolean = false;
+  @Input() canFinish: boolean = false;
 
   @Output() finishVoting = new EventEmitter<void>();
   @Output() revels = new EventEmitter<void>();
@@ -21,6 +22,13 @@ export class TablePokerComponent {
   get displayedVotes(): PokerVote[]{
     return this.voted.filter(
     (vote) => String(vote.userId) === String(this.currentUserId));
+  }
+
+  get canFinishVoting(): boolean {
+    return(
+      this.voted.length >0 &&
+      this.voted.every((vote)=> vote.value !==null && vote.hasVoted) 
+    )
   }
 
   // Нажатие на кнопку вскрытия карт

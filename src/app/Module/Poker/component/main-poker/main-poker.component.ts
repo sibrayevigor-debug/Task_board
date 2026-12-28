@@ -70,6 +70,9 @@ export class MainPokerComponent implements OnDestroy, OnInit {
   switchMap((id) => this.store.select(selectTaskParticipantsCount(id)))
   );
 
+  allParticipantsVoted$: Observable<boolean> = this.store.select(PokerSelectors.selectAllParticipantsVoted
+  );
+
   // Поток текущей оцениваемой задачи по ID из URL
   currentTask$: Observable<Task | undefined> = combineLatest([
   this.Tasks$,

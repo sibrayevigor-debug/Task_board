@@ -61,7 +61,7 @@ export const selectAllParticipantsVoted = createSelector(
     (session) =>
         !!session &&
         session.voted.length >0 &&
-        session.voted.every((vote) => vote.hasVoted
+        session.voted.every((vote) => vote.hasVoted && vote.value !==null
     )
 )
 

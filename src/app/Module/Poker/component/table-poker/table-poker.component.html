@@ -8,6 +8,7 @@
       type="button"
       class="btn-primary"
       *ngIf="status === 'voted' && isReporter"
+      [disabled]="!canFinish"
       (click)="onFinishVoting()">
       Finish voting
     </button>

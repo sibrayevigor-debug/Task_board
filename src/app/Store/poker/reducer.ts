@@ -174,6 +174,14 @@ export const pockerReducer = createReducer( initialState,
     on(PokerActions.finishVoting, (state) => {
         if(!state.session) return state;
 
+        const allHaveValues =
+        state.session.voted.length>0 &&
+        state.session.voted.every((vote) => vote.value !== null)
+
+        if(!allHaveValues){
+            return state;
+        }
+
         return{
             ...state,
             session:{

@@ -27,6 +27,7 @@
       [status]="session.status"
       [currentUserId]="currentUserId"
       [isReporter]="(isReporter$ | async) || false"
+      [canFinish]="(allParticipantsVoted$ | async) || false"
       (finishVoting)="onFinishVoting()"
       (revels)="onRevealCards()"
       (reset)="onResetVoting()"
