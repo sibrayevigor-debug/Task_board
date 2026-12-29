@@ -1,0 +1,75 @@
+/* Карточка формы */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 360px;
+  padding: 24px;
+  background-color: #22202a;
+  border: 1px solid #2e2b38;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+}
+
+/* Подпись поля */
+.form-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e5e5e8;
+}
+
+/* Поле ввода в тёмной теме */
+.form-group input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #e5e5e8;
+  background-color: #1c1a24;
+  border: 1px solid #3a3647;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.form-group input::placeholder {
+  color: #7d789e;
+}
+
+/* Подсветка рамки при фокусе */
+.form-group input:focus {
+  border-color: #5346b9;
+  box-shadow: 0 0 0 2px rgba(83, 70, 185, 0.25);
+}
+
+.form-group input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Кнопка отправки */
+.btn-secondary {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e5e5e8;
+  background-color: #5346b9;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #6557d4;
+}
+
+/* Неактивное состояние кнопки (когда поле пустое или идёт загрузка) */
+.btn-secondary:disabled {
+  background-color: #353145;
+  color: #7d789e;
+  cursor: not-allowed;
+}

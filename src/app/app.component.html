@@ -1,35 +1,23 @@
-<nav *ngIf="currentUser$ | async as user" class="navbar">
+<div class="app-layout">
+  <header *ngIf="currentUser$ | async as user" class="app-header">
+    <div class="header-left">
+      <span class="app-brand">Task board</span>
+      <h1 class="page-title">{{ currentPageTitle }}</h1>
+    </div>
 
-   <button
-    routerLink="/login"
-    routerLinkActive="active"
-    class="button--navigat">
-    login
-  </button>
+    <span class="current-user">User: <strong>{{ user.name }}</strong></span>
+  </header>
 
-  <button
-    routerLink="/tasks"
-    routerLinkActive="active"
-    class="button--navigat">
-    Backlog
-  </button>
+  <div class="content-wrapper">
+    <nav *ngIf="currentUser$ | async as user" class="sidebar-left">
+      <button routerLink="/login" routerLinkActive="active" class="button--navigat">Login</button>
+      <button routerLink="/tasks" routerLinkActive="active" class="button--navigat">Backlog</button>
+      <button routerLink="/board" routerLinkActive="active" class="button--navigat">Board</button>
+      <button routerLink="/calendar" routerLinkActive="active" class="button--navigat">Calendar</button>
+    </nav>
 
-  <button
-    routerLink="/board"
-    routerLinkActive="active"
-    class="button--navigat">
-    Board
-  </button>
-
-  <button
-    routerLink="/calendar"
-    routerLinkActive="active"
-    class="button--navigat">
-    Calendar
-  </button>
-
-  <span class="current-user">User: {{ user.name }}</span>
-</nav>
-
-<router-outlet></router-outlet>
-
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

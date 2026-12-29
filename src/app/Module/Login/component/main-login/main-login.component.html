@@ -1,33 +1,41 @@
 <div class="login-wrapper">
-   <!-- Показываем форму входа, если загрузка не активна; иначе подставляем шаблон спиннера #spinnerTpl -->
-  <ng-container *ngIf="!(isLoading$ | async); else spinnerTpl">
-    <div class="login-card">
-      <h2>Log in</h2>
+  <!-- Объединяем подписки на потоки загрузки и пользователей в один объект state, чтобы не дублировать async-пайпы -->
+  <ng-container *ngIf="{
+    isLoading: (isLoading$ | async) ?? false,
+    users: (user$ | async) ?? []
+  } as state">
 
-      <!-- Компонент выбора существующего пользователя из списка -->
-      <app-select-login
-        [users]="user$ | async"
-        [isLoading]="isLoading$ | async"
-        (login)="onLogin($event)">
-      </app-select-login>
+    <!-- Показываем форму входа, если загрузка не активна; иначе подставляем шаблон спиннера #spinnerTpl -->
+    <ng-container *ngIf="!state.isLoading; else spinnerTpl">
+      <div class="login-card">
+        <h2>Log in</h2>
 
-      <!-- Визуальный разделитель между двумя способами входа -->
-      <div class="divider">
-        <span>or</span>
+        <!-- Компонент выбора существующего пользователя из списка -->
+        <app-select-login
+          [users]="state.users"
+          [isLoading]="state.isLoading"
+          (login)="onLogin($event)">
+        </app-select-login>
+
+        <!-- Визуальный разделитель между двумя способами входа -->
+        <div class="divider">
+          <span>or</span>
+        </div>
+
+        <!-- Компонент создания нового пользователя и автоматического входа -->
+        <app-addition-login
+          [isLoading]="state.isLoading"
+          (create)="onCreate($event)">
+        </app-addition-login>
       </div>
+    </ng-container>
 
-      <!-- Компонент создания нового пользователя и автоматического входа -->
-      <app-addition-login
-        [isLoading]="isLoading$ | async"
-        (create)="onCreate($event)">
-      </app-addition-login>
-    </div>
   </ng-container>
 </div>
 
 <!-- Шаблон индикатора загрузки (отображается внутри .login-wrapper на время запроса) -->
 <ng-template #spinnerTpl>
-<app-loading-spiner-component></app-loading-spiner-component>
+  <app-loading-spiner-component></app-loading-spiner-component>
 </ng-template>
 
 <!-- Глобальный компонент всплывающих уведомлений (тостов) для ошибок авторизации -->
