@@ -1,5 +1,18 @@
-<div class="error-container">
-  <h1>Server unavailable</h1>
-  <p>Failed to connect to the data server. Make sure that json-server is running.</p>
-  <button (click)="retry()">Try again</button>
+<div class="error-wrapper">
+  <app-card-component class="error-card">
+    <div class="error-content">
+      <div class="error-badge">503</div>
+      <h1>Server unavailable</h1>
+      <p>
+        Failed to connect to the data server. Make sure that <code>json-server</code> is running.
+      </p>
+
+      <app-button-component
+        title="Try again"
+        variant="primary"
+        [fullWidth]="false"
+        (click)="retry()">
+      </app-button-component>
+    </div>
+  </app-card-component>
 </div>
