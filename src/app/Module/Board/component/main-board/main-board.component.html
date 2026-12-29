@@ -1,20 +1,26 @@
-<h1>Board</h1>
+<div class="board-page">
+  <!-- Панель фильтрации задач -->
+  <div class="board-toolbar">
+    <app-filter-component></app-filter-component>
+  </div>
 
-<!-- Компонент фильтрации задач (обновляет параметры фильтра в NgRx Store) -->
-<app-filter-component></app-filter-component>
+  <!-- Основная область доски -->
+  <div class="board-content">
+    <app-companent-board
+      *ngIf="!(isLoading$ | async); else spinnerTpl"
+      [inProgressTask]="inProgressTask$ | async"
+      [completedTask]="completedTask$ | async"
+      (update)="onDrop($event)">
+    </app-companent-board>
+  </div>
+</div>
 
-<!-- Основной компонент -->
-<app-companent-board
-  *ngIf="!(isLoading$ | async); else spinnerTpl"
-  [inProgressTask]="inProgressTask$ | async"
-  [completedTask]="completedTask$ | async"
-  (update)="onDrop($event)">
-</app-companent-board>
-
-<!-- Шаблон индикатора загрузки (отображается во время первичного запроса задач) -->
+<!-- Шаблон индикатора загрузки -->
 <ng-template #spinnerTpl>
-  <app-loading-spiner-component></app-loading-spiner-component>
+  <div class="spinner-wrapper">
+    <app-loading-spiner-component></app-loading-spiner-component>
+  </div>
 </ng-template>
 
-<!-- Глобальный компонент всплывающих уведомлений (тостов) для отображения ошибок и статусов операций -->
+<!-- Глобальный компонент всплывающих уведомлений -->
 <app-toast-component></app-toast-component>
