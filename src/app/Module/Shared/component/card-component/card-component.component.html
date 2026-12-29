@@ -1,0 +1,9 @@
+<div class="card">
+  <h2 *ngIf="title" class="card-title" [class.card-title--center]="centerTitle">
+    {{ title }}
+  </h2>
+
+  <div class="card-body">
+    <ng-content></ng-content>
+  </div>
+</div>

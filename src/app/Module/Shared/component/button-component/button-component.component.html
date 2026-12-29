@@ -1,0 +1,9 @@
+<button
+  [type]="type"
+  [disabled]="disabled"
+  [routerLink]="link"
+  routerLinkActive="active"
+  class="btn"
+  [ngClass]="['btn--' + variant, fullWidth ? 'btn--full' : '']">
+  {{ title }}
+</button>

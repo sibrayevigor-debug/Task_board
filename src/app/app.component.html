@@ -10,10 +10,10 @@
 
   <div class="content-wrapper">
     <nav *ngIf="currentUser$ | async as user" class="sidebar-left">
-      <button routerLink="/login" routerLinkActive="active" class="button--navigat">Login</button>
-      <button routerLink="/tasks" routerLinkActive="active" class="button--navigat">Backlog</button>
-      <button routerLink="/board" routerLinkActive="active" class="button--navigat">Board</button>
-      <button routerLink="/calendar" routerLinkActive="active" class="button--navigat">Calendar</button>
+      <app-button-component title="Login" variant="nav" link="/login"></app-button-component>
+      <app-button-component title="Backlog" variant="nav" link="/tasks"></app-button-component>
+      <app-button-component title="Board" variant="nav" link="/board"></app-button-component>
+      <app-button-component title="Calendar" variant="nav" link="/calendar"></app-button-component>
     </nav>
 
     <main class="main-content">
