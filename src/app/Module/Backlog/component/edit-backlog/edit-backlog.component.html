@@ -1,10 +1,11 @@
+<h3 class="edit-title">Edit task</h3>
+
 <!-- Привязываем форму к объекту taskForm и вешаем обработчик отправки (ngSubmit) -->
 <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form">
 
-  
   <!-- Название задачи -->
-  <div class="form-group">
-    <label for="name">name</label>
+  <div class="form-group full-width">
+    <label for="name">Name</label>
     <input id="name" type="text" formControlName="name" placeholder="Введите название" />
     
     <!-- Сообщение об ошибке, если поле тронули и оно невалидно -->
@@ -14,26 +15,26 @@
   </div>
 
   <!-- Описание -->
-  <div class="form-group">
-    <label for="description">description</label>
+  <div class="form-group full-width">
+    <label for="description">Description</label>
     <textarea id="description" formControlName="description" rows="3" placeholder="Подробности задачи"></textarea>
   </div>
 
-  <!-- Статус (Enum Status) -->
-  <div class="form-group">
-    <label for="status">
-    <input
-      type="checkbox"
-      id="status"
-      [checked]="taskForm.controls.status.value === Status.Completed"
-      (change)="onStatusChange($event)"/>
-    Completed
+  <!-- Статус (Enum Status) в виде аккуратной кликабельной плашки -->
+  <div class="form-group full-width">
+    <label for="status" class="checkbox-card">
+      <input
+        type="checkbox"
+        id="status"
+        [checked]="taskForm.controls.status.value === Status.Completed"
+        (change)="onStatusChange($event)" />
+      <span>Completed</span>
     </label>
   </div>
 
   <!-- Приоритет (Enum Prior) -->
   <div class="form-group">
-    <label for="prior">Prior</label>
+    <label for="prior">Priority</label>
     <select id="prior" formControlName="prior">
       <option *ngFor="let pr of priors" [value]="pr">{{ pr }}</option>
     </select>
@@ -41,19 +42,19 @@
 
   <!-- Оценка (Estimate) -->
   <div class="form-group">
-    <label for="estimate">Estimate</label>
+    <label for="estimate">Estimate (h)</label>
     <input id="estimate" type="number" formControlName="estimate" min="0" />
   </div>
 
   <!-- Спринт -->
   <div class="form-group">
-    <label for="sprint">sprint</label>
+    <label for="sprint">Sprint</label>
     <input id="sprint" type="number" formControlName="sprint" min="1" />
   </div>
 
-   <!-- Исполнитель -->
+  <!-- Исполнитель -->
   <div class="form-group">
-    <label for="assignee">assignee</label>
+    <label for="assignee">Assignee</label>
     <select id="assignee" formControlName="assignee" [compareWith]="compareUsers">
       <option [ngValue]="null">Not assigned</option>
       <option *ngFor="let user of users" [ngValue]="user">
@@ -64,8 +65,8 @@
 
   <!-- Автор задачи -->
   <div class="form-group">
-    <label>reporter</label>
-    <span class="reporter-name">{{ task?.reporter?.name }}</span>
+    <label>Reporter</label>
+    <span class="reporter-name">{{ task?.reporter?.name || 'Unknown' }}</span>
   </div>
 
   <!-- Метки (Labels) -->
@@ -74,9 +75,14 @@
     <input id="labels" type="text" formControlName="labels" placeholder="Например: frontend, bug" />
   </div>
 
-  <!-- Кнопка отправки (type="submit" автоматически вызывает ngSubmit) -->
-  <button type="submit">
-    Edit
-  </button>
+  <!-- Кнопка сохранения -->
+  <div class="form-actions full-width">
+    <app-button-component
+      title="Save changes"
+      type="submit"
+      variant="primary"
+      [disabled]="taskForm.invalid">
+    </app-button-component>
+  </div>
 
 </form>
