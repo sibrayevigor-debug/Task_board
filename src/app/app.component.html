@@ -1,4 +1,12 @@
 <nav *ngIf="currentUser$ | async as user" class="navbar">
+
+   <button
+    routerLink="/login"
+    routerLinkActive="active"
+    class="button--navigat">
+    login
+  </button>
+
   <button
     routerLink="/tasks"
     routerLinkActive="active"

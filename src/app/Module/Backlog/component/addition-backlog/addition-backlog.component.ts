@@ -1,5 +1,6 @@
 import {Component, OnInit, OnChanges, Input, Output, EventEmitter, SimpleChanges } from '@angular/core';
 import {FormGroup} from '@angular/forms';
+import { Router } from '@angular/router';
 
 import {Task, Status, TaskForm} from '../../../../Models/task';
 import {User} from '../../../../Models/user';
@@ -32,7 +33,8 @@ export class AdditionBacklogComponent implements OnInit ,OnChanges {
   @Output() create = new EventEmitter<Omit<Task, 'id'>>()
 
   constructor(
-    private taskFormService: TaskFormService
+    private taskFormService: TaskFormService,
+    private route: Router
   ) {}
 
   //Инициализирует форму и заполняет её данными, если объект `task` уже передан на момент создания компонента
@@ -49,6 +51,13 @@ export class AdditionBacklogComponent implements OnInit ,OnChanges {
 
   // Обработчик отправки формы
   onSubmit(): void{
+
+    // Проверяем, активна ли сессия (есть ли текущий пользователь)
+    if (!this.currentUser) {
+      this.route.navigate(['/login']);
+      return;
+    }
+
 
     // Если форма заполнена с ошибками — помечаем все поля как «тронутые»  и прерываем отправку
     if (this.taskForm.invalid) {

@@ -16,10 +16,6 @@ import { ErrorPageComponent } from './Module/ErrorPage/error-page/error-page.com
 
 import { ErrorInterceptor } from './Interceptors/error.interceptor';
 
-
-
-
-
 @NgModule({
   declarations: [
     AppComponent,

@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
+import { take } from 'rxjs/operators';
 
 import { Task } from '../../../../Models/task'; 
 import { User } from '../../../../Models/user';
@@ -31,7 +32,7 @@ export class MainBacklogComponent implements OnInit {
   // Поток всех пользователей из стора
   users$: Observable<User[]> = this.store.select(selectAllUsers);
 
-  //Поток данных текущего вошедшего пользователя (используется как автор встречи)
+  //Поток данных текущего вошедшего пользователя (используется как автор задачи)
   currentUser$: Observable<User | null> = this.store.select(selectCurrentUser);
 
   //При инициализации компонента запрашиваем актуальные списки
@@ -39,7 +40,7 @@ export class MainBacklogComponent implements OnInit {
     this.store.dispatch(loadTasks());
   }
 
-  //Обработчик события создания новой встречи из дочернего компонента формы.
+  //Обработчик события создания новой задачи из дочернего компонента формы.
   onCreateTask(newTask: Omit<Task, 'id'>): void {
     this.store.dispatch(createTask({ task: newTask }));
   }
@@ -47,5 +48,4 @@ export class MainBacklogComponent implements OnInit {
   onEditTask(task:Task ): void{
     this.route.navigate(['/tasks', task.id],{queryParams :{edit : true}});
   }
-
 }
