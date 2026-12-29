@@ -1,5 +1,6 @@
 import { Component, OnChanges, Input, Output, EventEmitter, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
 
 import { Comment, CommentForm } from '../../../../Models/comment';
 
@@ -24,7 +25,8 @@ export class CreateCommentComponent implements  OnChanges{
   @Output() create = new EventEmitter<Omit<Comment, 'id'>>();
 
   constructor(
-    private commentFormServiceService: CommentFormServiceService
+    private commentFormServiceService: CommentFormServiceService,
+    private router: Router
   ) {}
 
   // Обновляем значения в форме при каждом изменении @Input()
@@ -40,6 +42,11 @@ export class CreateCommentComponent implements  OnChanges{
   // Обработчик отправки формы
   onSubmit(): void{
 
+    // Если сессия закончилась — перенаправляем на страницу входа
+    if (!this.currentUserId) {
+      this.router.navigate(['/login']);
+      return;
+    }
     // Если форма заполнена с ошибками — помечаем все поля как «тронутые»  и прерываем отправку
     if (this.commentForm.invalid) {
       this.commentForm.markAllAsTouched();
