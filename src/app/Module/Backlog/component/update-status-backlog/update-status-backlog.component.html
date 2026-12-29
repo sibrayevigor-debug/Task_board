@@ -1,22 +1,27 @@
-<div>
-    <h2>{{ task.name }}</h2>
-    <p>{{ task.description }}</p>
-    <!-- Статус (Enum Status) -->
-    <div class="form-group">
-        <label for="status">
-            <input
-                type="checkbox"
-                id="status"
-                [checked]="task.status === Status.Completed"
-                (change)="onStatusChange($event)"/>
-            Completed
-        </label>
-    </div>
+<div class="task-view">
+  <h2 class="task-title">{{ task.name }}</h2>
+  <p class="task-description">{{ task.description }}</p>
+
+  <!-- Статус (Enum Status) — как плашка Completed в Edit task -->
+  <div class="form-group full-width">
+    <label for="status" class="checkbox-card">
+      <input
+        type="checkbox"
+        id="status"
+        [checked]="task.status === Status.Completed"
+        (change)="onStatusChange($event)"/>
+      <span>Completed</span>
+    </label>
+  </div>
+
+  <!-- Сетка характеристик 3×2 как на скриншоте -->
+  <div class="details-grid">
     <p><strong>Priority:</strong> {{ task.prior }}</p>
-    <p><strong>Estimate:</strong> {{ task.estimate }}</p>
-    <p><strong>Sprint:</strong> {{ task.sprint }}</p>
+    <p><strong>Estimate:</strong> {{ task.estimate }} h</p>
+    <p><strong>Sprint:</strong> #{{ task.sprint }}</p>
     <p><strong>Assignee:</strong> {{ task.assignee?.name || 'Unassigned' }}</p>
-    <p><strong>Reporter:</strong> {{ task.reporter?.name }}</p>
-    <p><strong>Labels:</strong> {{ task.labels }}</p>
+    <p><strong>Reporter:</strong> {{ task.reporter?.name || 'Unknown' }}</p>
+    <p><strong>Labels:</strong> {{ task.labels || '—' }}</p>
+  </div>
 </div>
 

@@ -63,9 +63,9 @@
               <span class="detail-value">{{ task.reporter?.name || 'Unknown' }}</span>
             </div>
 
-            <div class="detail-item" *ngIf="task.labels">
+            <div class="detail-item">
               <span class="detail-label">Labels</span>
-              <span class="detail-value">{{ task.labels }}</span>
+              <span class="detail-value">{{ task.labels || '—' }}</span>
             </div>
           </div>
         </div>

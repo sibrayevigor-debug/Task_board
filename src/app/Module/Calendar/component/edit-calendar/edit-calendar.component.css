@@ -1,0 +1,139 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.task-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 14px;
+  background-color: #1c1a24;
+  border: 1px solid #2e2b38;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+/* Название и описание — на всю ширину */
+.task-form .form-group:nth-child(1),
+.task-form .form-group:nth-child(2) {
+  grid-column: 1 / -1;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #a09db0;
+  word-break: break-word;
+}
+
+/* Поля */
+.form-group input[type="text"],
+.form-group input[type="date"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 8px 12px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: #e5e5e8;
+  background-color: #22202a;
+  border: 1px solid #3a3647;
+  border-radius: 6px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 64px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #7d789e;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #5346b9;
+  box-shadow: 0 0 0 2px rgba(83, 70, 185, 0.25);
+}
+
+/* Тёмная тема нативного календаря */
+.form-group input[type="date"] {
+  color-scheme: dark;
+}
+
+.form-group input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+/* Мультиселект участников */
+.form-group select[multiple] {
+  min-height: 96px;
+  padding: 6px;
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.form-group select[multiple] option {
+  padding: 5px 8px;
+  border-radius: 4px;
+  color: #e5e5e8;
+  background-color: #22202a;
+}
+
+.form-group select[multiple] option:checked {
+  background-color: #5346b9;
+  color: #ffffff;
+}
+
+/* Кнопка Save */
+.task-form button[type="submit"] {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 8px 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  background-color: #5346b9;
+  border: 1px solid #5346b9;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+  box-sizing: border-box;
+}
+
+.task-form button[type="submit"]:hover:not(:disabled) {
+  background-color: #6557d4;
+  border-color: #6557d4;
+}
+
+.task-form button[type="submit"]:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.task-form button[type="submit"]:disabled {
+  color: #66617a;
+  -webkit-text-fill-color: #66617a;
+  background-color: #282533;
+  border-color: transparent;
+  cursor: not-allowed;
+}

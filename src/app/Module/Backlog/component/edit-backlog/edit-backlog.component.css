@@ -1,6 +1,9 @@
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 100%;
+  min-height: 520px; /* одинаковая высота с .task-view */
+  box-sizing: border-box;
 }
 
 .edit-title {
@@ -12,12 +15,13 @@
   border-bottom: 1px solid #2e2b38;
 }
 
-/* Сетка формы */
 .task-form {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* ровно 3 колонки как на скриншоте */
   gap: 16px;
   width: 100%;
+  flex: 1 1 auto;
+  align-content: start;
   box-sizing: border-box;
 }
 
@@ -29,6 +33,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .form-group label {
@@ -37,7 +42,6 @@
   color: #a09db0;
 }
 
-/* Единый стиль для текстовых полей, селектов и textarea */
 .form-group input[type="text"],
 .form-group input[type="number"],
 .form-group select,
@@ -57,6 +61,7 @@
 
 .form-group select {
   cursor: pointer;
+  min-height: 39px;
 }
 
 .form-group textarea {
@@ -90,12 +95,12 @@
   color: #f2b8c6;
 }
 
-/* Стилизация строки статуса с чекбоксом */
 .form-group label.checkbox-card {
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: 10px;
+  min-height: 39px;
   padding: 10px 14px;
   font-size: 14px;
   font-weight: 500;
@@ -106,6 +111,7 @@
   cursor: pointer;
   user-select: none;
   transition: border-color 0.2s ease;
+  box-sizing: border-box;
 }
 
 .form-group label.checkbox-card:hover {
@@ -116,11 +122,10 @@
   width: 18px;
   height: 18px;
   margin: 0;
-  accent-color: #5346b9; /* Красит галочку чекбокса в ваш фиолетовый цвет */
+  accent-color: #5346b9;
   cursor: pointer;
 }
 
-/* Плашка автора задачи */
 .reporter-name {
   display: flex;
   align-items: center;
@@ -136,5 +141,6 @@
 }
 
 .form-actions {
-  margin-top: 8px;
+  margin-top: auto; /* кнопка Save changes у нижней границы, как на скриншоте */
+  padding-top: 8px;
 }

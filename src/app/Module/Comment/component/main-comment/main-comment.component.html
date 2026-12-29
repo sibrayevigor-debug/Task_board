@@ -1,32 +1,46 @@
 <ng-container *ngIf="!(isLoading$ | async); else spinnerTpl">
-  <ul class="comment-list" *ngIf="comments$ | async as comments">
+  <ul class="comment-list" *ngIf="comments$ | async as comments; else emptyTpl">
     <li class="comment-item" *ngFor="let comment of comments">
-      <strong>{{ getName(comment.userId, users$ | async) }}:</strong>
+      <div class="comment-header">
+        <strong class="comment-author">{{ getName(comment.userId, users$ | async) }}</strong>
+      </div>
 
-        <!-- Обычный режим просмотра -->
-        <ng-container *ngIf="updateComment?.id !== comment.id; else updateMode">
-        <span>{{ comment.message }}</span>
+      <!-- Обычный режим просмотра -->
+      <ng-container *ngIf="updateComment?.id !== comment.id; else updateMode">
+        <p class="comment-message">{{ comment.message }}</p>
 
         <ng-container *ngIf="isCommentAuthor(comment, currentUser$ | async)">
-          <button type="button" (click)="startUpdate(comment)">Update</button>
-          <app-delet-component
-          [id]="comment.id"
-          (delete)="onDeleteTask($event)">
-          </app-delet-component>
+          <div class="comment-actions">
+            <button type="button" class="btn btn--secondary" (click)="startUpdate(comment)">
+              Update
+            </button>
+            <app-delet-component
+              [id]="comment.id"
+              (delete)="onDeleteTask($event)">
+            </app-delet-component>
+          </div>
         </ng-container>
       </ng-container>
 
       <!-- Режим редактирования -->
       <ng-template #updateMode>
         <app-update-comment
-        [comment]="comment"
-        (update)="onUpdateComment($event)"
-        (cancel)="cancelUpdate()">
+          [comment]="comment"
+          (update)="onUpdateComment($event)"
+          (cancel)="cancelUpdate()">
         </app-update-comment>
-        <button type="button" (click) ='cancelUpdate()'>Cancel</button>
+        <div class="comment-actions">
+          <button type="button" class="btn btn--secondary" (click)="cancelUpdate()">
+            Cancel
+          </button>
+        </div>
       </ng-template>
     </li>
   </ul>
+
+  <ng-template #emptyTpl>
+    <p class="comment-empty">No comments yet.</p>
+  </ng-template>
 </ng-container>
 
 <app-create-comment
@@ -35,7 +49,7 @@
   (create)="onCreateComment($event)">
 </app-create-comment>
 
-<!-- Шаблон индикатора загрузки  -->
+<!-- Шаблон индикатора загрузки -->
 <ng-template #spinnerTpl>
-<app-loading-spiner-component></app-loading-spiner-component>
+  <app-loading-spiner-component></app-loading-spiner-component>
 </ng-template>

@@ -1,0 +1,73 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Белая карточка формы — в стиле белых карточек комментариев */
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #2e2b38;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.comment-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Подпись — чёрная */
+.comment-form label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #000000;
+}
+
+/* Поле ввода — светлое с чёрным текстом */
+.comment-form textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 14px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #000000;
+  -webkit-text-fill-color: #000000;
+  background-color: #ffffff;
+  border: 1px solid #d0d0da;
+  border-radius: 6px;
+  outline: none;
+  resize: vertical;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.comment-form textarea::placeholder {
+  color: #7d789e;
+}
+
+.comment-form textarea:focus {
+  border-color: #5346b9;
+  box-shadow: 0 0 0 2px rgba(83, 70, 185, 0.25);
+}
+
+/* Ошибка валидации */
+.comment-form .error {
+  font-size: 12px;
+  color: #a8324c;
+}
+
+/* Кнопка Save из app-button-component — прижимаем влево/вправо по вкусу */
+.comment-form app-button-component {
+  align-self: flex-start;
+  margin-top: 4px;
+}
