@@ -7,8 +7,7 @@
 
     <!-- Показываем форму входа, если загрузка не активна; иначе подставляем шаблон спиннера #spinnerTpl -->
     <ng-container *ngIf="!state.isLoading; else spinnerTpl">
-      <div class="login-card">
-        <h2>Log in</h2>
+      <app-card-component title="Log in" [centerTitle]="true" class="login-card-container">
 
         <!-- Компонент выбора существующего пользователя из списка -->
         <app-select-login
@@ -27,7 +26,7 @@
           [isLoading]="state.isLoading"
           (create)="onCreate($event)">
         </app-addition-login>
-      </div>
+      </app-card-component>
     </ng-container>
 
   </ng-container>
