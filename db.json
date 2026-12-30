@@ -1,4 +1,3 @@
-{
   "tasks": [
     {
       "id": "1",
@@ -6,10 +5,12 @@
       "description": "Добавить lazy-loading модули для Backlog и Board",
       "status": "COMPLETED",
       "estimate": 3,
-      "assignee": {
-        "id": 1,
-        "name": "Алексей Смирнов"
-      },
+      "assignee": [
+        {
+          "id": 1,
+          "name": "Алексей Смирнов"
+        }
+      ],
       "reporter": {
         "id": 2,
         "name": "Мария Иванова"
@@ -23,6 +24,7 @@
       "description": "777",
       "status": "IN_PROGRESS",
       "estimate": 3,
+      "assignee": [],
       "reporter": null,
       "labels": "uuu",
       "sprint": 3,
@@ -34,6 +36,7 @@
       "description": "yyy",
       "status": "IN_PROGRESS",
       "estimate": 2,
+      "assignee": [],
       "reporter": null,
       "labels": "ttt",
       "sprint": 3,
@@ -45,10 +48,12 @@
       "description": "",
       "status": "IN_PROGRESS",
       "estimate": 0,
-      "assignee": {
-        "id": "1",
-        "name": "Алексей"
-      },
+      "assignee": [
+        {
+          "id": "1",
+          "name": "Алексей"
+        }
+      ],
       "reporter": {
         "name": "sssss",
         "id": "_pKUewOsbGE"
@@ -87,7 +92,6 @@
       "id": "BlWHar6FK2Q"
     },
     {
-<<<<<<< HEAD
       "name": "еее",
       "description": "кк",
       "status": "IN_PROGRESS",
@@ -126,18 +130,10 @@
           "name": "Мария"
         }
       ],
-=======
-      "name": "rrr",
-      "description": "tt",
-      "status": "IN_PROGRESS",
-      "estimate": 1,
-      "assignee": null,
->>>>>>> Добавление-возможности-оставлять-комментарии-к-задачам
       "reporter": {
         "id": "1",
         "name": "Алексей"
       },
-<<<<<<< HEAD
       "labels": "e",
       "sprint": 3,
       "prior": "MEDIUM",
@@ -185,33 +181,14 @@
       "reporter": {
         "name": "ssss",
         "id": "RaaUAtqGRGk"
-=======
-      "labels": "kk",
-      "sprint": 2,
-      "prior": "CRITICAL",
-      "id": "qmBTFo_QFRs"
-    },
-    {
-      "name": "ttt",
-      "description": "",
-      "status": "IN_PROGRESS",
-      "estimate": 0,
-      "assignee": null,
-      "reporter": {
-        "name": "rrrrr",
-        "id": "AZRVgpDPBdI"
->>>>>>> Добавление-возможности-оставлять-комментарии-к-задачам
       },
       "labels": "",
       "sprint": 1,
       "prior": "MEDIUM",
-<<<<<<< HEAD
       "id": "H_cXnnTg0FI"
-=======
-      "id": "eDXTngc4MqM"
->>>>>>> Добавление-возможности-оставлять-комментарии-к-задачам
     }
   ],
+
   "users": [
     {
       "id": "1",
