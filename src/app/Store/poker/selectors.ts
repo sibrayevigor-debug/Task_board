@@ -65,8 +65,8 @@ export const selectAllParticipantsVoted = createSelector(
     )
 )
 
-// Подсчет среднего балла после вскрытия карт (игнорирует спецкарты '?', '∞', '☕')
-export const selectAverageEstimate = createSelector(
+// Cелектор для получения массива числовых оценок
+export const selectNumericVotes = createSelector(
   selectCurrentSession,
   (session) => {
     if(!session || session.status !== 'revealed') return null
@@ -85,10 +85,36 @@ export const selectAverageEstimate = createSelector(
     )
     .map((val) => Number(val));
 
-    if (numericValues.length === 0) return null;
+    return numericValues.length > 0 ? numericValues : null;
+    }
+)
 
-    const sum = numericValues.reduce((acc,num)=> acc+num,0);
-    return Math.round((sum/numericValues.length) * 10)/10}
+// Cелектор для получения средней оценок
+export const selectAverageEstimate = createSelector(
+    selectNumericVotes,
+    (numericValues) => {
+        if (!numericValues) return null
+        const sum = numericValues.reduce((acc, num) => acc + num, 0);
+        return Math.round((sum / numericValues.length) * 10) / 10;
+    }
+)
+
+// Cелектор для получения максимальной оценки
+export const selectMaxEstimate = createSelector(
+    selectNumericVotes,
+    (numericValues) => {
+        if (!numericValues) return null
+        return Math.max(...numericValues);
+    }
+)
+
+// Cелектор для получения минимальный оценки
+export const selectMinEstimate = createSelector(
+    selectNumericVotes,
+    (numericValues) => {
+        if (!numericValues) return null
+        return Math.min(...numericValues);
+    }
 )
 
 // Возвращает массив проголосовавших участников с их именами и выбранными картами (если карты вскрыты)

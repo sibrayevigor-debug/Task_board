@@ -1,3 +1,9 @@
+<div class="backlog-info-page">
+  <ng-container *ngIf="task$ | async as task">
+    <app-card-component>
+      <!-- Отображаем проверку прав или обычный просмотр -->
+      <ng-container *ngTemplateOutlet="checkAssigneeTpl"></ng-container>
+
       <!-- Редактирование статуса (исполнитель + ?edit=true) -->
       <ng-template #checkAssigneeTpl>
         <ng-container *ngIf="canEditAssignee$ | async; else viewTpl">
@@ -81,3 +87,4 @@
   <!-- Блок комментариев под карточкой задачи -->
   <app-main-comment></app-main-comment>
 </div>
+

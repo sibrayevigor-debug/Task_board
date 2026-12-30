@@ -38,6 +38,8 @@
       *ngIf="session.status === 'revealed'"
       [form]="estimateForm"
       [average]="averageEstimate$ | async"
+      [max]="maxEstimate$ | async"
+      [min]="mimEstimate$ | async"
       [loading]="(isLoading$ | async) || false"
       [isReporter]="(isReporter$ | async) || false"
       [isBlocked]="(hasSpecialCards$ | async) || false"

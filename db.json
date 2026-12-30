@@ -1,3 +1,4 @@
+{
   "tasks": [
     {
       "id": "1",
@@ -5,12 +6,10 @@
       "description": "Добавить lazy-loading модули для Backlog и Board",
       "status": "COMPLETED",
       "estimate": 3,
-      "assignee": [
-        {
-          "id": 1,
-          "name": "Алексей Смирнов"
-        }
-      ],
+      "assignee": {
+        "id": 1,
+        "name": "Алексей Смирнов"
+      },
       "reporter": {
         "id": 2,
         "name": "Мария Иванова"
@@ -24,7 +23,6 @@
       "description": "777",
       "status": "IN_PROGRESS",
       "estimate": 3,
-      "assignee": [],
       "reporter": null,
       "labels": "uuu",
       "sprint": 3,
@@ -36,7 +34,6 @@
       "description": "yyy",
       "status": "IN_PROGRESS",
       "estimate": 2,
-      "assignee": [],
       "reporter": null,
       "labels": "ttt",
       "sprint": 3,
@@ -48,12 +45,10 @@
       "description": "",
       "status": "IN_PROGRESS",
       "estimate": 0,
-      "assignee": [
-        {
-          "id": "1",
-          "name": "Алексей"
-        }
-      ],
+      "assignee": {
+        "id": "1",
+        "name": "Алексей"
+      },
       "reporter": {
         "name": "sssss",
         "id": "_pKUewOsbGE"
@@ -119,7 +114,7 @@
       "name": "wweeee",
       "description": "ee",
       "status": "IN_PROGRESS",
-      "estimate": 2,
+      "estimate": 45,
       "assignee": [
         {
           "id": "1",
@@ -186,9 +181,38 @@
       "sprint": 1,
       "prior": "MEDIUM",
       "id": "H_cXnnTg0FI"
+    },
+    {
+      "name": "rrr",
+      "description": "tt",
+      "status": "IN_PROGRESS",
+      "estimate": 1,
+      "assignee": null,
+      "reporter": {
+        "id": "1",
+        "name": "Алексей"
+      },
+      "labels": "kk",
+      "sprint": 2,
+      "prior": "CRITICAL",
+      "id": "qmBTFo_QFRs"
+    },
+    {
+      "name": "ttt",
+      "description": "",
+      "status": "IN_PROGRESS",
+      "estimate": 0,
+      "assignee": null,
+      "reporter": {
+        "name": "rrrrr",
+        "id": "AZRVgpDPBdI"
+      },
+      "labels": "",
+      "sprint": 1,
+      "prior": "MEDIUM",
+      "id": "eDXTngc4MqM"
     }
   ],
-
   "users": [
     {
       "id": "1",
@@ -332,23 +356,21 @@
     },
     {
       "taskId": "BDXcrcVLay0",
-      "status": "voted",
+      "status": "revealed",
       "finalEstimate": null,
       "voted": [
         {
           "userId": "1",
-          "value": "13",
-          "hasVoted": true,
-          "hasVpted": false
+          "value": "1",
+          "hasVoted": true
         },
         {
           "userId": "2",
-          "value": "21",
-          "hasVoted": true,
-          "hasVpted": false
+          "value": "89",
+          "hasVoted": true
         }
       ],
-      "id": "q-fPsbX35lQ"
+      "id": "AZ8oSHFMENs"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

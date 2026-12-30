@@ -41,6 +41,8 @@ export class MainPokerComponent implements OnDestroy, OnInit {
   session$: Observable<PokerSession | null> = this.store.select(PokerSelectors.selectCurrentSession);
   visibleVotes$: Observable<PokerVote[]> = this.store.select(PokerSelectors.selectVisibleVotes);
   averageEstimate$: Observable<number | null> = this.store.select(PokerSelectors.selectAverageEstimate);
+  maxEstimate$: Observable<number | null> = this.store.select(PokerSelectors.selectMaxEstimate);
+  mimEstimate$: Observable<number | null> = this.store.select(PokerSelectors.selectMinEstimate);
   isLoading$: Observable<boolean> = this.store.select(PokerSelectors.loadindSpinerTasks);
 
   // --- ПОТОКИ ЗАДАЧ И ПОЛЬЗОВАТЕЛЕЙ ---

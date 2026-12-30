@@ -1,6 +1,8 @@
 <section class="estimate-confirm">
   <div class="average-info" *ngIf="average !== null && !isBlocked">
-    Recommended rating: <strong>{{ average }}</strong>
+    <div>Max estimate: <strong>{{ max }}</strong></div>
+    <div>Min estimate: <strong>{{ min }}</strong></div>
+    <div>Recommended rating: <strong>{{ average }}</strong></div>
   </div>
 
   <div class="warning-text" *ngIf="isBlocked">
@@ -19,7 +21,7 @@
     <button
       type="submit"
       class="btn-success"
-      [disabled]="form.invalid || loading || isBlocked">
+      [disabled]="form.invalid || loading || isBlocked || isRangeInvalid ">
       {{ loading ? 'Saving...' : 'Confirm rating' }}
     </button>
   </form>
