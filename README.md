@@ -1,27 +1,46 @@
-# TaskBoard
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.0.
+TaskBoard
 
-## Development server
+Этот проект был создан с помощью:
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Angular CLI версии 16.2.0;  
+Node.js версии 22.20.0;  
+TypeScript версии 5.1.3
+NgRx (Store & Effects) версии 16.3.0 
+Angular CDK версии 16.2.0 
+RxJS: 7.8.0 версии 
+JSON Server: 1.0.0-beta.15 версии 
+Jasmine & Karma: 4.6.0 / 6.4.0 версии 
 
-## Code scaffolding
+Сервер разработки
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Выполните ng serve для запуска сервера разработки. Перейдите по адресу http://localhost:4200/. Приложение будет автоматически перезагружаться при изменении любых исходных файлов.
 
-## Build
+Генерация кода
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Выполните ng generate component component-name, чтобы сгенерировать новый компонент. Вы также можете использовать ng generate directive|pipe|service|class|guard|interface|enum|module.
 
-## Running unit tests
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Запуск проекта
 
-## Running end-to-end tests
+Для полноценной работы приложения необходимо одновременно запустить два процесса в разных окнах терминала:
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+1. Сервер разработки (Frontend): выполните ng serve, затем откройте в браузере http://localhost:4200/. Приложение будет автоматически обновляться при изменении файлов.  
 
-## Further help
+2. Mock-сервер для данных (Backend): во втором терминале запустите команду npm run json-server (выполняет json-server --watch db.json), чтобы поднять локальное API и загрузить данные из файла db.json.  
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Сборка
+
+Выполните ng build для сборки проекта. Артефакты сборки будут сохранены в директории dist/.
+
+Запуск модульных (unit) тестов
+
+Выполните ng test для запуска модульных тестов через Karma.
+
+Запуск сквозных (end-to-end) тестов
+
+Выполните ng e2e для запуска сквозных тестов через выбранную вами платформу. Чтобы использовать эту команду, сначала необходимо добавить пакет, реализующий возможности end-to-end тестирования.
+
+Дополнительная помощь
+
+Чтобы получить дополнительную справку по Angular CLI, используйте ng help или перейдите на страницу Обзор Angular CLI и справочник команд.
