@@ -3,9 +3,12 @@
   <aside class="task-selector">
     <h2>Select a task:</h2>
     <ul *ngIf="Tasks$ | async as tasks">
-      <li *ngFor="let task of tasks">
-        <span>{{ task.name }}</span>
-        <button type="button" [routerLink]="['/poker', task.id]">Estimate</button>
+      <li 
+        *ngFor="let task of tasks"
+        [routerLink]="['/poker', task.id]"
+        routerLinkActive="selected"
+        [routerLinkActiveOptions]="{ exact: true }">
+        {{ task.name }}
       </li>
     </ul>
   </aside>

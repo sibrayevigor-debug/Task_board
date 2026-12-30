@@ -1,0 +1,145 @@
+.estimate-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px 24px;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  color: #e2e8f0;
+}
+
+/* --- Блок статистики (Max, Min, Average) --- */
+.average-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.average-info > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #94a3b8;
+}
+
+.average-info strong {
+  color: #2dd4bf;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Имена участников при большом разбросе оценок */
+.average-info span {
+  color: #fbbf24;
+  font-size: 0.88rem;
+}
+
+/* --- Предупреждение о спецсимволах --- */
+.warning-text {
+  padding: 14px 18px;
+  background-color: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 10px;
+  color: #fcd34d;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.special-users-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  list-style: disc;
+  color: #fde68a;
+}
+
+.special-users-list li {
+  margin-bottom: 4px;
+}
+
+.special-users-list strong {
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+/* --- Форма репортера --- */
+.confirm-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.confirm-form label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.confirm-form input {
+  width: 140px;
+  padding: 10px 14px;
+  background-color: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  color: #f8fafc;
+  font-size: 1rem;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.confirm-form input::placeholder {
+  color: #64748b;
+  font-weight: 400;
+}
+
+.confirm-form input:focus:not(:disabled):not([readonly]) {
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
+}
+
+/* Состояние заблокированного поля */
+.confirm-form input:disabled,
+.confirm-form input[readonly] {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+/* --- Кнопка подтверждения --- */
+.btn-success {
+  padding: 10px 20px;
+  background-color: #14b8a6;
+  color: #0f172a;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.25);
+}
+
+.btn-success:hover:not(:disabled) {
+  background-color: #2dd4bf;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(45, 212, 191, 0.35);
+}
+
+.btn-success:disabled {
+  background-color: #1e293b;
+  color: #64748b;
+  border: 1px solid #334155;
+  box-shadow: none;
+  cursor: not-allowed;
+}

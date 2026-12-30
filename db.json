@@ -373,6 +373,45 @@
         }
       ],
       "id": "AZ8oSHFMENs"
+    },
+    {
+      "taskId": "1",
+      "status": "voted",
+      "finalEstimate": null,
+      "voted": [
+        {
+          "userId": "2",
+          "value": null,
+          "hasVoted": false
+        }
+      ],
+      "id": "fGGrGQb_CF4"
+    },
+    {
+      "taskId": "BlWHar6FK2Q",
+      "status": "voted",
+      "finalEstimate": null,
+      "voted": [
+        {
+          "userId": "2",
+          "value": null,
+          "hasVoted": false
+        }
+      ],
+      "id": "lnUjDAE5_9g"
+    },
+    {
+      "taskId": "1",
+      "status": "voted",
+      "finalEstimate": null,
+      "voted": [
+        {
+          "userId": "2",
+          "value": null,
+          "hasVoted": false
+        }
+      ],
+      "id": "uoXHmI54yvI"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
