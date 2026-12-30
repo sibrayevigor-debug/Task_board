@@ -1,8 +1,19 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 
-import { PokerCard } from '../../Models/poker';
+import { PokerCard, PokerSession, ExtremeVoteUser } from '../../Models/poker';
 import { PokerState } from './reducer';
 import { selectAllUsers, selectCurrentUser } from '../user/selectors';
+
+// Общий список нечисловых (специальных) карт
+const SPECIAL_CARDS: readonly PokerCard[] = [
+  PokerCard.Question,
+  PokerCard.Impossible,
+  PokerCard.Break,
+];
+
+// Карты открыты для всех при вскрытии или после завершения сессии
+const isCardsOpen = (status: PokerSession['status']): boolean =>
+  status === 'revealed' || status === 'finished';
 
 // Получаем весь срез состояния 'poker' 
 export const selectPokerState = createFeatureSelector<PokerState>('poker');
@@ -43,13 +54,13 @@ export const selectVisibleVotes = createSelector(
     selectCurrentUser,
     (session, currentUser) => {
         if(!session) return []
-        const isReveled = session.status === 'revealed';
+        const canSeeAll = isCardsOpen(session.status);
 
         return session.voted.map((vote) => {
             const isMyVote = String(vote.userId) === String(currentUser?.id); 
             return {
             ...vote,
-            value: isReveled || isMyVote ? vote.value: null
+            value: canSeeAll || isMyVote ? vote.value: null
         };
     });
     }
@@ -69,19 +80,15 @@ export const selectAllParticipantsVoted = createSelector(
 export const selectNumericVotes = createSelector(
   selectCurrentSession,
   (session) => {
-    if(!session || session.status !== 'revealed') return null
-   const nonNumericCards: PokerCard[] =[
-    PokerCard.Question,
-    PokerCard.Impossible,
-    PokerCard.Break
-   ];
+    if(!session || session.status !== 'revealed') return null;
 
    // Оставляем только числовые оценки и преобразуем их в числа
     const numericValues = session.voted
+
     .map((vote) => vote.value)
     .filter(
         (val): val is PokerCard =>
-            val !== null && !nonNumericCards.includes(val)
+            val !== null && !SPECIAL_CARDS.includes(val)
     )
     .map((val) => Number(val));
 
@@ -103,7 +110,7 @@ export const selectAverageEstimate = createSelector(
 export const selectMaxEstimate = createSelector(
     selectNumericVotes,
     (numericValues) => {
-        if (!numericValues) return null
+        if (!numericValues || numericValues.length === 0) return null
         return Math.max(...numericValues);
     }
 )
@@ -112,7 +119,7 @@ export const selectMaxEstimate = createSelector(
 export const selectMinEstimate = createSelector(
     selectNumericVotes,
     (numericValues) => {
-        if (!numericValues) return null
+        if (!numericValues || numericValues.length === 0) return null
         return Math.min(...numericValues);
     }
 )
@@ -123,34 +130,71 @@ export const selectVotedParticipants = createSelector(
   selectAllUsers,
   (session, users) => {
     if (!session) return [];
+    const canSeeAll = isCardsOpen(session.status);
 
     return session.voted
       // Оставляем только тех, кто уже сделал выбор (hasVoted === true)
-      .filter((vote) => vote.value !== null)
+      .filter((vote) => vote.hasVoted && vote.value !== null)
       // Подтягиваем имя пользователя из UserStore по userId
       .map((vote) => {
-        const user = users.find((u) => String(u.id) === String(vote.userId));
+        const user =
+        vote.userId !== null
+        ? users.find((u) => String(u.id) === String(vote.userId))
+        : undefined
         return {
           ...vote,
-          value: session.status === "revealed" ? vote.value : null,
-          userName: user ? user.name : `User #${vote.userId}`
+          value: canSeeAll ? vote.value : null,
+          userName: user ? user.name : `User #${vote.userId ?? 'unknown'}`,
         };
       });
   }
 )
 
+// Вспомогательный селектор: участники с числовыми оценками
+const selectNumericVoteParticipants = createSelector(
+    selectVotedParticipants,
+    (participants): ExtremeVoteUser[] =>
+        participants.reduce<ExtremeVoteUser[]>((acc, p) =>{
+            if(p.value !== null && !SPECIAL_CARDS.includes(p.value)) {
+                acc.push({
+                    userId: p.userId,
+                    userName: p.userName,
+                    value: Number(p.value),
+                });
+            }
+        return acc;
+    }, [])
+)
+
+
+
+// Пользователи с минимальной оценкой
+export const selectMinVoteUsers = createSelector(
+    selectNumericVoteParticipants,
+    selectMinEstimate,
+      (numericParticipants, minEstimate): ExtremeVoteUser[] =>{
+        if (minEstimate === null) return [];
+        return numericParticipants.filter((p) => p.value === minEstimate);
+      }
+)
+
+// Пользователи с минимальной оценкой
+export const selectMaxVoteUsers = createSelector(
+    selectNumericVoteParticipants,
+    selectMaxEstimate,
+      (numericParticipants, maxEstimate): ExtremeVoteUser[] =>{
+        if (maxEstimate === null) return [];
+        return numericParticipants.filter((p) => p.value === maxEstimate);
+      }
+)
+
+
 // проверяет, есть ли среди голосов карты с пециальными символами
 export const selectHasSpecialCards = createSelector(
     selectCurrentSession,
     (session) => {
-        if (!session) return false;
+        if (!session || session.status !== 'revealed') return false;
 
-        const specialCards: PokerCard[] =[
-            PokerCard.Break,
-            PokerCard.Impossible,
-            PokerCard.Question
-        ];
-
-        return session.voted.some((vote) => vote.value !== null && specialCards.includes(vote.value))
+        return session.voted.some((vote) => vote.value !== null && SPECIAL_CARDS.includes(vote.value))
     }
 )

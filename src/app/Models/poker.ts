@@ -28,3 +28,9 @@ export interface PokerSession{
     voted: PokerVote[],
     finalEstimate: number | null
 }
+
+export interface ExtremeVoteUser {
+  userId: string | number | null;
+  userName: string;
+  value: number;
+}

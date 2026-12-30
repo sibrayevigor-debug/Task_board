@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { PokerCard } from '../../../../Models/poker';
-import { POKER_DECK } from '../../../../Store/poker/reducer';
+import { PokerCard, ExtremeVoteUser } from '../../../../Models/poker';
 
 @Component({
   selector: 'app-estimate-form-poker',
@@ -14,6 +13,8 @@ export class EstimateFormPokerComponent {
   @Input() average: number | null = null;
   @Input() max: number | null = null;
   @Input() min: number | null = null;
+  @Input() maxUser: ExtremeVoteUser[] = [];
+  @Input() minUser: ExtremeVoteUser[] = [];
   @Input() loading = false;
   @Input() isReporter: boolean = false;
   @Input() isBlocked: boolean = false;

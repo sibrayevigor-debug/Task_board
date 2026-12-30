@@ -1,7 +1,19 @@
 <section class="estimate-confirm">
   <div class="average-info" *ngIf="average !== null && !isBlocked">
-    <div>Max estimate: <strong>{{ max }}</strong></div>
-    <div>Min estimate: <strong>{{ min }}</strong></div>
+    <div>
+      Max estimate: <strong>{{ max ?? '-' }}</strong>
+      <span *ngIf="isRangeInvalid">
+        (<ng-container *ngFor="let user of maxUser; let last = last">{{ user.userName }}<ng-container *ngIf="!last">, </ng-container></ng-container>)
+      </span>
+    </div>
+
+    <div>
+      Min estimate: <strong>{{ min ?? '-' }}</strong>
+      <span *ngIf="isRangeInvalid">
+        (<ng-container *ngFor="let user of minUser; let last = last">{{ user.userName }}<ng-container *ngIf="!last">, </ng-container></ng-container>)
+      </span>
+    </div>
+
     <div>Recommended rating: <strong>{{ average }}</strong></div>
   </div>
 
