@@ -4,8 +4,15 @@
       <span class="app-brand">Task board</span>
       <h1 class="page-title">{{ currentPageTitle }}</h1>
     </div>
-
-    <span class="current-user">User: <strong>{{ user.name }}</strong></span>
+    <div class="header-right">
+      <!-- Переключатель локалей на основе currentLocale -->
+      <div class="locale-switcher">
+        <a href="/en-US/" [class.active]="currentLocale === 'en-US'">EN</a>
+        <span> / </span>
+        <a href="/ru/" [class.active]="currentLocale === 'ru'">RU</a>
+      </div>
+      <span class="current-user">User: <strong>{{ user.name }}</strong></span>
+    </div>
   </header>
 
   <div class="content-wrapper">

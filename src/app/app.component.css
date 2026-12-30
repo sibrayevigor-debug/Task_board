@@ -93,3 +93,41 @@
   font-weight: 600;
   cursor: default;
 }
+
+/* Правая часть шапки: переключатель языка + плашка пользователя */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Переключатель локалей EN / RU */
+.locale-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #7d789e;
+}
+
+.locale-switcher a {
+  color: #a4a0b8;
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.locale-switcher a:hover {
+  background-color: #2e2b38;
+  color: #ffffff;
+}
+
+/* Активная локаль */
+.locale-switcher a.active {
+  background-color: #5346b9;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: default;
+  pointer-events: none;
+}

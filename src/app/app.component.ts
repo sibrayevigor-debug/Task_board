@@ -1,11 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, LOCALE_ID, OnInit  } from '@angular/core';
 import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 import { User } from './Models/user';
 import { selectCurrentUser } from './Store/user/selectors';
-import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-root',
@@ -14,14 +13,17 @@ import { Title } from '@angular/platform-browser';
 })
 export class AppComponent implements OnInit {
   currentUser$: Observable<User | null> = this.store.select(selectCurrentUser);
-
   currentPageTitle = '';
+  public currentLocale: string;
 
   constructor(
     private store: Store,
     private router: Router,
-    private activatedRoute: ActivatedRoute
-  ){}
+    private activatedRoute: ActivatedRoute,
+    @Inject(LOCALE_ID) locale: string
+  ){
+     this.currentLocale = locale;
+  }
 
   ngOnInit(): void {
     this.router.events.pipe(
@@ -34,7 +36,7 @@ export class AppComponent implements OnInit {
         return route?.snapshot.data['title'] || '';
       })
     ).subscribe((title: string) => {
-      this.currentPageTitle = title
-    })
+      this.currentPageTitle = title;
+    });
   }
 }
