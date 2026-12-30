@@ -67,45 +67,57 @@ export class MeetingEffects {
   );
 
 // --- УВЕДОМЛЕНИЯ (TOASTS) ОБ УСПЕШНЫХ ОПЕРАЦИЯХ ---
-  taskSuccessToast$ = createEffect(()=>
-  this.actions$.pipe(ofType(
-    MeetingActions.createMeetingSuccess,
-    MeetingActions.deletMeetingSuccess,
-    MeetingActions.putMeetingSuccess,
-  ),
-  tap((action) =>{
-    switch (action.type){
-      case MeetingActions.createMeetingSuccess.type:
-        this.toastService.showToast('Meeting successfully created');
-        break;
-      case MeetingActions.deletMeetingSuccess.type:
-        this.toastService.showToast('Meeting successfully deleted');
-        break;
-      case  MeetingActions.putMeetingSuccess.type:
-        this.toastService.showToast('Meeting successfully updated')
-        break;
-      }
-    } )
-   ),
-   {dispatch: false}
-  );
+taskSuccessToast$ = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType(
+        MeetingActions.createMeetingSuccess,
+        MeetingActions.deletMeetingSuccess,
+        MeetingActions.putMeetingSuccess
+      ),
+      tap((action) => {
+        switch (action.type) {
+          case MeetingActions.createMeetingSuccess.type:
+            this.toastService.showToast(
+              $localize`:@@meetingCreatedSuccessToast:Meeting successfully created`
+            );
+            break;
+          case MeetingActions.deletMeetingSuccess.type:
+            this.toastService.showToast(
+              $localize`:@@meetingDeletedSuccessToast:Meeting successfully deleted`
+            );
+            break;
+          case MeetingActions.putMeetingSuccess.type:
+            this.toastService.showToast(
+              $localize`:@@meetingUpdatedSuccessToast:Meeting successfully updated`
+            );
+            break;
+        }
+      })
+    ),
+  { dispatch: false }
+);
 
-  // --- УВЕДОМЛЕНИЯ (TOASTS) ОБ ОШИБКАХ ---
-    taskFailureToast$ = createEffect(() =>
-      this.actions$.pipe(ofType(
+// --- УВЕДОМЛЕНИЯ (TOASTS) ОБ ОШИБКАХ ---
+taskFailureToast$ = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType(
         MeetingActions.loadMeetingFailures,
         MeetingActions.loadMeetingByDataFailure,
         MeetingActions.createMeetingFailure,
         MeetingActions.deletMeetingFailure,
-        MeetingActions.putMeetingFailure,
+        MeetingActions.putMeetingFailure
       ),
       tap(({ error }) => {
-        const massage = error?.message || 'An error occurred while working with meeting';
-        this.toastService.showToast(massage);
-      }
-    )),
-    {dispatch: false}
-  );
+        const message =
+          error?.message ||
+          $localize`:@@meetingGenericErrorToast:An error occurred while working with meeting`;
+        this.toastService.showToast(message);
+      })
+    ),
+  { dispatch: false }
+);
 
   constructor(
     private actions$: Actions, 

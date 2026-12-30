@@ -26,7 +26,10 @@ export class SelectLoginComponent {
   // Обработчик отправки формы выбора пользователя
   onSubmit(): void {
     const user = this.selectedUserControl.value;
-    if (!user) return;
+    if (!user) {
+      this.selectedUserControl.markAsTouched();
+      return;
+    }
     
     this.login.emit(user);
   }

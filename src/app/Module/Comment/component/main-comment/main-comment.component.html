@@ -1,41 +1,74 @@
 <ng-container *ngIf="!(isLoading$ | async); else spinnerTpl">
-  <ul class="comment-list" *ngIf="comments$ | async as comments">
+  <ul class="comment-list" *ngIf="comments$ | async as comments; else emptyTpl">
     <li class="comment-item" *ngFor="let comment of comments">
-      <strong>{{ getName(comment.userId, users$ | async) }}:</strong>
 
-        <!-- Обычный режим просмотра -->
-        <ng-container *ngIf="updateComment?.id !== comment.id; else updateMode">
-        <span>{{ comment.message }}</span>
+      <!-- Шапка комментария с именем автора -->
+      <div class="comment-header">
+        <strong class="comment-author">{{ getName(comment.userId, users$ | async) }}</strong>
+      </div>
 
+      <!-- Обычный режим просмотра -->
+      <ng-container *ngIf="updateComment?.id !== comment.id; else updateMode">
+        <p class="comment-message">{{ comment.message }}</p>
+
+        <!-- Блок действий: доступен только если текущий авторизованный пользователь является автором комментария -->
         <ng-container *ngIf="isCommentAuthor(comment, currentUser$ | async)">
-          <button type="button" (click)="startUpdate(comment)">Update</button>
-          <app-delet-component
-          [id]="comment.id"
-          (delete)="onDeleteTask($event)">
-          </app-delet-component>
+          <div class="comment-actions">
+
+            <!-- Кнопка перехода в режим редактирования -->
+            <app-button-component
+              title="Update"
+              i18n-title="@@updateButtonTitle"
+              type="button"
+              variant="secondary"
+              [fullWidth]="false"
+              (click)="startUpdate(comment)">
+            </app-button-component>
+
+          </div>
         </ng-container>
       </ng-container>
 
       <!-- Режим редактирования -->
       <ng-template #updateMode>
+
+        <!-- Дочерний компонент формы редактирования комментария -->
         <app-update-comment
-        [comment]="comment"
-        (update)="onUpdateComment($event)"
-        (cancel)="cancelUpdate()">
+          [comment]="comment"
+          (update)="onUpdateComment($event)"
+          (cancel)="cancelUpdate()">
         </app-update-comment>
-        <button type="button" (click) ='cancelUpdate()'>Cancel</button>
+
+        <!-- Кнопка отмены редактирования и возврата в обычный режим просмотра -->
+        <div class="comment-actions">
+          <app-button-component
+            title="Cancel"
+            i18n-title="@@cancelButtonTitle"
+            type="button"
+            variant="secondary"
+            [fullWidth]="false"
+            (click)="cancelUpdate()">
+          </app-button-component>
+        </div>
+
       </ng-template>
     </li>
   </ul>
+
+  <!-- Шаблон-заглушка на случай, если у задачи пока нет ни одного комментария -->
+  <ng-template #emptyTpl>
+    <p class="comment-empty" i18n="@@noCommentsYet">No comments yet.</p>
+  </ng-template>
 </ng-container>
 
+<!-- Дочерний компонент формы создания нового комментария -->
 <app-create-comment
   [currentTaskId]="taskId$ | async"
   [currentUserId]="(currentUser$ | async)?.id ?? null"
   (create)="onCreateComment($event)">
 </app-create-comment>
 
-<!-- Шаблон индикатора загрузки  -->
+<!-- Шаблон индикатора загрузки -->
 <ng-template #spinnerTpl>
-<app-loading-spiner-component></app-loading-spiner-component>
+  <app-loading-spiner-component></app-loading-spiner-component>
 </ng-template>

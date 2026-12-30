@@ -43,7 +43,7 @@
     {
       "name": "x",
       "description": "",
-      "status": "COMPLETED",
+      "status": "IN_PROGRESS",
       "estimate": 0,
       "assignee": {
         "id": "1",
@@ -87,6 +87,7 @@
       "id": "BlWHar6FK2Q"
     },
     {
+<<<<<<< HEAD
       "name": "еее",
       "description": "кк",
       "status": "IN_PROGRESS",
@@ -125,10 +126,18 @@
           "name": "Мария"
         }
       ],
+=======
+      "name": "rrr",
+      "description": "tt",
+      "status": "IN_PROGRESS",
+      "estimate": 1,
+      "assignee": null,
+>>>>>>> Добавление-возможности-оставлять-комментарии-к-задачам
       "reporter": {
         "id": "1",
         "name": "Алексей"
       },
+<<<<<<< HEAD
       "labels": "e",
       "sprint": 3,
       "prior": "MEDIUM",
@@ -176,11 +185,31 @@
       "reporter": {
         "name": "ssss",
         "id": "RaaUAtqGRGk"
+=======
+      "labels": "kk",
+      "sprint": 2,
+      "prior": "CRITICAL",
+      "id": "qmBTFo_QFRs"
+    },
+    {
+      "name": "ttt",
+      "description": "",
+      "status": "IN_PROGRESS",
+      "estimate": 0,
+      "assignee": null,
+      "reporter": {
+        "name": "rrrrr",
+        "id": "AZRVgpDPBdI"
+>>>>>>> Добавление-возможности-оставлять-комментарии-к-задачам
       },
       "labels": "",
       "sprint": 1,
       "prior": "MEDIUM",
+<<<<<<< HEAD
       "id": "H_cXnnTg0FI"
+=======
+      "id": "eDXTngc4MqM"
+>>>>>>> Добавление-возможности-оставлять-комментарии-к-задачам
     }
   ],
   "users": [
@@ -203,6 +232,10 @@
     {
       "name": "ssssssssss",
       "id": "Ot08fD1k3BA"
+    },
+    {
+      "name": "rrrrr",
+      "id": "AZRVgpDPBdI"
     }
   ],
   "meetings": [
@@ -280,6 +313,12 @@
       "userId": "1",
       "taskId": "1",
       "id": "ai_DGIL7r4c"
+    },
+    {
+      "message": "gggg",
+      "userId": "1",
+      "taskId": "1",
+      "id": "ytdHZ8G6bFA"
     }
   ],
   "poker": [

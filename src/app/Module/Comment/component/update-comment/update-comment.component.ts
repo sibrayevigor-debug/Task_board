@@ -20,6 +20,7 @@ export class UpdateCommentComponent implements OnInit, OnChanges{
 
   // Событие отправки обновлённых данных задачи при сохранении формы
   @Output() update = new EventEmitter<Comment>()
+  @Output() delete = new EventEmitter<string | number>();
 
   constructor(
     private commentFormServiceService: CommentFormServiceService
@@ -69,5 +70,10 @@ export class UpdateCommentComponent implements OnInit, OnChanges{
     userId: this.comment.userId,
     taskId: this.comment.taskId
     });
+  }
+
+  //Обработчик удаления задачи
+  onDeleteComment(id: string | number): void {
+  this.delete.emit(id);
   }
 }

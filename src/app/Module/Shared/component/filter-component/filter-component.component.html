@@ -1,38 +1,62 @@
 <form [formGroup]="filterForm" class="filters-panel" autocomplete="off">
 
   <!-- Фильтр по точному ID задачи -->
-  <input type="number" formControlName="id" min="1" placeholder="ID" />
+  <input 
+    type="number" 
+    formControlName="id" 
+    min="1" 
+    placeholder="ID" 
+    i18n-placeholder="@@filterIdPlaceholder" />
 
   <!-- Текстовый поиск по названию, описанию и тегам -->
   <input 
     type="text" 
     formControlName="search" 
-    placeholder="Title, description, tags..." />
+    placeholder="Title, description, tags..." 
+    i18n-placeholder="@@filterSearchPlaceholder" />
 
-  <!-- Фильтр по приоритету задачи (пустая строка '' соответствует всем приоритетам) -->
+  <!-- Фильтр по статусу задачи (пустая строка '' соответствует всем статусам) -->
   <select formControlName="status">
-    <option value="">All statuses</option>
+    <option value="" i18n="@@filterAllStatusesOption">All statuses</option>
     <option *ngFor="let st of statuses" [value]="st">{{ st }}</option>
   </select>
 
-   <!-- Фильтр по приоритету задачи (пустая строка '' соответствует всем приоритетам) -->
+  <!-- Фильтр по приоритету задачи (пустая строка '' соответствует всем приоритетам) -->
   <select formControlName="prior">
-    <option value="">All priorities</option>
+    <option value="" i18n="@@filterAllPrioritiesOption">All priorities</option>
     <option *ngFor="let pr of priors" [value]="pr">{{ pr }}</option>
   </select>
 
   <!-- Фильтр по оценке трудозатрат в часах -->
-  <input type="number" formControlName="estimate" min="0" placeholder="Estimate (h)" />
+  <input 
+    type="number" 
+    formControlName="estimate" 
+    min="0" 
+    placeholder="Estimate (h)" 
+    i18n-placeholder="@@taskFieldEstimateLabel" />
 
   <!-- Фильтр по номеру спринта -->
-  <input type="number" formControlName="sprint" min="1" placeholder="Sprint" />
+  <input 
+    type="number" 
+    formControlName="sprint" 
+    min="1" 
+    placeholder="Sprint" 
+    i18n-placeholder="@@taskFieldSprintLabel" />
 
   <!-- Поиск по имени исполнителя -->
-  <input type="text" formControlName="assigneeName" placeholder="Executor..." />
+  <input 
+    type="text" 
+    formControlName="assigneeName" 
+    placeholder="Executor..." 
+    i18n-placeholder="@@filterExecutorPlaceholder" />
 
   <!-- Поиск по имени автора (создателя) задачи -->
-  <input type="text" formControlName="reporterName" placeholder="Author..." />
+  <input 
+    type="text" 
+    formControlName="reporterName" 
+    placeholder="Author..." 
+    i18n-placeholder="@@filterAuthorPlaceholder" />
 
   <!-- Кнопка сброса всех фильтров к начальным значениям (type="button" предотвращает отправку формы) -->
-  <button type="button" (click)="resetFilters()">Reset</button>
+  <button type="button" (click)="resetFilters()" i18n="@@resetFiltersButton">Reset</button>
 </form>

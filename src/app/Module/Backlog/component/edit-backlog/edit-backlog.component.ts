@@ -31,6 +31,7 @@ export class EditBacklogComponent implements OnInit, OnChanges {
 
   // Событие отправки обновлённых данных задачи при сохранении формы
   @Output() edit = new EventEmitter<Task>()
+  @Output() delet = new EventEmitter<string | number>();
 
   constructor(
     private taskFormService: TaskFormService
@@ -82,4 +83,10 @@ export class EditBacklogComponent implements OnInit, OnChanges {
       status: isChecked? Status.Completed: Status.InProgress
     });
   }
+
+  //Обработчик удаления задачи
+  onDeleteTask(id: string | number): void {
+    this.delet.emit(id);
+  }
+  
 }

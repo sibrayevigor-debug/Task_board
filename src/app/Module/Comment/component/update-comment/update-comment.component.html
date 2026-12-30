@@ -1,20 +1,41 @@
-<!-- Привязываем форму к объекту commentForm и вешаем обработчик отправки (ngSubmit) -->
 <form [formGroup]="commentForm" (ngSubmit)="onSubmit()" class="comment-form">
-    <!-- Сообщение -->
-    <div class="form-group">
-        <div class="form-group">
-            <label for="message">comment</label>
-            <textarea id="message" formControlName="message" ></textarea>
-        </div>
+  <!-- Сообщение -->
+  <div class="form-group">
+    <label for="message" i18n="@@commentFieldMessageLabel">Comment</label>
+    <textarea 
+      id="message" 
+      formControlName="message" 
+      placeholder="Enter your comment..."
+      i18n-placeholder="@@commentFieldMessagePlaceholder">
+    </textarea>
 
-        <!-- Вывод ошибки валидации, если пользователь коснулся поля и оставил его пустым -->
-        <div *ngIf="commentForm.controls.message.invalid && commentForm.controls.message.touched" class="error">
-        Enter your comment text
-        </div>
+    <!-- Ошибка валидации -->
+    <div 
+      *ngIf="commentForm.controls.message.invalid && commentForm.controls.message.touched" 
+      class="error"
+      i18n="@@commentFieldMessageError">
+      Enter your comment text
     </div>
+  </div>
 
-    <!-- Кнопка отправки (type="submit" автоматически вызывает ngSubmit) -->
-    <button type="submit" [disabled]="commentForm.invalid">
-        Save
-    </button>
+  <div class="form-actions full-width">
+
+    <!-- Кнопка сохранения -->
+    <app-button-component
+      title="Save"
+      i18n-title="@@saveButtonTitle"
+      type="submit"
+      variant="edit"
+      [fullWidth]="false"
+      [disabled]="commentForm.invalid">
+    </app-button-component>
+
+    <!-- Кнопка удаления -->
+    <app-delet-component
+      *ngIf="comment"
+      [id]="comment.id"
+      (delete)="onDeleteComment($event)">
+    </app-delet-component>
+
+  </div>
 </form>

@@ -1,5 +1,6 @@
 import { Component, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, Input } from '@angular/core';
 import { FormGroup} from '@angular/forms';
+import { Router } from '@angular/router';
 
 import {User} from '../../../../Models/user';
 import {Meeting , MeetingForm} from '../../../../Models/meeting';
@@ -30,7 +31,8 @@ export class CreateCalendarComponent implements OnInit , OnChanges{
   @Output() create = new EventEmitter<Omit<Meeting, 'id'>>()
 
   constructor(
-      private meetingFormService: MeetingFormService
+      private meetingFormService: MeetingFormService,
+      private router: Router
   ) {}
 
   //Инициализирует форму и заполняет её данными, если объект `meeting` уже передан на момент создания компонента
@@ -47,6 +49,11 @@ export class CreateCalendarComponent implements OnInit , OnChanges{
 
   // Обработчик отправки формы
   onSubmit(): void {
+
+    if (!this.currentUser) {
+    this.router.navigate(['/login']);
+    return;
+    }
 
     // Если форма заполнена с ошибками — помечаем все поля как «тронутые»  и прерываем отправку
     if (this.meetingForm.invalid) {

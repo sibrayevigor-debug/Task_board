@@ -1,8 +1,11 @@
 import { Component, OnInit, OnChanges, SimpleChanges, Input } from '@angular/core';
+import { registerLocaleData } from '@angular/common';
+import localeRu from '@angular/common/locales/ru';
 
 import { Meeting } from '../../../../Models/meeting';
 import {User} from '../../../../Models/user';
 
+registerLocaleData(localeRu);
 // Вспомогательный интерфейс для ячейки дня (хранит сам объект даты и готовую строку YYYY-MM-DD)
 export interface CalendarDay {
   date: Date;
@@ -32,7 +35,15 @@ export class GridCalendarComponent implements OnInit, OnChanges {
   // Массив ячеек сетки календаря 
   days: (CalendarDay | null)[] = [];
   // Заголовки дней недели
-  weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  weekDays: string[] = [
+  $localize`:@@calendarWeekdayMon:Mon`,
+  $localize`:@@calendarWeekdayTue:Tue`,
+  $localize`:@@calendarWeekdayWed:Wed`,
+  $localize`:@@calendarWeekdayThu:Thu`,
+  $localize`:@@calendarWeekdayFri:Fri`,
+  $localize`:@@calendarWeekdaySat:Sat`,
+  $localize`:@@calendarWeekdaySun:Sun`,
+];
 
   // При инициализации компонента строим сетку для текущего месяца
   ngOnInit(): void {
@@ -123,10 +134,9 @@ export class GridCalendarComponent implements OnInit, OnChanges {
 
   // Формирует текст подсказки для ячейки дня, если на эту дату есть встреч
   getDayTooltip(day :CalendarDay | null): string{
-
     if (!day) return '';
     const meeting = this.meetingsByDate[day.dateStr];
-    if(!meeting?.length) return '';
-    return "Click on an meeting to view"
+    if (!meeting?.length) return '';
+    return $localize`:@@calendarDayTooltipViewMeeting:Click on a meeting to view`;
   }
 }

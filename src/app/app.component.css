@@ -1,0 +1,133 @@
+/* Общий контейнер на всю высоту экрана */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #1c1a24;
+  color: #e5e5e8;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Шапка */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #22202a;
+  border-bottom: 1px solid #2e2b38;
+  padding-right: 32px; /* Отступ справа для плашки пользователя */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+/* Левый блок шапки (Task board) — ровно по ширине бокового меню */
+.app-brand {
+  width: 200px;
+  padding: 16px 24px;
+  border-right: 1px solid #2e2b38;
+  box-sizing: border-box;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Название активной вкладки — строго над началом <router-outlet> */
+.page-title {
+  margin: 0;
+  padding: 16px 0 16px 32px; /* 32px совпадает с padding-left у .main-content */
+  font-size: 20px;
+  font-weight: 600;
+  color: #e5e5e8;
+}
+
+/* Плашка пользователя справа в шапке */
+.current-user {
+  font-size: 14px;
+  color: #e5e5e8;
+  background-color: #5346b9;
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+
+/* Рабочая область */
+.content-wrapper {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Левая панель с кнопками столбиком */
+.sidebar-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 200px;
+  flex-shrink: 0;
+  background-color: #22202a;
+  border-right: 1px solid #2e2b38;
+  padding: 20px 16px 20px 0;
+  box-sizing: border-box;
+}
+
+/* Основной контент справа */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 24px 32px;
+  box-sizing: border-box;
+}
+
+.button--navigat:hover {
+  background-color: #7d789e;
+}
+
+/* Активная вкладка */
+.button--navigat.active {
+  background-color: #5346b9;
+  color: #e5e5e8;
+  font-weight: 600;
+  cursor: default;
+}
+
+/* Правая часть шапки: переключатель языка + плашка пользователя */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Переключатель локалей EN / RU */
+.locale-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #7d789e;
+}
+
+.locale-switcher a {
+  color: #a4a0b8;
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.locale-switcher a:hover {
+  background-color: #2e2b38;
+  color: #ffffff;
+}
+
+/* Активная локаль */
+.locale-switcher a.active {
+  background-color: #5346b9;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: default;
+  pointer-events: none;
+}

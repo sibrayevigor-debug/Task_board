@@ -1,17 +1,20 @@
-<form (ngSubmit)="onSubmit()">
-  <label for="user-select">Select a user:</label>
+<form (ngSubmit)="onSubmit()" class="form-group">
+  <label for="user-select" i18n="@@selectUserLabel">Select a user:</label>
   
   <!-- Выпадающий список пользователей, привязанный к реактивному контролу selectedUserControl -->
-  <select id="user-select" [formControl]="selectedUserControl" [disabled]="!!isLoading">
-    <option [ngValue]="null" disabled>-- Select from the list --</option>
+  <select id="user-select" [formControl]="selectedUserControl">
+    <option [ngValue]="null" disabled i18n="@@selectUserDefaultOption">-- Select from the list --</option>
     <option *ngFor="let user of users" [ngValue]="user">
       {{ user.name }}
     </option>
   </select>
 
-  <!-- Кнопка входа: заблокирована, пока не выбран пользователь или активна загрузка -->
-  <button type="submit" [disabled]="selectedUserControl.invalid || isLoading"> 
-    Log in
-  </button>
-
+  <!-- Кнопка входа на базе общего компонента -->
+  <app-button-component
+    title="Log in"
+    i18n-title="@@loginButtonTitle"
+    type="submit"
+    variant="primary"
+    [disabled]="selectedUserControl.invalid || !!isLoading">
+  </app-button-component>
 </form>

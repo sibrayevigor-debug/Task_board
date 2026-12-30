@@ -84,6 +84,7 @@ export class TasksEffects {
   );
 
 // --- УВЕДОМЛЕНИЯ (TOASTS) ОБ УСПЕШНЫХ ОПЕРАЦИЯХ ---
+<<<<<<< HEAD
   taskSuccessToast$ = createEffect(()=>
   this.actions$.pipe(ofType(
     TaskActions.createTaskSuccess,
@@ -110,24 +111,66 @@ export class TasksEffects {
    ),
    {dispatch: false}
   );
+=======
+taskSuccessToast$ = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType(
+        TaskActions.createTaskSuccess,
+        TaskActions.deletTaskSuccess,
+        TaskActions.putTaskSuccess,
+        TaskActions.patchTaskSuccess
+      ),
+      tap((action) => {
+        switch (action.type) {
+          case TaskActions.createTaskSuccess.type:
+            this.toastService.showToast(
+              $localize`:@@taskCreatedSuccessToast:Task successfully created`
+            );
+            break;
+          case TaskActions.deletTaskSuccess.type:
+            this.toastService.showToast(
+              $localize`:@@taskDeletedSuccessToast:Task successfully deleted`
+            );
+            break;
+          case TaskActions.putTaskSuccess.type:
+            this.toastService.showToast(
+              $localize`:@@taskUpdatedSuccessToast:Task successfully updated`
+            );
+            break;
+          case TaskActions.patchTaskSuccess.type:
+            this.toastService.showToast(
+              $localize`:@@taskPatchedSuccessToast:Task successfully patched`
+            );
+            break;
+        }
+      })
+    ),
+  { dispatch: false }
+);
+>>>>>>> Добавление-возможности-оставлять-комментарии-к-задачам
 
 // --- УВЕДОМЛЕНИЯ (TOASTS) ОБ ОШИБКАХ ---
-  taskFailureToast$ = createEffect(() =>
-    this.actions$.pipe(ofType(
-      TaskActions.createTaskFailure,
-      TaskActions.deletTaskFailure,
-      TaskActions.loadTaskByIdFailure,
-      TaskActions.loadTasksFailure,
-      TaskActions.putTaskFailure,
-      TaskActions.patchTaskFailure
+taskFailureToast$ = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType(
+        TaskActions.createTaskFailure,
+        TaskActions.deletTaskFailure,
+        TaskActions.loadTaskByIdFailure,
+        TaskActions.loadTasksFailure,
+        TaskActions.putTaskFailure,
+        TaskActions.patchTaskFailure
+      ),
+      tap(({ error }) => {
+        const message =
+          error?.message ||
+          $localize`:@@taskGenericErrorToast:An error occurred while working with task`;
+        this.toastService.showToast(message);
+      })
     ),
-    tap(({ error }) => {
-      const massage = error?.message || 'An error occurred while working with task';
-      this.toastService.showToast(massage);
-    }
-    )),
-    {dispatch: false}
-  );
+  { dispatch: false }
+);
   
   constructor(
     private actions$: Actions, 

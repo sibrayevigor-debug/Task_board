@@ -1,0 +1,30 @@
+.board-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: calc(100vh - 130px);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Верхняя панель под фильтры */
+.board-toolbar {
+  width: 100%;
+}
+
+/* Контейнер самой доски */
+.board-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Центрирование спиннера во время загрузки задач */
+.spinner-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  min-height: 300px;
+}
