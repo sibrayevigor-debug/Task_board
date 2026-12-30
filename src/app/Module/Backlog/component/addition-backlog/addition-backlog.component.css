@@ -1,0 +1,105 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* Сетка формы */
+.task-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Поля, занимающие всю ширину карточки */
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #a09db0;
+}
+
+/* Единый стиль для input, select и textarea */
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: #e5e5e8;
+  background-color: #1c1a24;
+  border: 1px solid #3a3647;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.form-group select {
+  cursor: pointer;
+}
+
+.form-group textarea {
+  resize: vertical; /* Разрешаем менять высоту описания только по вертикали */
+  min-height: 76px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #7d789e;
+}
+
+.form-group select option {
+  background-color: #22202a;
+  color: #e5e5e8;
+}
+
+/* Фокус */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #5346b9;
+  box-shadow: 0 0 0 2px rgba(83, 70, 185, 0.25);
+}
+
+/* Подсветка невалидного поля (например, name < 3 символов) */
+.form-group input.ng-invalid.ng-touched {
+  border-color: #a8324c;
+}
+
+/* Текст ошибки валидации */
+.error {
+  font-size: 12px;
+  color: #f2b8c6;
+}
+
+/* Плашка имени автора задачи (выглядит аккуратно на одном уровне с полями) */
+.reporter-name {
+  display: flex;
+  align-items: center;
+  min-height: 39px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #e5e5e8;
+  background-color: #282738;
+  border: 1px solid #3a3647;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+/* Контейнер для кнопки отправки */
+.form-actions {
+  margin-top: 8px;
+}

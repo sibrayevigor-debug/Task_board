@@ -1,0 +1,47 @@
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e5e5e8;
+}
+
+.form-group select {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: #e5e5e8;
+  background-color: #1c1a24;
+  border: 1px solid #3a3647;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.form-group select option {
+  background-color: #22202a;
+  color: #e5e5e8;
+}
+
+.form-group select option:disabled {
+  color: #7d789e;
+}
+
+.form-group select:focus {
+  border-color: #5346b9;
+  box-shadow: 0 0 0 2px rgba(83, 70, 185, 0.25);
+}
+
+.form-group select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -1,43 +1,50 @@
+<!-- Основной контейнер: подписываемся на поток встреч за выбранную дату -->
 <div class="meetings-container" *ngIf="meetings$ | async as meetings">
-  <h3>Scheduled meetings ({{ meetings.length }})</h3>
+  <h3 i18n="@@scheduledMeetingsHeader">Scheduled meetings ({{ meetings.length }})</h3>
 
   <!-- Заглушка, если на выбранный день встреч не запланировано -->
-  <p *ngIf="meetings.length === 0" class="empty-text">
+  <p *ngIf="meetings.length === 0" class="empty-text" i18n="@@noMeetingsOnSelectedDate">
     There are no meetings on the selected date
   </p>
 
-  <!-- Заглушка, если на выбранный день встреч не запланировано -->
+  <!-- Объединяем потоки текущего пользователя и списка всех пользователей в один объект vm -->
   <div class="meetings-column" *ngIf="{ user: currentUser$ | async, users: users$ | async } as vm">
+    
+    <!-- Карточка встречи с динамическими классами в зависимости от роли текущего пользователя -->
     <div 
       class="meeting-card" 
       *ngFor="let m of meetings"
       [class.my-meeting]="isReporter(m, vm.user) && !isParticipant(m, vm.user)"
       [class.organizer-meeting]="isReporter(m, vm.user) && isParticipant(m, vm.user)">
 
-      <!-- Добавлено условие переключения на шаблон #editMode -->
+      <!-- Обычный режим просмотра (показывается, если текущая карточка не открыта для редактирования) -->
       <ng-container *ngIf="editingMeeting?.id !== m.id; else editMode">
         <div class="meeting-info">
           <div class="card-header">
             <strong>{{ m.name }}</strong>
+            <!-- Бейдж роли пользователя в этой встрече -->
             <span class="role-badge">
               {{ getUserRoleLabel(m, vm.user) }}
             </span>
           </div>
 
           <p *ngIf="m.description">{{ m.description }}</p>
-          <!-- Используем vm.users вместо повторного users$ | async -->
-          <small>Participants: {{ getParticipantNames(m.userIds, vm.users) }}</small>
+          <!-- Список имён участников, преобразованный из массива userIds -->
+          <small i18n="@@meetingParticipantsList">
+            Participants: {{ getParticipantNames(m.userIds, vm.users) }}
+          </small>
         </div>
 
-        <!-- Блок кнопок для создателя встречи -->
+        <!-- Блок кнопок управления: доступен только создателю (reporter) встречи -->
         <div class="card-actions" *ngIf="isReporter(m, vm.user)">
-          <button type="button" (click)="startEdit(m)">Edit</button>
-
-          <app-delet-component
-            *ngIf="m.id !== undefined"
-            [id]="m.id"
-            (delete)="onDeleteMeeting($event)">
-          </app-delet-component>
+          <app-button-component
+            title="Edit"
+            i18n-title="@@editButtonTitle"
+            type="button"
+            variant="secondary"
+            [fullWidth]="false"
+            (click)="startEdit(m)">
+          </app-button-component>
         </div>
       </ng-container>
 
@@ -46,11 +53,21 @@
         <app-edit-calendar
           [meeting]="m"
           [users]="vm.users"
-          (edit)="onEditMeeting($event)">
+          (edit)="onEditMeeting($event)"
+          (delete)="onDeleteMeeting($event)">
         </app-edit-calendar>
 
         <!-- Кнопка выхода из режима редактирования без сохранения -->
-        <button type="button" (click)="cancelEdit()">Cancel</button>
+        <div class="card-actions">
+          <app-button-component
+            title="Cancel"
+            i18n-title="@@cancelButtonTitle"
+            type="button"
+            variant="secondary"
+            [fullWidth]="false"
+            (click)="cancelEdit()">
+          </app-button-component>
+        </div>
       </ng-template>
 
     </div>

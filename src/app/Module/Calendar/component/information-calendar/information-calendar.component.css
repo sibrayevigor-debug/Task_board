@@ -1,47 +1,170 @@
-.calendar-page {
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0; /* обязательно, чтобы grid-колонка не распиралась */
+}
+
+.meetings-container {
   display: flex;
-  gap: 24px;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin: 0;
+  padding: 16px;
+  background-color: #1c1a24;
+  border: 1px solid #2e2b38;
+  border-radius: 10px;
+  box-sizing: border-box;
+  color: #e5e5e8;
 }
 
-.day-details {
-  min-width: 320px;
+.meetings-container h3 {
+  margin: 0;
+  padding-bottom: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  border-bottom: 1px solid #2e2b38;
 }
 
-.meetings-column {    
-  gap: 12px;            
-  align-items: stretch; 
-  margin-top: 12px;
+.empty-text {
+  margin: 0;
+  padding: 14px;
+  font-size: 14px;
+  font-style: italic;
+  color: #7d789e;
+  background-color: #22202a;
+  border: 1px dashed #3a3647;
+  border-radius: 8px;
 }
 
+.meetings-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Карточка встречи */
 .meeting-card {
-  flex: 1 1 220px;      
-  max-width: 300px;     
-  background-color: #9293df;
-  color: #000000;
-  padding: 12px 16px;
-  border-radius: 6px;
-  border: 1px solid #e0e0e0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  word-break: break-word;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  background-color: #22202a;
+  border: 1px solid #2e2b38;
+  border-radius: 8px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.meeting-card:hover {
+  border-color: #5346b9;
+}
+
+/* Роль текущего пользователя */
+.meeting-card.my-meeting {
+  border-left: 3px solid #5346b9;
+}
+
+.meeting-card.organizer-meeting {
+  border-left: 3px solid #a8324c;
 }
 
 .meeting-info {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+  min-width: 0;
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-header strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  word-break: break-word;
+}
+
+.role-badge {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #e5e5e8;
+  background-color: #5346b9;
+  border-radius: 12px;
+  white-space: nowrap;
 }
 
 .meeting-info p {
   margin: 0;
   font-size: 14px;
+  line-height: 1.5;
+  color: #e5e5e8;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
-/* Оформление для СОЗДАТЕЛЯ (reporter) */
-.meeting-card.my-meeting {
-  background-color: #df92b0; 
+.meeting-info small {
+  font-size: 12px;
+  color: #a09db0;
+  word-break: break-word;
 }
 
-.meeting-card.organizer-meeting{
-  background-color: #92dfa3; 
+/* Кнопки Edit / Delete */
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #2e2b38;
+}
+
+.card-actions button,
+.meeting-card > button[type="button"] {
+  padding: 8px 14px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #e5e5e8;
+  background-color: #282738;
+  border: 1px solid #3a3647;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.card-actions button:hover,
+.meeting-card > button[type="button"]:hover {
+  background-color: #5346b9;
+  border-color: #5346b9;
+  color: #ffffff;
+}
+
+/* Кнопка Cancel в режиме редактирования */
+.meeting-card > button[type="button"] {
+  align-self: flex-end;
+  margin-top: 4px;
+}
+
+/* Вложенная форма редактирования не должна вылезать за карточку */
+.meeting-card app-edit-calendar {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Кнопка Delete из app-delet-component в карточке */
+.meeting-card app-delet-component {
+  display: inline-flex;
 }

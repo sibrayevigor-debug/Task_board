@@ -1,105 +1,182 @@
+/* Общая карточка календаря */
 .calendar {
   width: 100%;
-  max-width: 700px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
   padding: 16px;
-  background: #ffffff;
+  background-color: #1c1a24;
+  border: 1px solid #2e2b38;
+  border-radius: 10px;
+  box-sizing: border-box;
+  color: #e5e5e8;
 }
 
+/* Шапка: стрелки и месяц */
 .calendar-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
-}
-
-.month-title {
-  font-size: 18px;
-  font-weight: 600;
-  text-transform: capitalize;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #2e2b38;
 }
 
 .calendar-header button {
-  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #e5e5e8;
+  background-color: #282738;
+  border: 1px solid #3a3647;
+  border-radius: 6px;
   cursor: pointer;
-  border: 1px solid #d4d4d4;
-  background: #fafafa;
-  border-radius: 4px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .calendar-header button:hover {
-  background: #eeeeee;
+  background-color: #5346b9;
+  border-color: #5346b9;
+  color: #ffffff;
 }
 
+.month-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  text-transform: capitalize; /* LLLL в Angular может дать месяц с маленькой буквы */
+}
+
+/* Сетка 7 колонок */
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
+  width: 100%;
 }
 
+/* Заголовки дней недели */
 .weekday {
-  text-align: center;
+  padding: 8px 4px;
+  font-size: 12px;
   font-weight: 600;
-  color: #757575;
-  padding-bottom: 8px;
+  text-align: center;
+  color: #7d789e;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
+/* Ячейка дня */
 .day {
-  min-height: 70px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 92px;
   padding: 8px;
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
+  font-size: 13px;
+  color: #e5e5e8;
+  background-color: #22202a;
+  border: 1px solid #2e2b38;
+  border-radius: 8px;
+  box-sizing: border-box;
   cursor: pointer;
-  transition: background-color 0.15s;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  overflow: hidden;
 }
 
 .day:hover:not(.empty) {
-  background-color: #f5f5f5;
+  border-color: #5346b9;
+  background-color: #282738;
 }
 
-.day.today {
-  border-color: #1976d2;
-  font-weight: bold;
-}
-
-.day.selected {
-  background-color: #b7d0df;
-  border-color: #1976d2;
-}
-
+/* Пустые ячейки в начале/конце месяца */
 .day.empty {
-  background-color: #fafafa;
+  background-color: transparent;
   border-color: transparent;
   cursor: default;
+  pointer-events: none;
 }
 
+/* Сегодня */
+.day.today {
+  border-color: #5346b9;
+  box-shadow: 0 0 0 1px rgba(83, 70, 185, 0.45) inset;
+}
+
+.day.today > div:first-child {
+  color: #a79cff;
+  font-weight: 700;
+}
+
+/* Выбранный день */
+.day.selected {
+  background-color: #5346b9;
+  border-color: #6557d4;
+  color: #ffffff;
+}
+
+.day.selected .meeting-badge {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+/* Число месяца */
+.day > div:first-child {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Список встреч внутри ячейки */
 .day-meetings {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin-top: 6px;
+  width: 100%;
+  overflow: hidden;
 }
 
+/* Бейдж встречи */
 .meeting-badge {
+  padding: 3px 6px;
   font-size: 11px;
-  padding: 2px 6px;
+  font-weight: 500;
+  color: #e5e5e8;
+  background-color: #2d293b;
+  border: 1px solid #484261;
   border-radius: 4px;
-  background-color: #e5e3fd;
-  color: #1565c0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* Другой цвет, если текущий пользователь — создатель (reporter) */
-.meeting-badge.my-meeting {
-  color: #c0151d;
-  background-color: #fde3e9;
+/* Встреча, где текущий пользователь — организатор */
+.meeting-badge.organizer-meeting {
+  background-color: #3d242c;
+  border-color: #6e3646;
+  color: #f2b8c6;
 }
 
-/* И создатель, и участник (Организатор) */
-.meeting-badge.organizer-meeting {
-  background-color: #e6f2e0;
-  color: #004d40;
+/* Встреча, где пользователь — участник */
+.meeting-badge.my-meeting {
+  background-color: #2f2a4a;
+  border-color: #5346b9;
+  color: #cfc8ff;
+}
+
+/* Адаптив для узких экранов */
+@media (max-width: 900px) {
+  .day {
+    min-height: 76px;
+    padding: 6px;
+  }
+
+  .meeting-badge {
+    font-size: 10px;
+    padding: 2px 4px;
+  }
 }

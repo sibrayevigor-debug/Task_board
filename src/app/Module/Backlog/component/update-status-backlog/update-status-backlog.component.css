@@ -1,0 +1,106 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Контейнер той же высоты и ширины, что и форма Edit task */
+.task-view {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 520px; /* синхронизировано с app-edit-backlog */
+  box-sizing: border-box;
+}
+
+.task-title {
+  margin: 0 0 14px 0;
+  padding-bottom: 14px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  border-bottom: 1px solid #2e2b38;
+  word-break: break-word;
+}
+
+.task-description {
+  margin: 0 0 16px 0;
+  min-height: 76px; /* компенсирует высоту textarea Description в Edit task */
+  font-size: 14px;
+  line-height: 1.6;
+  color: #e5e5e8;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Плашка Completed в том же стиле, что и в Edit task */
+.form-group.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.checkbox-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-height: 39px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #e5e5e8;
+  background-color: #1c1a24;
+  border: 1px solid #3a3647;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.checkbox-card:hover {
+  border-color: #5346b9;
+}
+
+.checkbox-card input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #5346b9;
+  cursor: pointer;
+}
+
+/* Сетка 3 колонки × 2 ряда, как на скриншоте */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 16px;
+  width: 100%;
+  margin-top: auto; /* прижимает блок к низу карточки */
+}
+
+/* Превращаем <p><strong>...</strong></p> в карточки параметров */
+.details-grid p {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  min-height: 62px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #e5e5e8;
+  background-color: #1c1a24;
+  border: 1px solid #2e2b38;
+  border-radius: 8px;
+  box-sizing: border-box;
+  word-break: break-word;
+}
+
+/* Название параметра мелким серым шрифтом сверху */
+.details-grid p strong {
+  font-size: 12px;
+  font-weight: 500;
+  color: #7d789e;
+}

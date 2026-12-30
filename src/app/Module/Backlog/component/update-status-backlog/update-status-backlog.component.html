@@ -1,30 +1,47 @@
-<div>
-    <h2>{{ task.name }}</h2>
-    <p>{{ task.description }}</p>
-    <!-- Статус (Enum Status) -->
-    <div class="form-group">
-        <label for="status">
-            <input
-                type="checkbox"
-                id="status"
-                [checked]="task.status === Status.Completed"
-                (change)="onStatusChange($event)"/>
-            Completed
-        </label>
-    </div>
-    <p><strong>Priority:</strong> {{ task.prior }}</p>
-    <p><strong>Estimate:</strong> {{ task.estimate }}</p>
-    <p><strong>Sprint:</strong> {{ task.sprint }}</p>
-    <p>
-        <strong>Assignee:</strong>
-        <ng-container *ngIf="task.assignee?.length; else unassignedTpl">
-            <span *ngFor="let user of task.assignee; let last = last">
-                {{ user.name }}{{ !last ? ', ' : '' }}
-            </span>
-        </ng-container>
-        <ng-template #unassignedTpl>Unassigned</ng-template>
-    </p>
-    <p><strong>Reporter:</strong> {{ task.reporter?.name }}</p>
-    <p><strong>Labels:</strong> {{ task.labels }}</p>
-</div>
+<div class="task-view">
+  <h2 class="task-title">{{ task.name }}</h2>
+  <p class="task-description">{{ task.description }}</p>
 
+  <!-- Статус (Enum Status) — как плашка Completed в Edit task -->
+  <div class="form-group full-width">
+    <label for="status" class="checkbox-card">
+      <input
+        type="checkbox"
+        id="status"
+        [checked]="task.status === Status.Completed"
+        (change)="onStatusChange($event)" />
+      <span i18n="@@taskStatusCompletedLabel">Completed</span>
+    </label>
+  </div>
+
+  <!-- Сетка характеристик 3×2 -->
+  <div class="details-grid">
+    <p><strong><ng-container i18n="@@taskFieldPriorityLabel">Priority</ng-container>:</strong> {{ task.prior }}</p>
+    <p>
+      <strong><ng-container i18n="@@taskDetailsEstimateLabel">Estimate</ng-container>:</strong> 
+      <ng-container i18n="@@taskDetailsEstimateValue">{{ task.estimate }} h</ng-container>
+    </p>
+    <p><strong><ng-container i18n="@@taskFieldSprintLabel">Sprint</ng-container>:</strong> #{{ task.sprint }}</p>
+    <p>
+      <strong><ng-container i18n="@@taskFieldAssigneeLabel">Assignee</ng-container>:</strong> 
+      <ng-container *ngIf="task.assignee?.length; else unassignedTpl">
+        <span *ngFor="let user of task.assignee; let last = last">
+          {{ user.name }}{{ !last ? ', ' : '' }}
+        </span>
+      </ng-container>
+      <ng-template #unassignedTpl>
+        <ng-container i18n="@@taskDetailsUnassigned">Unassigned</ng-container>
+      </ng-template>
+    </p>
+    <p>
+      <strong><ng-container i18n="@@taskFieldReporterLabel">Reporter</ng-container>:</strong> 
+      <ng-container *ngIf="task.reporter?.name; else unknownReporterTpl">
+        {{ task.reporter?.name }}
+      </ng-container>
+      <ng-template #unknownReporterTpl>
+        <ng-container i18n="@@taskFieldReporterUnknown">Unknown</ng-container>
+      </ng-template>
+    </p>
+    <p><strong><ng-container i18n="@@taskFieldLabelsLabel">Labels</ng-container>:</strong> {{ task.labels || '—' }}</p>
+  </div>
+</div>

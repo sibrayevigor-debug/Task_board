@@ -1,14 +1,95 @@
-<ng-container *ngIf="task$ | async as task">
+<div class="details-wrapper">
+  <ng-container *ngIf="task$ | async as task">
+    <app-card-component>
+      
+      <!-- Полное редактирование (автор + ?edit=true) -->
+      <ng-container *ngIf="canEditReporter$ | async; else checkAssigneeTpl">
+        <app-edit-backlog
+          [task]="task"
+          [users]="users$ | async"
+          (edit)="onSaveTask($event)">
+        </app-edit-backlog>
+      </ng-container>
 
-  <!-- Полное редактирование (автор + ?edit=true) -->
-  <ng-container *ngIf="canEditReporter$ | async; else checkAssigneeTpl">
-    <app-edit-backlog
-      [task]="task"
-      [users]="users$ | async"
-      (edit)="onSaveTask($event)">
-    </app-edit-backlog>
+      <!-- Редактирование статуса (исполнитель + ?edit=true) -->
+      <ng-template #checkAssigneeTpl>
+        <ng-container *ngIf="canEditAssignee$ | async; else viewTpl">
+          <app-update-status-backlog
+            [task]="task"
+            (updateStatus)="onUpdateStatus($event)">
+          </app-update-status-backlog>
+        </ng-container>
+      </ng-template>
+
+      <!-- Обычный просмотр -->
+      <ng-template #viewTpl>
+        <div class="task-view">
+          <div class="task-header">
+            <h2 class="task-title">{{ task.name }}</h2>
+            <span class="badge badge--status">{{ task.status }}</span>
+          </div>
+
+          <p class="task-description" *ngIf="task.description; else noDescTpl">
+            {{ task.description }}
+          </p>
+          <ng-template #noDescTpl>
+            <p class="task-description empty" i18n="@@taskDetailsNoDescription">
+              No description provided.
+            </p>
+          </ng-template>
+
+          <!-- Сетка характеристик задачи -->
+          <div class="details-grid">
+            <div class="detail-item">
+              <span class="detail-label" i18n="@@taskFieldPriorityLabel">Priority</span>
+              <span class="detail-value">{{ task.prior }}</span>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label" i18n="@@taskDetailsEstimateLabel">Estimate</span>
+              <span class="detail-value" i18n="@@taskDetailsEstimateValue">{{ task.estimate }} h</span>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label" i18n="@@taskFieldSprintLabel">Sprint</span>
+              <span class="detail-value">#{{ task.sprint }}</span>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label" i18n="@@taskFieldAssigneeLabel">Assignee</span>
+              <span class="detail-value">
+                <ng-container *ngIf="task.assignee?.name; else unassignedTpl">
+                  {{ task.assignee?.name }}
+                </ng-container>
+                <ng-template #unassignedTpl>
+                  <ng-container i18n="@@taskDetailsUnassigned">Unassigned</ng-container>
+                </ng-template>
+              </span>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label" i18n="@@taskFieldReporterLabel">Reporter</span>
+              <span class="detail-value">
+                <ng-container *ngIf="task.reporter?.name; else unknownReporterTpl">
+                  {{ task.reporter?.name }}
+                </ng-container>
+                <ng-template #unknownReporterTpl>
+                  <ng-container i18n="@@taskFieldReporterUnknown">Unknown</ng-container>
+                </ng-template>
+              </span>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label" i18n="@@taskFieldLabelsLabel">Labels</span>
+              <span class="detail-value">{{ task.labels || '—' }}</span>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </app-card-component>
   </ng-container>
 
+<<<<<<< HEAD
   <!-- Редактирование статуса (исполнитель + ?edit=true) -->
   <ng-template #checkAssigneeTpl>
     <ng-container *ngIf="canEditAssignee$ | async; else viewTpl">
@@ -52,3 +133,4 @@
 </ng-container>
 
 <app-main-comment></app-main-comment>
+

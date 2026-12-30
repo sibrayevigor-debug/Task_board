@@ -1,38 +1,97 @@
-/* Контейнер для расположения списка и router-outlet в ряд */
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Основная рабочая область: левая колонка (список + создание) и правая колонка (детали) */
 .backlog-layout {
   display: flex;
-  align-items: flex-start; 
-  gap: 24px;              
-  margin-top: 16px;
+  gap: 24px;
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-/* Фон для всего списка <ul> */
+/* Левая колонка: объединяет список задач и форму создания новой задачи */
+.left-column {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-sizing: border-box;
+}
+
+/* Список задач (занимает 100% ширины .left-column) */
 .task-list {
-  list-style: none;     
-  padding: 0;
-  margin: 0;             
-  flex: 0 0 400px;       
-  max-width: 400px;
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #22202a;
+  border: 1px solid #2e2b38;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
 }
 
+/* Отдельная строка задачи */
 .task-item {
-  background-color: #e3f2fd; 
-  color: #1e293b;            
-  padding: 12px 16px;       
-  margin-bottom: 8px;        
-  border-radius: 6px;        
-  font-family: sans-serif;
-  cursor: pointer;           
-}
-
-/* Фон выбранного элемента */
-.task-item.selected {
-  background-color: #a7be20;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #e5e5e8;
+  background-color: #282738;
+  border: 1px solid #3a3647;
+  border-radius: 8px;
   cursor: pointer;
+  user-select: none; /* Чтобы текст не выделялся синим при двойном клике (dblclick) */
+  transition: all 0.15s ease;
+  word-break: break-word;
 }
 
-/* Блок справа для компонента из router-outlet */
+.task-item:hover {
+  background-color: #323047;
+  border-color: #5346b9;
+  transform: translateX(3px);
+}
+
+/* 2-й цвет: одиночный клик (режим просмотра) */
+.task-item.selected {
+  background-color: #5346b9;
+  border-color: #6557d4;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* 3-й цвет: двойной клик (режим редактирования ?edit=true) */
+.task-item.editing {
+  background-color: #2c6e8a; /* Третий цвет — глубокий бирюзово-синий (или #8b46b9 для пурпурного) */
+  border-color: #459bc0;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Правая колонка: контейнер для <router-outlet> (просмотр и редактирование задачи) */
 .task-details-container {
-  flex: 1;       
-  min-width: 0;  
+  flex: 1;
+  min-width: 320px;
+}
+
+/* Адаптация под узкие экраны: перестраиваем колонки друг под друга */
+@media (max-width: 900px) {
+  .backlog-layout {
+    flex-direction: column;
+  }
+
+  .left-column,
+  .task-details-container {
+    width: 100%;
+  }
 }

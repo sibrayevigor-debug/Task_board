@@ -1,0 +1,115 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.details-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Карточка всегда на всю ширину колонки */
+app-card-component {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Блок просмотра: та же высота и flex-структура, что у формы редактирования */
+.task-view {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 520px; /* подберите равным высоте .task-form */
+  box-sizing: border-box;
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #2e2b38;
+}
+
+.task-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+  word-break: break-word;
+}
+
+.badge--status {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e5e5e8;
+  background-color: #5346b9;
+  border-radius: 20px;
+}
+
+.task-description {
+  margin: 0 0 24px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #e5e5e8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  flex: 1 1 auto; /* распределяет свободное место, прижимая сетку ниже */
+}
+
+.task-description.empty {
+  color: #7d789e;
+  font-style: italic;
+}
+
+/* Такая же 3-колоночная сетка, как в Edit task */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 16px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 62px;
+  padding: 12px 14px;
+  background-color: #1c1a24;
+  border: 1px solid #2e2b38;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.detail-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #7d789e;
+}
+
+.detail-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e5e5e8;
+  word-break: break-word;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #2e2b38;
+}

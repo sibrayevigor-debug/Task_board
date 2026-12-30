@@ -9,6 +9,14 @@
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
+      "i18n": {
+        "sourceLocale": "en-US",
+        "locales": {
+          "ru":{
+             "translation": "src/locale/messages.ru.xlf"
+          }
+        }
+      },
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
@@ -52,6 +60,12 @@
               "extractLicenses": false,
               "sourceMap": true,
               "namedChunks": true
+            },
+            "en":{
+              "localize": ["en-US"]
+            },
+            "ru":{
+              "localize": ["ru"]
             }
           },
           "defaultConfiguration": "production"
@@ -63,8 +77,11 @@
               "browserTarget": "Task_board:build:production"
             },
             "development": {
-              "browserTarget": "Task_board:build:development"
-            }
+              "browserTarget": "Task_board:build:development,en"
+            },
+            "ru":{
+             "browserTarget": "Task_board:build:development,ru"
+          }
           },
           "defaultConfiguration": "development"
         },
@@ -94,5 +111,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

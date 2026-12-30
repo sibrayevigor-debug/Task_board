@@ -23,7 +23,10 @@ export class AdditionLoginComponent {
   // Обработчик отправки формы создания пользователя
   onCreate() : void{
     const trimmedName = this.createUserControl.value.trim();
-    if (!trimmedName) return;
+    if (!trimmedName){
+      this.createUserControl.markAsTouched();
+      return;
+    } 
   
     this.create.emit(trimmedName);
     this.createUserControl.reset();
