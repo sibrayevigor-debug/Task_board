@@ -1,0 +1,58 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.input-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e5e5e8;
+}
+
+.input-field {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: #e5e5e8;
+  background-color: #1c1a24;
+  border: 1px solid #3a3647;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.input-field::placeholder {
+  color: #7d789e;
+}
+
+/* Подсветка при вводе текста */
+.input-field:focus {
+  border-color: #5346b9;
+  box-shadow: 0 0 0 2px rgba(83, 70, 185, 0.25);
+}
+
+/* Подсветка при ошибке валидации (после потери фокуса) */
+.input-field.ng-invalid.ng-touched {
+  border-color: #a8324c;
+}
+
+/* Заблокированное состояние (когда контрол отключён через .disable()) */
+.input-field:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Светлая иконка календаря для <input type="date"> в тёмной теме */
+.input-field::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+  cursor: pointer;
+}

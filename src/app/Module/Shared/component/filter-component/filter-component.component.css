@@ -1,0 +1,86 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* Карточка панели фильтров */
+.filters-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  padding: 20px;
+  background-color: #22202a;
+  border: 1px solid #2e2b38;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+}
+
+/* Поле текстового поиска делаем чуть шире (занимает 2 ячейки на широких экранах) */
+.filters-panel input[formControlName="search"] {
+  grid-column: span 2;
+}
+
+/* Единый стиль для всех <input> и <select> в фильтрах */
+.filters-panel input,
+.filters-panel select {
+  width: 100%;
+  padding: 9px 12px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: #e5e5e8;
+  background-color: #1c1a24;
+  border: 1px solid #3a3647;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.filters-panel select {
+  cursor: pointer;
+}
+
+.filters-panel input::placeholder {
+  color: #7d789e;
+}
+
+/* Тёмный фон выпадающих пунктов списка */
+.filters-panel select option {
+  background-color: #22202a;
+  color: #e5e5e8;
+}
+
+/* Подсветка рамки при фокусе */
+.filters-panel input:focus,
+.filters-panel select:focus {
+  border-color: #5346b9;
+  box-shadow: 0 0 0 2px rgba(83, 70, 185, 0.25);
+}
+
+/* Кнопка сброса фильтров */
+.filters-panel button {
+  padding: 9px 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e5e5e8;
+  background-color: #2d293b;
+  border: 1px solid #484261;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filters-panel button:hover {
+  background-color: #5346b9;
+  border-color: #5346b9;
+  color: #ffffff;
+}
+
+/* На узких экранах убираем растягивание поля поиска на 2 колонки */
+@media (max-width: 600px) {
+  .filters-panel input[formControlName="search"] {
+    grid-column: span 1;
+  }
+}

@@ -4,7 +4,7 @@ import { FormGroup} from '@angular/forms';
 import {User} from '../../../../Models/user';
 import {Meeting , MeetingForm} from '../../../../Models/meeting';
 
-import {MeetingFormService} from '../../../../Serves/meeting-form-service/meeting-form-service.service'
+import {MeetingFormService} from '../../../../Serves/form-service/meeting-form-service/meeting-form-service.service'
 
 @Component({
   selector: 'app-edit-calendar',
@@ -28,6 +28,7 @@ export class EditCalendarComponent implements OnInit, OnChanges{
   
   // Событие отправки обновлённых данных встречи при сохранении формы
   @Output() edit = new EventEmitter<Meeting>()
+  @Output() delete = new EventEmitter<string | number>();
 
   constructor(
       private meetingFormService: MeetingFormService
@@ -90,5 +91,10 @@ export class EditCalendarComponent implements OnInit, OnChanges{
       reporter:  raw.reporter ? raw.reporter.id : this.meeting.reporter,
       userIds: raw.nameUser.map(user => user.id)
     });
+  }
+  
+  // события удоления события
+  onDeleteMeeting(id: string | number): void {
+  this.delete.emit(id);
   }
 }

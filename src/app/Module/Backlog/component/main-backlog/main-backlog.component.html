@@ -1,44 +1,42 @@
-<!-- Компонент фильтрации задач (обновляет параметры фильтра в NgRx Store) -->
 <app-filter-component></app-filter-component>
 
 <div class="backlog-layout">
-<ng-container *ngIf="!(isLoading$ | async); else spinnerTpl">
 
-   <!-- Список отфильтрованных задач -->
-  <ul class="task-list">
-    <li class="task-item" 
-      *ngFor="let task of tasks$ | async"
-      [routerLink]="['/tasks', task.id]"
-      (dblclick)="onEditTask(task)"
-      routerLinkActive="selected"
-      #rla="routerLinkActive"
-      [tooltip]="rla.isActive 
-        ? 'Dblclick on an element to edit it if you are the reporter or assignee executing the task' 
-        : 'Click on an item to view'">
-      {{ task.name }}
-    </li>
-  </ul>
-</ng-container>
+  <!-- Левая колонка: список задач сверху + форма создания строго под ним -->
+  <div class="left-column">
+    <ng-container *ngIf="!(isLoading$ | async); else spinnerTpl">
+      <ul class="task-list">
+        <li class="task-item" 
+          *ngFor="let task of tasks$ | async"
+          [routerLink]="['/tasks', task.id]"
+          (dblclick)="onEditTask(task)"
+          routerLinkActive="selected"
+          #rla="routerLinkActive"
+          [class.editing]="rla.isActive && (isEditMode$ | async)"
+          [tooltip]="rla.isActive ? activeTaskTooltip : inactiveTaskTooltip">
+          {{ task.name }}
+        </li>
+      </ul>
+    </ng-container>
 
-<!-- Шаблон индикатора загрузки (отображается во время получения данных с сервера) -->
-<ng-template #spinnerTpl>
-<app-loading-spiner-component></app-loading-spiner-component>
-</ng-template>
+    <!-- Шаблон индикатора загрузки -->
+    <ng-template #spinnerTpl>
+      <app-loading-spiner-component></app-loading-spiner-component>
+    </ng-template>
 
-<!-- Контейнер для дочернего маршрута -->
-<div class="task-details-container">
+    <!-- Форма создания новой задачи теперь внутри левой колонки -->
+    <app-addition-backlog
+      [users]="users$ | async"
+      [currentUser]="currentUser$ | async"
+      (create)="onCreateTask($event)">
+    </app-addition-backlog>
+  </div>
+
+  <!-- Правая колонка: детали выбранной задачи (<router-outlet>) -->
+  <div class="task-details-container">
     <router-outlet></router-outlet>
   </div>
 </div>
 
-<!-- Форма создания новой задачи:-->
-<app-addition-backlog
-  [users]="users$ | async"
-  [currentUser]="currentUser$ | async"
-  (create)="onCreateTask($event)">
-</app-addition-backlog>
-
-<!-- Глобальный компонент всплывающих уведомлений (тостов) об успехах или ошибках -->
 <app-toast-component></app-toast-component>
-
 

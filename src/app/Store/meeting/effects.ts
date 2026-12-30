@@ -4,7 +4,7 @@ import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap, tap } from 'rxjs/operators';
 
 import { ToastService } from '../../Serves/toast-service.service/toast-service.service'; 
-import { ApiMeetingService } from '../../Serves/api-meeting-service/api-meeting-service.service';
+import { ApiMeetingService } from '../../Serves/api-service/api-meeting-service/api-meeting-service.service';
 import * as MeetingActions from './action';
 
 @Injectable()
@@ -67,49 +67,61 @@ export class MeetingEffects {
   );
 
 // --- УВЕДОМЛЕНИЯ (TOASTS) ОБ УСПЕШНЫХ ОПЕРАЦИЯХ ---
-  taskSuccessToast$ = createEffect(()=>
-  this.actions$.pipe(ofType(
-    MeetingActions.createMeetingSuccess,
-    MeetingActions.deletMeetingSuccess,
-    MeetingActions.putMeetingSuccess,
-  ),
-  tap((action) =>{
-    switch (action.type){
-      case MeetingActions.createMeetingSuccess.type:
-        this.toastService.showToast('Событие успешно создана');
-        break;
-      case MeetingActions.deletMeetingSuccess.type:
-        this.toastService.showToast('Событие успешно удалена');
-        break;
-      case  MeetingActions.putMeetingSuccess.type:
-        this.toastService.showToast('Событие успешно изменина')
-        break;
-      }
-    } )
-   ),
-   {dispatch: false}
-  );
+taskSuccessToast$ = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType(
+        MeetingActions.createMeetingSuccess,
+        MeetingActions.deletMeetingSuccess,
+        MeetingActions.putMeetingSuccess
+      ),
+      tap((action) => {
+        switch (action.type) {
+          case MeetingActions.createMeetingSuccess.type:
+            this.toastService.showToast(
+              $localize`:@@meetingCreatedSuccessToast:Meeting successfully created`
+            );
+            break;
+          case MeetingActions.deletMeetingSuccess.type:
+            this.toastService.showToast(
+              $localize`:@@meetingDeletedSuccessToast:Meeting successfully deleted`
+            );
+            break;
+          case MeetingActions.putMeetingSuccess.type:
+            this.toastService.showToast(
+              $localize`:@@meetingUpdatedSuccessToast:Meeting successfully updated`
+            );
+            break;
+        }
+      })
+    ),
+  { dispatch: false }
+);
 
-  // --- УВЕДОМЛЕНИЯ (TOASTS) ОБ ОШИБКАХ ---
-    taskFailureToast$ = createEffect(() =>
-      this.actions$.pipe(ofType(
+// --- УВЕДОМЛЕНИЯ (TOASTS) ОБ ОШИБКАХ ---
+taskFailureToast$ = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType(
         MeetingActions.loadMeetingFailures,
         MeetingActions.loadMeetingByDataFailure,
         MeetingActions.createMeetingFailure,
         MeetingActions.deletMeetingFailure,
-        MeetingActions.putMeetingFailure,
+        MeetingActions.putMeetingFailure
       ),
       tap(({ error }) => {
-        const massage = error?.message || 'Произошла ошибка при работе с событиями';
-        this.toastService.showToast(massage);
-      }
-      )),
-      {dispatch: false}
-    );
+        const message =
+          error?.message ||
+          $localize`:@@meetingGenericErrorToast:An error occurred while working with meeting`;
+        this.toastService.showToast(message);
+      })
+    ),
+  { dispatch: false }
+);
 
   constructor(
-      private actions$: Actions, 
-      private apiService: ApiMeetingService,
-      private toastService:ToastService
-    ) {}
+    private actions$: Actions, 
+    private apiService: ApiMeetingService,
+    private toastService:ToastService
+  ) {}
 }

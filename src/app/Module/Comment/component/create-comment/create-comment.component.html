@@ -1,0 +1,31 @@
+<form [formGroup]="commentForm" (ngSubmit)="onSubmit()" class="comment-form">
+
+  <!-- Контейнер для поля ввода текста комментария и сообщения об ошибке -->
+  <div class="form-group">
+    <label for="message" i18n="@@commentFieldMessageLabel">Comment</label>
+    <textarea 
+      id="message" 
+      formControlName="message" 
+      placeholder="Enter your comment..."
+      i18n-placeholder="@@commentFieldMessagePlaceholder">
+    </textarea>
+
+    <!-- Сообщение об ошибке: показывается только если поле невалидно и пользователь уже взаимодействовал с ним (touched) -->
+    <div 
+      *ngIf="commentForm.controls.message.invalid && commentForm.controls.message.touched" 
+      class="error"
+      i18n="@@commentFieldMessageError">
+      Enter your comment text
+    </div>
+  </div>
+
+  <!-- Переиспользуемая кнопка отправки формы -->
+  <app-button-component
+    title="Save"
+    i18n-title="@@saveButtonTitle"
+    type="submit"
+    variant="primary"
+    [disabled]="commentForm.invalid">
+  </app-button-component>
+
+</form>

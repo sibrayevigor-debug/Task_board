@@ -1,0 +1,59 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.calendar-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Левая колонка — календарь */
+.calendar-page > app-grid-calendar {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Правая колонка — список/редактирование встреч выбранного дня */
+.calendar-page > .day-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Компонент, который вставляет router-outlet, тоже не должен распирать колонку */
+.calendar-page > .day-details > * {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Если включён спиннер — растягиваем его на обе колонки */
+.calendar-page > app-loading-spiner-component {
+  grid-column: 1 / -1;
+  justify-self: center;
+  align-self: center;
+}
+
+/* Форма создания встречи остаётся под календарём */
+app-create-calendar {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 20px;
+}
+
+/* Узкие экраны — встречи уходят под календарь */
+@media (max-width: 1100px) {
+  .calendar-page {
+    grid-template-columns: 1fr;
+  }
+}

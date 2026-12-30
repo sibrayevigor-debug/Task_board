@@ -1,0 +1,766 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en-US" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="createNewTaskCardTitle" datatype="html">
+        <source>Create a new task</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/addition-backlog/addition-backlog.component.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskFieldNameLabel" datatype="html">
+        <source>Name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/addition-backlog/addition-backlog.component.html</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/edit-backlog/edit-backlog.component.html</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/create-calendar/create-calendar.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/edit-calendar/edit-calendar.component.html</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskFieldNamePlaceholder" datatype="html">
+        <source>Enter a name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/addition-backlog/addition-backlog.component.html</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/edit-backlog/edit-backlog.component.html</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/create-calendar/create-calendar.component.html</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/edit-calendar/edit-calendar.component.html</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskFieldNameError" datatype="html">
+        <source> Required field (minimum 3 characters) </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/addition-backlog/addition-backlog.component.html</context>
+          <context context-type="linenumber">19,21</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/edit-backlog/edit-backlog.component.html</context>
+          <context context-type="linenumber">20,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskFieldDescriptionLabel" datatype="html">
+        <source>Description</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/addition-backlog/addition-backlog.component.html</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/edit-backlog/edit-backlog.component.html</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/create-calendar/create-calendar.component.html</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/edit-calendar/edit-calendar.component.html</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskFieldDescriptionPlaceholder" datatype="html">
+        <source>Task details</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/addition-backlog/addition-backlog.component.html</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/edit-backlog/edit-backlog.component.html</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskFieldPriorityLabel" datatype="html">
+        <source>Priority</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/addition-backlog/addition-backlog.component.html</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/backlog-information/backlog-information.component.html</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/edit-backlog/edit-backlog.component.html</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/update-status-backlog/update-status-backlog.component.html</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskFieldEstimateLabel" datatype="html">
+        <source>Estimate (h)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/addition-backlog/addition-backlog.component.html</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/edit-backlog/edit-backlog.component.html</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Shared/component/filter-component/filter-component.component.html</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskFieldSprintLabel" datatype="html">
+        <source>Sprint</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/addition-backlog/addition-backlog.component.html</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/backlog-information/backlog-information.component.html</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/edit-backlog/edit-backlog.component.html</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/update-status-backlog/update-status-backlog.component.html</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Shared/component/filter-component/filter-component.component.html</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskFieldAssigneeLabel" datatype="html">
+        <source>Assignee</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/addition-backlog/addition-backlog.component.html</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/backlog-information/backlog-information.component.html</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/edit-backlog/edit-backlog.component.html</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/update-status-backlog/update-status-backlog.component.html</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskFieldAssigneeNotAssigned" datatype="html">
+        <source>Not assigned</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/addition-backlog/addition-backlog.component.html</context>
+          <context context-type="linenumber">60</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/edit-backlog/edit-backlog.component.html</context>
+          <context context-type="linenumber">73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskFieldReporterLabel" datatype="html">
+        <source>Reporter</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/addition-backlog/addition-backlog.component.html</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/backlog-information/backlog-information.component.html</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/edit-backlog/edit-backlog.component.html</context>
+          <context context-type="linenumber">82</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/update-status-backlog/update-status-backlog.component.html</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskFieldReporterUnknown" datatype="html">
+        <source>Unknown</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/addition-backlog/addition-backlog.component.html</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/backlog-information/backlog-information.component.html</context>
+          <context context-type="linenumber">77</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/edit-backlog/edit-backlog.component.html</context>
+          <context context-type="linenumber">88</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/update-status-backlog/update-status-backlog.component.html</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskFieldLabelsLabel" datatype="html">
+        <source>Labels</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/addition-backlog/addition-backlog.component.html</context>
+          <context context-type="linenumber">78</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/backlog-information/backlog-information.component.html</context>
+          <context context-type="linenumber">83</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/edit-backlog/edit-backlog.component.html</context>
+          <context context-type="linenumber">95</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/update-status-backlog/update-status-backlog.component.html</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskFieldLabelsPlaceholder" datatype="html">
+        <source>For example: frontend, bug</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/addition-backlog/addition-backlog.component.html</context>
+          <context context-type="linenumber">83</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/edit-backlog/edit-backlog.component.html</context>
+          <context context-type="linenumber">100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="createTaskButtonTitle" datatype="html">
+        <source>Create a task</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/addition-backlog/addition-backlog.component.html</context>
+          <context context-type="linenumber">90</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskDetailsNoDescription" datatype="html">
+        <source> No description provided. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/backlog-information/backlog-information.component.html</context>
+          <context context-type="linenumber">36,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskDetailsEstimateLabel" datatype="html">
+        <source>Estimate</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/backlog-information/backlog-information.component.html</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/update-status-backlog/update-status-backlog.component.html</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskDetailsEstimateValue" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="h&lt;/span&gt;"/> h</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/backlog-information/backlog-information.component.html</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/update-status-backlog/update-status-backlog.component.html</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskDetailsUnassigned" datatype="html">
+        <source>Unassigned</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/backlog-information/backlog-information.component.html</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/update-status-backlog/update-status-backlog.component.html</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="editTaskTitle" datatype="html">
+        <source>Edit task</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/edit-backlog/edit-backlog.component.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskStatusCompletedLabel" datatype="html">
+        <source>Completed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/edit-backlog/edit-backlog.component.html</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/update-status-backlog/update-status-backlog.component.html</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="saveChangesButtonTitle" datatype="html">
+        <source>Save changes</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/edit-backlog/edit-backlog.component.html</context>
+          <context context-type="linenumber">108</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="backlogActiveTaskTooltip" datatype="html">
+        <source>Dblclick on an element to edit it if you are the reporter or assignee executing the task</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/main-backlog/main-backlog.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="backlogInactiveTaskTooltip" datatype="html">
+        <source>Click on an item to view</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Backlog/component/main-backlog/main-backlog.component.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="meetingFieldDescriptionPlaceholder" datatype="html">
+        <source>Meetings details</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/create-calendar/create-calendar.component.html</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/edit-calendar/edit-calendar.component.html</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="meetingFieldDateLabel" datatype="html">
+        <source>Date</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/create-calendar/create-calendar.component.html</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/edit-calendar/edit-calendar.component.html</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="meetingFieldDatePlaceholder" datatype="html">
+        <source>Enter the date</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/create-calendar/create-calendar.component.html</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/edit-calendar/edit-calendar.component.html</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="meetingFieldParticipantsLabel" datatype="html">
+        <source> Event participants (hold down Ctrl to select multiple) </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/create-calendar/create-calendar.component.html</context>
+          <context context-type="linenumber">39,41</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/edit-calendar/edit-calendar.component.html</context>
+          <context context-type="linenumber">40,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="createMeetingButtonTitle" datatype="html">
+        <source>Create a meeting</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/create-calendar/create-calendar.component.html</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="saveButtonTitle" datatype="html">
+        <source>Save</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/edit-calendar/edit-calendar.component.html</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Comment/component/create-comment/create-comment.component.html</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Comment/component/update-comment/update-comment.component.html</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="calendarWeekdayMon" datatype="html">
+        <source>Mon</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/grid-calendar/grid-calendar.component.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="calendarWeekdayTue" datatype="html">
+        <source>Tue</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/grid-calendar/grid-calendar.component.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="calendarWeekdayWed" datatype="html">
+        <source>Wed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/grid-calendar/grid-calendar.component.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="calendarWeekdayThu" datatype="html">
+        <source>Thu</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/grid-calendar/grid-calendar.component.ts</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="calendarWeekdayFri" datatype="html">
+        <source>Fri</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/grid-calendar/grid-calendar.component.ts</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="calendarWeekdaySat" datatype="html">
+        <source>Sat</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/grid-calendar/grid-calendar.component.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="calendarWeekdaySun" datatype="html">
+        <source>Sun</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/grid-calendar/grid-calendar.component.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="calendarDayTooltipViewMeeting" datatype="html">
+        <source>Click on a meeting to view</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/grid-calendar/grid-calendar.component.ts</context>
+          <context context-type="linenumber">140</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="scheduledMeetingsHeader" datatype="html">
+        <source>Scheduled meetings (<x id="INTERPOLATION" equiv-text="{{ meetings.length }}"/>)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/information-calendar/information-calendar.component.html</context>
+          <context context-type="linenumber">3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="noMeetingsOnSelectedDate" datatype="html">
+        <source> There are no meetings on the selected date </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/information-calendar/information-calendar.component.html</context>
+          <context context-type="linenumber">6,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="meetingParticipantsList" datatype="html">
+        <source> Participants: <x id="INTERPOLATION" equiv-text="{{ getParticipantNames(m.userIds, vm.users) }}"/> </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/information-calendar/information-calendar.component.html</context>
+          <context context-type="linenumber">33,35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="editButtonTitle" datatype="html">
+        <source>Edit</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/information-calendar/information-calendar.component.html</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="cancelButtonTitle" datatype="html">
+        <source>Cancel</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Calendar/component/information-calendar/information-calendar.component.html</context>
+          <context context-type="linenumber">63</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Comment/component/main-comment/main-comment.component.html</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentFieldMessageLabel" datatype="html">
+        <source>Comment</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Comment/component/create-comment/create-comment.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Comment/component/update-comment/update-comment.component.html</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentFieldMessagePlaceholder" datatype="html">
+        <source>Enter your comment...</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Comment/component/create-comment/create-comment.component.html</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Comment/component/update-comment/update-comment.component.html</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentFieldMessageError" datatype="html">
+        <source> Enter your comment text </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Comment/component/create-comment/create-comment.component.html</context>
+          <context context-type="linenumber">17,19</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Comment/component/update-comment/update-comment.component.html</context>
+          <context context-type="linenumber">16,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="updateButtonTitle" datatype="html">
+        <source>Update</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Comment/component/main-comment/main-comment.component.html</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="noCommentsYet" datatype="html">
+        <source>No comments yet.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Comment/component/main-comment/main-comment.component.html</context>
+          <context context-type="linenumber">60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="serverUnavailableTitle" datatype="html">
+        <source>Server unavailable</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/ErrorPage/error-page/error-page.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="serverUnavailableDescription" datatype="html">
+        <source> Failed to connect to the data server. Make sure that <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>json-server<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> is running. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/ErrorPage/error-page/error-page.component.html</context>
+          <context context-type="linenumber">6,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tryAgainButtonTitle" datatype="html">
+        <source>Try again</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/ErrorPage/error-page/error-page.component.html</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="addNewUserLabel" datatype="html">
+        <source>Add a new user:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Login/component/addition-login/addition-login.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enterYourNamePlaceholder" datatype="html">
+        <source>Enter your name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Login/component/addition-login/addition-login.component.html</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="createAndSignInButtonTitle" datatype="html">
+        <source>Create and sign in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Login/component/addition-login/addition-login.component.html</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="loginCardTitle" datatype="html">
+        <source>Log in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Login/component/main-login/main-login.component.html</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="loginDividerOr" datatype="html">
+        <source>or</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Login/component/main-login/main-login.component.html</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="selectUserLabel" datatype="html">
+        <source>Select a user:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Login/component/select-login/select-login.component.html</context>
+          <context context-type="linenumber">2</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="selectUserDefaultOption" datatype="html">
+        <source>-- Select from the list --</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Login/component/select-login/select-login.component.html</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="loginButtonTitle" datatype="html">
+        <source>Log in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Login/component/select-login/select-login.component.html</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="filterIdPlaceholder" datatype="html">
+        <source>ID</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Shared/component/filter-component/filter-component.component.html</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="filterSearchPlaceholder" datatype="html">
+        <source>Title, description, tags...</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Shared/component/filter-component/filter-component.component.html</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="filterAllStatusesOption" datatype="html">
+        <source>All statuses</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Shared/component/filter-component/filter-component.component.html</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="filterAllPrioritiesOption" datatype="html">
+        <source>All priorities</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Shared/component/filter-component/filter-component.component.html</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="filterExecutorPlaceholder" datatype="html">
+        <source>Executor...</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Shared/component/filter-component/filter-component.component.html</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="filterAuthorPlaceholder" datatype="html">
+        <source>Author...</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Shared/component/filter-component/filter-component.component.html</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resetFiltersButton" datatype="html">
+        <source>Reset</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Module/Shared/component/filter-component/filter-component.component.html</context>
+          <context context-type="linenumber">61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentCreatedSuccessToast" datatype="html">
+        <source>Comment successfully created</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Store/comment/effects.ts</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentDeletedSuccessToast" datatype="html">
+        <source>Comment successfully deleted</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Store/comment/effects.ts</context>
+          <context context-type="linenumber">76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentUpdatedSuccessToast" datatype="html">
+        <source>Comment successfully patched</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Store/comment/effects.ts</context>
+          <context context-type="linenumber">81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentGenericErrorToast" datatype="html">
+        <source>An error occurred while working with comments</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Store/comment/effects.ts</context>
+          <context context-type="linenumber">103</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="meetingCreatedSuccessToast" datatype="html">
+        <source>Meeting successfully created</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Store/meeting/effects.ts</context>
+          <context context-type="linenumber">82</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="meetingDeletedSuccessToast" datatype="html">
+        <source>Meeting successfully deleted</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Store/meeting/effects.ts</context>
+          <context context-type="linenumber">87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="meetingUpdatedSuccessToast" datatype="html">
+        <source>Meeting successfully updated</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Store/meeting/effects.ts</context>
+          <context context-type="linenumber">92</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="meetingGenericErrorToast" datatype="html">
+        <source>An error occurred while working with meeting</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Store/meeting/effects.ts</context>
+          <context context-type="linenumber">115</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskCreatedSuccessToast" datatype="html">
+        <source>Task successfully created</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Store/task/effects.ts</context>
+          <context context-type="linenumber">100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskDeletedSuccessToast" datatype="html">
+        <source>Task successfully deleted</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Store/task/effects.ts</context>
+          <context context-type="linenumber">105</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskUpdatedSuccessToast" datatype="html">
+        <source>Task successfully updated</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Store/task/effects.ts</context>
+          <context context-type="linenumber">110</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskPatchedSuccessToast" datatype="html">
+        <source>Task successfully patched</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Store/task/effects.ts</context>
+          <context context-type="linenumber">115</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taskGenericErrorToast" datatype="html">
+        <source>An error occurred while working with task</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Store/task/effects.ts</context>
+          <context context-type="linenumber">139</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="userGenericErrorToast" datatype="html">
+        <source>An error occurred while working with user</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/Store/user/effects.ts</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

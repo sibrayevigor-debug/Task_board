@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.card {
+  width: 100%;
+  padding: 28px;
+  background-color: #22202a;
+  border: 1px solid #2e2b38;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  color: #e5e5e8;
+  box-sizing: border-box;
+}
+
+.card-title {
+  margin: 0 0 20px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.card-title--center {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.card-body {
+  width: 100%;
+}

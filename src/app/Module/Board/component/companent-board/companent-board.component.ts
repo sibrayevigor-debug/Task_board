@@ -5,7 +5,7 @@ import {
   transferArrayItem
 } from '@angular/cdk/drag-drop';
 
-import { Task, Status } from '../../../../Models/task';
+import { Task, Status} from '../../../../Models/task';
 
 @Component({
   selector: 'app-companent-board',

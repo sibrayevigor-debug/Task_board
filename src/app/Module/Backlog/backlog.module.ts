@@ -15,6 +15,7 @@ import { EditBacklogComponent } from './component/edit-backlog/edit-backlog.comp
 import { UpdateStatusBacklogComponent } from './component/update-status-backlog/update-status-backlog.component'
 
 import {SharedModule} from '../Shared/shared.module';
+import {CommentModule} from '../Comment/Comment.module';
 
 const routes: Routes = [
   { path: '', component: MainBacklogComponent,
@@ -36,6 +37,7 @@ const routes: Routes = [
     CommonModule,
     ReactiveFormsModule,
     SharedModule,
+    CommentModule,
     RouterModule.forChild(routes),
     StoreModule.forFeature('tasks', tasksReducer),
     EffectsModule.forFeature([TasksEffects])

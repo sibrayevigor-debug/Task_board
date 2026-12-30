@@ -22,6 +22,8 @@ export class UpdateStatusBacklogComponent {
   //Определяет новый статус и уведомляет родительский компонент.
   onStatusChange(event: Event): void {
 
+    if (!this.task) return;
+
     // Получаем состояние флага из целевого HTML-элемента (чекбокса)
     const isChecked = (event.target as HTMLInputElement).checked;
 

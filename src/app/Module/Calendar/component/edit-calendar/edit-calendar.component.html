@@ -1,32 +1,70 @@
+<!-- Форма редактирования встречи: привязываем к meetingForm и вызываем onSubmit() при сохранении -->
 <form [formGroup]="meetingForm" (ngSubmit)="onSubmit()" class="task-form">
 
-    <!-- Название задачи -->
-    <div class="form-group">
-        <label for="name">name</label>
-        <input id="name" type="text" formControlName="name" placeholder="Enter a name" />
-    </div>
+  <!-- Название события -->
+  <div class="form-group">
+    <label for="name" i18n="@@taskFieldNameLabel">Name</label>
+    <input 
+      id="name" 
+      type="text" 
+      formControlName="name" 
+      placeholder="Enter a name" 
+      i18n-placeholder="@@taskFieldNamePlaceholder" />
+  </div>
 
-    <!-- Описание -->
-    <div class="form-group">
-        <label for="description">description</label>
-        <textarea id="description" formControlName="description" rows="3" placeholder="Meetings details"></textarea>
-    </div>
+  <!-- Описание события -->
+  <div class="form-group">
+    <label for="description" i18n="@@taskFieldDescriptionLabel">Description</label>
+    <textarea 
+      id="description" 
+      formControlName="description" 
+      rows="3" 
+      placeholder="Meetings details"
+      i18n-placeholder="@@meetingFieldDescriptionPlaceholder">
+    </textarea>
+  </div>
 
-    <!-- Дата события -->
-    <div class="form-group">
-        <label for="date">date</label>
-        <input id="date" type="date" formControlName="date" placeholder="Enter the date"/>
-    </div>
+  <!-- Дата события -->
+  <div class="form-group">
+    <label for="date" i18n="@@meetingFieldDateLabel">Date</label>
+    <input 
+      id="date" 
+      type="date" 
+      formControlName="date" 
+      placeholder="Enter the date"
+      i18n-placeholder="@@meetingFieldDatePlaceholder" />
+  </div>
 
-    <!-- Участники события -->
-    <div class="form-group">
-        <label for="nameUser">Event participants (hold down Ctrl to select multiple)</label>
-        <select id="nameUser"  formControlName="nameUser" [compareWith]="compareUsers" multiple>
-            <option *ngFor="let user of users" [ngValue]="user">
-                {{ user.name }}
-            </option>
-        </select>
-    </div>
+  <!-- Участники события (множественный выбор) -->
+  <div class="form-group">
+    <label for="nameUser" i18n="@@meetingFieldParticipantsLabel">
+      Event participants (hold down Ctrl to select multiple)
+    </label>
+    <select id="nameUser" formControlName="nameUser" [compareWith]="compareUsers" multiple>
+      <option *ngFor="let user of users" [ngValue]="user">
+        {{ user.name }}
+      </option>
+    </select>
+  </div>
 
-    <button type="submit" [disabled]="meetingForm.invalid">Save</button>
+  <!-- Блок действий: кнопка сохранения и кнопка удаления -->
+  <div class="form-actions full-width">
+    <!-- Кнопка сохранения изменений -->
+    <app-button-component
+      title="Save"
+      i18n-title="@@saveButtonTitle"
+      type="submit"
+      variant="edit"
+      [fullWidth]="false"
+      [disabled]="meetingForm.invalid">
+    </app-button-component>
+
+    <!-- Кнопка удаления события -->
+    <app-delet-component
+      *ngIf="meeting && meeting.id !== undefined"
+      [id]="meeting.id"
+      (delete)="onDeleteMeeting($event)">
+    </app-delet-component>
+  </div>
+
 </form>

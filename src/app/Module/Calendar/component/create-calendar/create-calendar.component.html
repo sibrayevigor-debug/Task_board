@@ -1,32 +1,58 @@
 <form [formGroup]="meetingForm" (ngSubmit)="onSubmit()" class="task-form">
 
-    <!-- Название задачи -->
-    <div class="form-group">
-        <label for="name">name</label>
-        <input id="name" type="text" formControlName="name" placeholder="Enter a name" />
-    </div>
+  <!-- Название события -->
+  <div class="form-group">
+    <label for="name" i18n="@@taskFieldNameLabel">Name</label>
+    <input 
+      id="name" 
+      type="text" 
+      formControlName="name" 
+      placeholder="Enter a name" 
+      i18n-placeholder="@@taskFieldNamePlaceholder" />
+  </div>
 
-    <!-- Описание -->
-    <div class="form-group">
-        <label for="description">description</label>
-        <textarea id="description" formControlName="description" rows="3" placeholder="Meetings details"></textarea>
-    </div>
+  <!-- Описание -->
+  <div class="form-group">
+    <label for="description" i18n="@@taskFieldDescriptionLabel">Description</label>
+    <textarea 
+      id="description" 
+      formControlName="description" 
+      rows="3" 
+      placeholder="Meetings details"
+      i18n-placeholder="@@meetingFieldDescriptionPlaceholder">
+    </textarea>
+  </div>
 
-    <!-- Дата события -->
-    <div class="form-group">
-        <label for="date">date</label>
-        <input id="date" type="date" formControlName="date" placeholder="Enter the date" />
-    </div>
+  <!-- Дата события -->
+  <div class="form-group">
+    <label for="date" i18n="@@meetingFieldDateLabel">Date</label>
+    <input 
+      id="date" 
+      type="date" 
+      formControlName="date" 
+      placeholder="Enter the date"
+      i18n-placeholder="@@meetingFieldDatePlaceholder" />
+  </div>
 
-    <!-- Участники события -->
-    <div class="form-group">
-        <label for="nameUser">Event participants (hold down Ctrl to select multiple)</label>
-        <select id="nameUser"  formControlName="nameUser"  [compareWith]="compareUsers" multiple>
-            <option *ngFor="let user of users" [ngValue]="user">
-                {{ user.name }}
-            </option>
-        </select>
-    </div>
+  <!-- Участники события -->
+  <div class="form-group">
+    <label for="nameUser" i18n="@@meetingFieldParticipantsLabel">
+      Event participants (hold down Ctrl to select multiple)
+    </label>
+    <select id="nameUser" formControlName="nameUser" [compareWith]="compareUsers" multiple>
+      <option *ngFor="let user of users" [ngValue]="user">
+        {{ user.name }}
+      </option>
+    </select>
+  </div>
 
-    <button type="submit" [disabled]="meetingForm.invalid">Create an event</button>
+  <!-- Кнопка создания события -->
+  <app-button-component
+    title="Create a meeting"
+    i18n-title="@@createMeetingButtonTitle"
+    type="submit"
+    variant="primary"
+    [disabled]="meetingForm.invalid">
+  </app-button-component>
+
 </form>

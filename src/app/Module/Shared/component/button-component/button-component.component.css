@@ -1,0 +1,104 @@
+/* Сам тег <app-button> ведёт себя как строчно-блочный элемент */
+:host {
+  display: inline-block;
+}
+
+/* Базовый стиль кнопки */
+.btn {
+  padding: 10px 18px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e5e5e8;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+  box-sizing: border-box;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+/* Небольшой эффект нажатия */
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Основная кнопка (Log in, Create task) */
+.btn--primary {
+  background-color: #5346b9;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: #6557d4;
+}
+
+/* Второстепенная кнопка (Create and sign in, Reset) */
+.btn--secondary {
+  background-color: #2d293b;
+  border-color: #484261;
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background-color: #5346b9;
+  border-color: #5346b9;
+  color: #ffffff;
+}
+
+/* Кнопка удаления (Delete) */
+.btn--delete {
+  background-color: #3d242c;
+  border-color: #6e3646;
+  color: #f2b8c6;
+}
+
+.btn--delete:hover:not(:disabled) {
+  background-color: #a8324c;
+  border-color: #a8324c;
+  color: #ffffff;
+}
+
+/* Кнопка изменения */
+.btn--edit {
+  background-color: #243d26;
+  border-color: #366e42;
+  color: #b8f2c2;
+}
+
+.btn--edit:hover:not(:disabled) {
+  background-color: #40a832;
+  border-color: #32a84c;
+  color: #ffffff;
+}
+
+/* Общее заблокированное состояние */
+.btn:disabled {
+  background-color: #282533;
+  border-color: transparent;
+  color: #66617a;
+  cursor: not-allowed;
+}
+
+/* Навигационная кнопка в боковом меню */
+.btn--nav {
+  padding: 10px 16px 10px 24px;
+  font-weight: 500;
+  text-align: left;
+  color: #e5e5e8;
+  background-color: transparent;
+  border: none;
+  border-radius: 0 20px 20px 0;
+}
+
+.btn--nav:hover:not(:disabled) {
+  background-color: #7d789e;
+}
+
+.btn--nav.active {
+  background-color: #5346b9;
+  color: #e5e5e8;
+  font-weight: 600;
+  cursor: default;
+}

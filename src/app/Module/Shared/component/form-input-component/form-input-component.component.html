@@ -1,0 +1,12 @@
+<div class="input-wrapper">
+  <label *ngIf="label" [for]="inputId" class="input-label">
+    {{ label }}
+  </label>
+
+  <input
+    [id]="inputId"
+    [type]="type"
+    [formControl]="control"
+    [placeholder]="placeholder"
+    class="input-field" />
+</div>

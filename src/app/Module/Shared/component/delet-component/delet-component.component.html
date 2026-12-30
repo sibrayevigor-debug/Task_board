@@ -1,3 +1,8 @@
-<button type="button" (click)="onDelete()" [disabled]="id === undefined || id === null">
-  Delete 
-</button>
+<app-button-component
+  title="Delete"
+  type="button"
+  variant="delete"
+  [fullWidth]="false"
+  [disabled]="id === undefined || id === null"
+  (click)="onDelete()">
+</app-button-component>

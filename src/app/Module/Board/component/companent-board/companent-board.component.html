@@ -1,34 +1,38 @@
 <div class="board-container" cdkDropListGroup>
+
   <!-- Колонка: В работе -->
   <div class="board-column" 
-  *ngIf="inProgressTask"
-  cdkDropList
-  [cdkDropListData]="inProgressTask"
-  (cdkDropListDropped)="onDrop($event, status.InProgress)">
+    *ngIf="inProgressTask"
+    cdkDropList
+    [cdkDropListData]="inProgressTask"
+    (cdkDropListDropped)="onDrop($event, status.InProgress)">
     <div class="header">{{ status.InProgress }} ({{ inProgressTask.length }})</div>
+
     <!-- Перетаскиваемая карточка задачи -->
     <div class="board-card warning" 
-    *ngFor="let item of inProgressTask"
-    cdkDrag
-    [cdkDragData]="item">
+      *ngFor="let item of inProgressTask"
+      cdkDrag
+      [cdkDragData]="item">
       {{ item.name }}
     </div>
   </div>
 
   <!-- Колонка: Завершено -->
   <div class="board-column" 
-  *ngIf="completedTask"
-  cdkDropList
-  [cdkDropListData]="completedTask"
-  (cdkDropListDropped)="onDrop($event, status.Completed)">
+    *ngIf="completedTask"
+    cdkDropList
+    [cdkDropListData]="completedTask"
+    (cdkDropListDropped)="onDrop($event, status.Completed)">
     <div class="header">{{ status.Completed }} ({{ completedTask.length }})</div>
+
     <!-- Перетаскиваемая карточка задачи -->
     <div class="board-card success" 
-    *ngFor="let item of completedTask"
-    cdkDrag
-    [cdkDragData]="item">
+      *ngFor="let item of completedTask"
+      cdkDrag
+      [cdkDragData]="item">
       {{ item.name }}
     </div>
   </div>
+
 </div>
 
