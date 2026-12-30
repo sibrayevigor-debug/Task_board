@@ -14,19 +14,6 @@ export enum Prior {
   Low = 'LOW',
 }
 
-// Словари локализованных подписей для интерфейса
-export const STATUS_LABELS: Record<Status, string> = {
-  [Status.InProgress]: $localize`:@@statusInProgress:In Progress`,
-  [Status.Completed]: $localize`:@@statusCompleted:Completed`,
-};
-
-export const PRIOR_LABELS: Record<Prior, string> = {
-  [Prior.Critical]: $localize`:@@priorCritical:Critical`,
-  [Prior.High]: $localize`:@@priorHigh:High`,
-  [Prior.Medium]: $localize`:@@priorMedium:Medium`,
-  [Prior.Low]: $localize`:@@priorLow:Low`,
-};
-
 export interface Task {
   id: number | string;
   name: string;

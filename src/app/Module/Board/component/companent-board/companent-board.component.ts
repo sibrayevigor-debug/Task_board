@@ -5,7 +5,7 @@ import {
   transferArrayItem
 } from '@angular/cdk/drag-drop';
 
-import { Task, Status, STATUS_LABELS } from '../../../../Models/task';
+import { Task, Status} from '../../../../Models/task';
 
 @Component({
   selector: 'app-companent-board',
@@ -16,7 +16,6 @@ export class CompanentBoard  {
 
   // Перечисление статусов для использования в шаблоне
   readonly status = Status;
-  readonly statusLabels = STATUS_LABELS;
 
   // Входящий массив задач со статусом «В работе» от родительского компонента
   @Input() inProgressTask: Task[] | null = [];

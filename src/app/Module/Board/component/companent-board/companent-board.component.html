@@ -6,7 +6,7 @@
     cdkDropList
     [cdkDropListData]="inProgressTask"
     (cdkDropListDropped)="onDrop($event, status.InProgress)">
-    <div class="header">{{ statusLabels[status.InProgress] }} ({{ inProgressTask.length }})</div>
+    <div class="header">{{ status.InProgress }} ({{ inProgressTask.length }})</div>
 
     <!-- Перетаскиваемая карточка задачи -->
     <div class="board-card warning" 
@@ -23,7 +23,7 @@
     cdkDropList
     [cdkDropListData]="completedTask"
     (cdkDropListDropped)="onDrop($event, status.Completed)">
-    <div class="header">{{ statusLabels[status.Completed] }} ({{ completedTask.length }})</div>
+    <div class="header">{{ status.Completed }} ({{ completedTask.length }})</div>
 
     <!-- Перетаскиваемая карточка задачи -->
     <div class="board-card success" 

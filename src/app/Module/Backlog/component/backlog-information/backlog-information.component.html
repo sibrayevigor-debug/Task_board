@@ -41,7 +41,7 @@
           <!-- Сетка характеристик задачи -->
           <div class="details-grid">
             <div class="detail-item">
-              <span class="detail-label" i18n="@@taskDetailsPriorityLabel">Priority</span>
+              <span class="detail-label" i18n="@@taskFieldPriorityLabel">Priority</span>
               <span class="detail-value">{{ task.prior }}</span>
             </div>
 
@@ -51,12 +51,12 @@
             </div>
 
             <div class="detail-item">
-              <span class="detail-label" i18n="@@taskDetailsSprintLabel">Sprint</span>
+              <span class="detail-label" i18n="@@taskFieldSprintLabel">Sprint</span>
               <span class="detail-value">#{{ task.sprint }}</span>
             </div>
 
             <div class="detail-item">
-              <span class="detail-label" i18n="@@taskDetailsAssigneeLabel">Assignee</span>
+              <span class="detail-label" i18n="@@taskFieldAssigneeLabel">Assignee</span>
               <span class="detail-value">
                 <ng-container *ngIf="task.assignee?.name; else unassignedTpl">
                   {{ task.assignee?.name }}
@@ -68,19 +68,19 @@
             </div>
 
             <div class="detail-item">
-              <span class="detail-label" i18n="@@taskDetailsReporterLabel">Reporter</span>
+              <span class="detail-label" i18n="@@taskFieldReporterLabel">Reporter</span>
               <span class="detail-value">
                 <ng-container *ngIf="task.reporter?.name; else unknownReporterTpl">
                   {{ task.reporter?.name }}
                 </ng-container>
                 <ng-template #unknownReporterTpl>
-                  <ng-container i18n="@@taskDetailsUnknownReporter">Unknown</ng-container>
+                  <ng-container i18n="@@taskFieldReporterUnknown">Unknown</ng-container>
                 </ng-template>
               </span>
             </div>
 
             <div class="detail-item">
-              <span class="detail-label" i18n="@@taskDetailsLabelsLabel">Labels</span>
+              <span class="detail-label" i18n="@@taskFieldLabelsLabel">Labels</span>
               <span class="detail-value">{{ task.labels || '—' }}</span>
             </div>
           </div>

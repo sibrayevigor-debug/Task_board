@@ -16,14 +16,14 @@
 
   <!-- Сетка характеристик 3×2 -->
   <div class="details-grid">
-    <p><strong i18n="@@taskDetailsPriorityColonLabel">Priority:</strong> {{ task.prior }}</p>
+    <p><strong><ng-container i18n="@@taskFieldPriorityLabel">Priority</ng-container>:</strong> {{ task.prior }}</p>
     <p>
-      <strong i18n="@@taskDetailsEstimateColonLabel">Estimate:</strong> 
+      <strong><ng-container i18n="@@taskDetailsEstimateLabel">Estimate</ng-container>:</strong> 
       <ng-container i18n="@@taskDetailsEstimateValue">{{ task.estimate }} h</ng-container>
     </p>
-    <p><strong i18n="@@taskDetailsSprintColonLabel">Sprint:</strong> #{{ task.sprint }}</p>
+    <p><strong><ng-container i18n="@@taskFieldSprintLabel">Sprint</ng-container>:</strong> #{{ task.sprint }}</p>
     <p>
-      <strong i18n="@@taskDetailsAssigneeColonLabel">Assignee:</strong> 
+      <strong><ng-container i18n="@@taskFieldAssigneeLabel">Assignee</ng-container>:</strong> 
       <ng-container *ngIf="task.assignee?.name; else unassignedTpl">
         {{ task.assignee?.name }}
       </ng-container>
@@ -32,14 +32,14 @@
       </ng-template>
     </p>
     <p>
-      <strong i18n="@@taskDetailsReporterColonLabel">Reporter:</strong> 
+      <strong><ng-container i18n="@@taskFieldReporterLabel">Reporter</ng-container>:</strong> 
       <ng-container *ngIf="task.reporter?.name; else unknownReporterTpl">
         {{ task.reporter?.name }}
       </ng-container>
       <ng-template #unknownReporterTpl>
-        <ng-container i18n="@@taskDetailsUnknownReporter">Unknown</ng-container>
+        <ng-container i18n="@@taskFieldReporterUnknown">Unknown</ng-container>
       </ng-template>
     </p>
-    <p><strong i18n="@@taskDetailsLabelsColonLabel">Labels:</strong> {{ task.labels || '—' }}</p>
+    <p><strong><ng-container i18n="@@taskFieldLabelsLabel">Labels</ng-container>:</strong> {{ task.labels || '—' }}</p>
   </div>
 </div>
