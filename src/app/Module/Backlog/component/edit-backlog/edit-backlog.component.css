@@ -141,6 +141,9 @@
 }
 
 .form-actions {
-  margin-top: auto; /* кнопка Save changes у нижней границы, как на скриншоте */
+  display: flex;
+  align-items: center;
+  gap: 12px; 
+  margin-top: auto;
   padding-top: 8px;
 }

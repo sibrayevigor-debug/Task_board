@@ -28,5 +28,11 @@
         </select>
     </div>
 
-    <button type="submit" [disabled]="meetingForm.invalid">Create an event</button>
+    <!-- Кнопка создания события-->
+    <app-button-component
+      title="Create an meeting"
+      type="submit"
+      variant="primary"
+      [disabled]="meetingForm.invalid">
+    </app-button-component>
 </form>

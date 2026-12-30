@@ -75,14 +75,25 @@
     <input id="labels" type="text" formControlName="labels" placeholder="Например: frontend, bug" />
   </div>
 
-  <!-- Кнопка сохранения -->
+  
   <div class="form-actions full-width">
+
+    <!-- Кнопка сохранения -->
     <app-button-component
       title="Save changes"
       type="submit"
-      variant="primary"
+      variant="edit"
+      [fullWidth]="false"
       [disabled]="taskForm.invalid">
     </app-button-component>
+
+    <!-- Кнопка удаления -->
+    <app-delet-component
+      *ngIf="task"
+      [id]="task.id"
+      (delete)="onDeleteTask($event)">
+    </app-delet-component>
+      
   </div>
 
 </form>

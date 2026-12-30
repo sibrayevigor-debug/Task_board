@@ -10,8 +10,23 @@
     </div>
   </div>
 
-  <!-- Кнопка отправки -->
-  <button type="submit" class="btn-save" [disabled]="commentForm.invalid">
-    Save
-  </button>
+  <div class="form-actions full-width">
+
+    <!-- Кнопка сохранения -->
+    <app-button-component
+      title="Save"
+      type="submit"
+      variant="edit"
+      [fullWidth]="false"
+      [disabled]="commentForm.invalid">
+    </app-button-component>
+
+    <!-- Кнопка удаления -->
+    <app-delet-component
+    *ngIf="comment"
+    [id]="comment.id"
+    (delete)="onDeleteComment($event)">
+    </app-delet-component>
+</div>
+
 </form>

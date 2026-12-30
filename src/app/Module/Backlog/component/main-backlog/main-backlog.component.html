@@ -1,6 +1,7 @@
 <app-filter-component></app-filter-component>
 
 <div class="backlog-layout">
+
   <!-- Левая колонка: список задач сверху + форма создания строго под ним -->
   <div class="left-column">
     <ng-container *ngIf="!(isLoading$ | async); else spinnerTpl">
@@ -20,6 +21,7 @@
       </ul>
     </ng-container>
 
+    <!-- Шаблон индикатора загрузки-->
     <ng-template #spinnerTpl>
       <app-loading-spiner-component></app-loading-spiner-component>
     </ng-template>

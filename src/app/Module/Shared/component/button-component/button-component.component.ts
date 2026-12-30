@@ -8,7 +8,7 @@ import { Component , Input} from '@angular/core';
 export class ButtonComponent{
   @Input() title = '';
   @Input() type: 'button' | 'submit' | 'reset' = 'button';
-  @Input() variant: 'primary' | 'secondary' | 'delete' | 'nav' = 'primary';
+  @Input() variant: 'primary' | 'secondary' | 'delete' | 'nav' | 'edit' = 'primary';
   @Input() disabled = false;
   @Input() fullWidth = true;
   @Input() link?: string;

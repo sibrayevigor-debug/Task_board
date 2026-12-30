@@ -137,3 +137,11 @@
   border-color: transparent;
   cursor: not-allowed;
 }
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px; 
+  margin-top: auto;
+  padding-top: 8px;
+}

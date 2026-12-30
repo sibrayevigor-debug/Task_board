@@ -58,3 +58,11 @@
   border-color: #5346b9;
   box-shadow: 0 0 0 2px rgba(83, 70, 185, 0.25);
 }
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px; 
+  margin-top: auto;
+  padding-top: 8px;
+}

@@ -77,7 +77,7 @@ export class MainCommentComponent {
   }
 
   // Удаляет коментарий по id 
-  onDeleteTask(id: string | number): void {
+  onDeleteComment(id: string | number): void {
     this.store.dispatch(deletComment({ id }));
   }
 

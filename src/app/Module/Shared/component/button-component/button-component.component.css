@@ -60,6 +60,19 @@
   color: #ffffff;
 }
 
+/* Кнопка изменения */
+.btn--edit {
+  background-color: #243d26;
+  border-color: #366e42;
+  color: #b8f2c2;
+}
+
+.btn--edit:hover:not(:disabled) {
+  background-color: #40a832;
+  border-color: #32a84c;
+  color: #ffffff;
+}
+
 /* Общее заблокированное состояние */
 .btn:disabled {
   background-color: #282533;
