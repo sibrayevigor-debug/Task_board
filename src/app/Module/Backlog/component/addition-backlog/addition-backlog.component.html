@@ -1,27 +1,41 @@
-<app-card-component title="Create a new task">
+<app-card-component title="Create a new task" i18n-title="@@createNewTaskCardTitle">
   <!-- Привязываем форму к объекту taskForm и вешаем обработчик отправки (ngSubmit) -->
   <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form">
 
     <!-- Название задачи (на всю ширину) -->
     <div class="form-group full-width">
-      <label for="name">Name</label>
-      <input id="name" type="text" formControlName="name" placeholder="Enter a name" />
+      <label for="name" i18n="@@taskFieldNameLabel">Name</label>
+      <input 
+        id="name" 
+        type="text" 
+        formControlName="name" 
+        placeholder="Enter a name" 
+        i18n-placeholder="@@taskFieldNamePlaceholder" />
       
       <!-- Сообщение об ошибке, если поле тронули и оно невалидно -->
-      <small class="error" *ngIf="taskForm.controls.name.touched && taskForm.controls.name.invalid">
+      <small 
+        class="error" 
+        *ngIf="taskForm.controls.name.touched && taskForm.controls.name.invalid"
+        i18n="@@taskFieldNameError">
         Required field (minimum 3 characters)
       </small>
     </div>
 
     <!-- Описание (на всю ширину) -->
     <div class="form-group full-width">
-      <label for="description">Description</label>
-      <textarea id="description" formControlName="description" rows="3" placeholder="Task details"></textarea>
+      <label for="description" i18n="@@taskFieldDescriptionLabel">Description</label>
+      <textarea 
+        id="description" 
+        formControlName="description" 
+        rows="3" 
+        placeholder="Task details"
+        i18n-placeholder="@@taskFieldDescriptionPlaceholder">
+      </textarea>
     </div>
 
     <!-- Приоритет (Enum Prior) -->
     <div class="form-group">
-      <label for="prior">Priority</label>
+      <label for="prior" i18n="@@taskFieldPriorityLabel">Priority</label>
       <select id="prior" formControlName="prior">
         <option *ngFor="let pr of priors" [value]="pr">{{ pr }}</option>
       </select>
@@ -29,21 +43,21 @@
 
     <!-- Оценка (Estimate) -->
     <div class="form-group">
-      <label for="estimate">Estimate (h)</label>
+      <label for="estimate" i18n="@@taskFieldEstimateLabel">Estimate (h)</label>
       <input id="estimate" type="number" formControlName="estimate" min="0" />
     </div>
 
     <!-- Спринт -->
     <div class="form-group">
-      <label for="sprint">Sprint</label>
+      <label for="sprint" i18n="@@taskFieldSprintLabel">Sprint</label>
       <input id="sprint" type="number" formControlName="sprint" min="1" />
     </div>
 
     <!-- Исполнитель (Объект User, необязательное поле) -->
     <div class="form-group">
-      <label for="assignee">Assignee</label>
+      <label for="assignee" i18n="@@taskFieldAssigneeLabel">Assignee</label>
       <select id="assignee" formControlName="assignee">
-        <option [ngValue]="null">Not assigned</option>
+        <option [ngValue]="null" i18n="@@taskFieldAssigneeNotAssigned">Not assigned</option>
         <option *ngFor="let user of users" [ngValue]="user">
           {{ user.name }}
         </option>
@@ -52,20 +66,29 @@
 
     <!-- Автор задачи (только для чтения) -->
     <div class="form-group">
-      <label>Reporter</label>
-      <span class="reporter-name">{{ currentUser?.name || 'Unknown' }}</span>
+      <label i18n="@@taskFieldReporterLabel">Reporter</label>
+      <span class="reporter-name">
+        {{ currentUser?.name || '' }}
+        <ng-container *ngIf="!currentUser?.name" i18n="@@taskFieldReporterUnknown">Unknown</ng-container>
+      </span>
     </div>
 
     <!-- Метки (Labels) -->
     <div class="form-group">
-      <label for="labels">Labels</label>
-      <input id="labels" type="text" formControlName="labels" placeholder="For example: frontend, bug" />
+      <label for="labels" i18n="@@taskFieldLabelsLabel">Labels</label>
+      <input 
+        id="labels" 
+        type="text" 
+        formControlName="labels" 
+        placeholder="For example: frontend, bug"
+        i18n-placeholder="@@taskFieldLabelsPlaceholder" />
     </div>
 
     <!-- Кнопка отправки на всю ширину внизу формы -->
     <div class="form-actions full-width">
       <app-button-component
         title="Create a task"
+        i18n-title="@@createTaskButtonTitle"
         type="submit"
         variant="primary"
         [disabled]="taskForm.invalid">

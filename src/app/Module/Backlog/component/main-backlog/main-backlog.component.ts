@@ -24,6 +24,9 @@ export class MainBacklogComponent implements OnInit {
     private activatedRoute: ActivatedRoute // Внедряем ActivatedRoute
   ) {}
 
+  readonly activeTaskTooltip = $localize`:@@backlogActiveTaskTooltip:Dblclick on an element to edit it if you are the reporter or assignee executing the task`;
+  readonly inactiveTaskTooltip = $localize`:@@backlogInactiveTaskTooltip:Click on an item to view`;
+
   // Поток отфильтрованных задач для отображения в списке Backlog
   tasks$: Observable<Task[]> = this.store.select(selectFilteredTasks);
 

@@ -3,25 +3,43 @@
 
   <!-- Название события -->
   <div class="form-group">
-    <label for="name">Name</label>
-    <input id="name" type="text" formControlName="name" placeholder="Enter a name" />
+    <label for="name" i18n="@@taskFieldNameLabel">Name</label>
+    <input 
+      id="name" 
+      type="text" 
+      formControlName="name" 
+      placeholder="Enter a name" 
+      i18n-placeholder="@@taskFieldNamePlaceholder" />
   </div>
 
   <!-- Описание события -->
   <div class="form-group">
-    <label for="description">Description</label>
-    <textarea id="description" formControlName="description" rows="3" placeholder="Meetings details"></textarea>
+    <label for="description" i18n="@@taskFieldDescriptionLabel">Description</label>
+    <textarea 
+      id="description" 
+      formControlName="description" 
+      rows="3" 
+      placeholder="Meetings details"
+      i18n-placeholder="@@meetingFieldDescriptionPlaceholder">
+    </textarea>
   </div>
 
   <!-- Дата события -->
   <div class="form-group">
-    <label for="date">Date</label>
-    <input id="date" type="date" formControlName="date" placeholder="Enter the date" />
+    <label for="date" i18n="@@meetingFieldDateLabel">Date</label>
+    <input 
+      id="date" 
+      type="date" 
+      formControlName="date" 
+      placeholder="Enter the date"
+      i18n-placeholder="@@meetingFieldDatePlaceholder" />
   </div>
 
   <!-- Участники события (множественный выбор) -->
   <div class="form-group">
-    <label for="nameUser">Event participants (hold down Ctrl to select multiple)</label>
+    <label for="nameUser" i18n="@@meetingFieldParticipantsLabel">
+      Event participants (hold down Ctrl to select multiple)
+    </label>
     <select id="nameUser" formControlName="nameUser" [compareWith]="compareUsers" multiple>
       <option *ngFor="let user of users" [ngValue]="user">
         {{ user.name }}
@@ -34,6 +52,7 @@
     <!-- Кнопка сохранения изменений -->
     <app-button-component
       title="Save"
+      i18n-title="@@saveButtonTitle"
       type="submit"
       variant="edit"
       [fullWidth]="false"
@@ -42,7 +61,7 @@
 
     <!-- Кнопка удаления события -->
     <app-delet-component
-      *ngIf="meeting"
+      *ngIf="meeting?.id !== undefined"
       [id]="meeting.id"
       (delete)="onDeleteMeeting($event)">
     </app-delet-component>

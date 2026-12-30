@@ -1,23 +1,37 @@
-<h3 class="edit-title">Edit task</h3>
+<h3 class="edit-title" i18n="@@editTaskTitle">Edit task</h3>
 
 <!-- Привязываем форму к объекту taskForm и вешаем обработчик отправки (ngSubmit) -->
 <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form">
 
   <!-- Название задачи -->
   <div class="form-group full-width">
-    <label for="name">Name</label>
-    <input id="name" type="text" formControlName="name" placeholder="Введите название" />
+    <label for="name" i18n="@@taskFieldNameLabel">Name</label>
+    <input 
+      id="name" 
+      type="text" 
+      formControlName="name" 
+      placeholder="Enter a name" 
+      i18n-placeholder="@@taskFieldNamePlaceholder" />
     
     <!-- Сообщение об ошибке, если поле тронули и оно невалидно -->
-    <small class="error" *ngIf="taskForm.controls.name.touched && taskForm.controls.name.invalid">
+    <small 
+      class="error" 
+      *ngIf="taskForm.controls.name.touched && taskForm.controls.name.invalid"
+      i18n="@@taskFieldNameError">
       Required field (minimum 3 characters)
     </small>
   </div>
 
   <!-- Описание -->
   <div class="form-group full-width">
-    <label for="description">Description</label>
-    <textarea id="description" formControlName="description" rows="3" placeholder="Подробности задачи"></textarea>
+    <label for="description" i18n="@@taskFieldDescriptionLabel">Description</label>
+    <textarea 
+      id="description" 
+      formControlName="description" 
+      rows="3" 
+      placeholder="Task details"
+      i18n-placeholder="@@taskFieldDescriptionPlaceholder">
+    </textarea>
   </div>
 
   <!-- Статус (Enum Status) в виде аккуратной кликабельной плашки -->
@@ -28,13 +42,13 @@
         id="status"
         [checked]="taskForm.controls.status.value === Status.Completed"
         (change)="onStatusChange($event)" />
-      <span>Completed</span>
+      <span i18n="@@taskStatusCompletedLabel">Completed</span>
     </label>
   </div>
 
   <!-- Приоритет (Enum Prior) -->
   <div class="form-group">
-    <label for="prior">Priority</label>
+    <label for="prior" i18n="@@taskFieldPriorityLabel">Priority</label>
     <select id="prior" formControlName="prior">
       <option *ngFor="let pr of priors" [value]="pr">{{ pr }}</option>
     </select>
@@ -42,21 +56,21 @@
 
   <!-- Оценка (Estimate) -->
   <div class="form-group">
-    <label for="estimate">Estimate (h)</label>
+    <label for="estimate" i18n="@@taskFieldEstimateLabel">Estimate (h)</label>
     <input id="estimate" type="number" formControlName="estimate" min="0" />
   </div>
 
   <!-- Спринт -->
   <div class="form-group">
-    <label for="sprint">Sprint</label>
+    <label for="sprint" i18n="@@taskFieldSprintLabel">Sprint</label>
     <input id="sprint" type="number" formControlName="sprint" min="1" />
   </div>
 
   <!-- Исполнитель -->
   <div class="form-group">
-    <label for="assignee">Assignee</label>
+    <label for="assignee" i18n="@@taskFieldAssigneeLabel">Assignee</label>
     <select id="assignee" formControlName="assignee" [compareWith]="compareUsers">
-      <option [ngValue]="null">Not assigned</option>
+      <option [ngValue]="null" i18n="@@taskFieldAssigneeNotAssigned">Not assigned</option>
       <option *ngFor="let user of users" [ngValue]="user">
         {{ user.name }}
       </option>
@@ -65,22 +79,34 @@
 
   <!-- Автор задачи -->
   <div class="form-group">
-    <label>Reporter</label>
-    <span class="reporter-name">{{ task?.reporter?.name || 'Unknown' }}</span>
+    <label i18n="@@taskFieldReporterLabel">Reporter</label>
+    <span class="reporter-name">
+      <ng-container *ngIf="task?.reporter?.name; else unknownReporterTpl">
+        {{ task?.reporter?.name }}
+      </ng-container>
+      <ng-template #unknownReporterTpl>
+        <ng-container i18n="@@taskFieldReporterUnknown">Unknown</ng-container>
+      </ng-template>
+    </span>
   </div>
 
   <!-- Метки (Labels) -->
   <div class="form-group">
-    <label for="labels">Labels</label>
-    <input id="labels" type="text" formControlName="labels" placeholder="Например: frontend, bug" />
+    <label for="labels" i18n="@@taskFieldLabelsLabel">Labels</label>
+    <input 
+      id="labels" 
+      type="text" 
+      formControlName="labels" 
+      placeholder="For example: frontend, bug"
+      i18n-placeholder="@@taskFieldLabelsPlaceholder" />
   </div>
 
-  
   <div class="form-actions full-width">
 
     <!-- Кнопка сохранения -->
     <app-button-component
       title="Save changes"
+      i18n-title="@@saveChangesButtonTitle"
       type="submit"
       variant="edit"
       [fullWidth]="false"

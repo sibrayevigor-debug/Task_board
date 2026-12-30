@@ -1,9 +1,9 @@
 <form (ngSubmit)="onSubmit()" class="form-group">
-  <label for="user-select">Select a user:</label>
+  <label for="user-select" i18n="@@selectUserLabel">Select a user:</label>
   
   <!-- Выпадающий список пользователей, привязанный к реактивному контролу selectedUserControl -->
   <select id="user-select" [formControl]="selectedUserControl">
-    <option [ngValue]="null" disabled>-- Select from the list --</option>
+    <option [ngValue]="null" disabled i18n="@@selectUserDefaultOption">-- Select from the list --</option>
     <option *ngFor="let user of users" [ngValue]="user">
       {{ user.name }}
     </option>
@@ -12,6 +12,7 @@
   <!-- Кнопка входа на базе общего компонента -->
   <app-button-component
     title="Log in"
+    i18n-title="@@loginButtonTitle"
     type="submit"
     variant="primary"
     [disabled]="selectedUserControl.invalid || !!isLoading">

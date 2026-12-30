@@ -2,7 +2,7 @@
   <ul class="comment-list" *ngIf="comments$ | async as comments; else emptyTpl">
     <li class="comment-item" *ngFor="let comment of comments">
 
-      <!-- Шапка комментария с именем автора-->
+      <!-- Шапка комментария с именем автора -->
       <div class="comment-header">
         <strong class="comment-author">{{ getName(comment.userId, users$ | async) }}</strong>
       </div>
@@ -18,6 +18,7 @@
             <!-- Кнопка перехода в режим редактирования -->
             <app-button-component
               title="Update"
+              i18n-title="@@updateButtonTitle"
               type="button"
               variant="secondary"
               [fullWidth]="false"
@@ -40,22 +41,23 @@
 
         <!-- Кнопка отмены редактирования и возврата в обычный режим просмотра -->
         <div class="comment-actions">
-            <app-button-component
-              title="Cancel"
-              type="button"
-              variant="secondary"
-              [fullWidth]="false"
-              (click)="cancelUpdate()">
-            </app-button-component>
+          <app-button-component
+            title="Cancel"
+            i18n-title="@@cancelButtonTitle"
+            type="button"
+            variant="secondary"
+            [fullWidth]="false"
+            (click)="cancelUpdate()">
+          </app-button-component>
         </div>
 
       </ng-template>
     </li>
   </ul>
 
-   <!-- Шаблон-заглушка на случай, если у задачи пока нет ни одного комментария -->
+  <!-- Шаблон-заглушка на случай, если у задачи пока нет ни одного комментария -->
   <ng-template #emptyTpl>
-    <p class="comment-empty">No comments yet.</p>
+    <p class="comment-empty" i18n="@@noCommentsYet">No comments yet.</p>
   </ng-template>
 </ng-container>
 

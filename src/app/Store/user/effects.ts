@@ -44,18 +44,22 @@ export class UsersEffects {
   );
 
 // --- УВЕДОМЛЕНИЯ (TOASTS) ОБ ОШИБКАХ ---
-  taskFailureToast$ = createEffect(() =>
-      this.actions$.pipe(ofType(
+taskFailureToast$ = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType(
         UserActions.createUsersFailure,
         UserActions.loadUsersFailure
-        ),
+      ),
       tap(({ error }) => {
-        const massage = error?.message || 'An error occurred while working with user';
-        this.toastService.showToast(massage);
-      }
-      )),
-      {dispatch: false}
-    );
+        const message =
+          error?.message ||
+          $localize`:@@userGenericErrorToast:An error occurred while working with user`;
+        this.toastService.showToast(message);
+      })
+    ),
+  { dispatch: false }
+);
 
 
   constructor(

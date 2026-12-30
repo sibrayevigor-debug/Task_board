@@ -33,38 +33,54 @@
             {{ task.description }}
           </p>
           <ng-template #noDescTpl>
-            <p class="task-description empty">No description provided.</p>
+            <p class="task-description empty" i18n="@@taskDetailsNoDescription">
+              No description provided.
+            </p>
           </ng-template>
 
           <!-- Сетка характеристик задачи -->
           <div class="details-grid">
             <div class="detail-item">
-              <span class="detail-label">Priority</span>
+              <span class="detail-label" i18n="@@taskDetailsPriorityLabel">Priority</span>
               <span class="detail-value">{{ task.prior }}</span>
             </div>
 
             <div class="detail-item">
-              <span class="detail-label">Estimate</span>
-              <span class="detail-value">{{ task.estimate }} h</span>
+              <span class="detail-label" i18n="@@taskDetailsEstimateLabel">Estimate</span>
+              <span class="detail-value" i18n="@@taskDetailsEstimateValue">{{ task.estimate }} h</span>
             </div>
 
             <div class="detail-item">
-              <span class="detail-label">Sprint</span>
+              <span class="detail-label" i18n="@@taskDetailsSprintLabel">Sprint</span>
               <span class="detail-value">#{{ task.sprint }}</span>
             </div>
 
             <div class="detail-item">
-              <span class="detail-label">Assignee</span>
-              <span class="detail-value">{{ task.assignee?.name || 'Unassigned' }}</span>
+              <span class="detail-label" i18n="@@taskDetailsAssigneeLabel">Assignee</span>
+              <span class="detail-value">
+                <ng-container *ngIf="task.assignee?.name; else unassignedTpl">
+                  {{ task.assignee?.name }}
+                </ng-container>
+                <ng-template #unassignedTpl>
+                  <ng-container i18n="@@taskDetailsUnassigned">Unassigned</ng-container>
+                </ng-template>
+              </span>
             </div>
 
             <div class="detail-item">
-              <span class="detail-label">Reporter</span>
-              <span class="detail-value">{{ task.reporter?.name || 'Unknown' }}</span>
+              <span class="detail-label" i18n="@@taskDetailsReporterLabel">Reporter</span>
+              <span class="detail-value">
+                <ng-container *ngIf="task.reporter?.name; else unknownReporterTpl">
+                  {{ task.reporter?.name }}
+                </ng-container>
+                <ng-template #unknownReporterTpl>
+                  <ng-container i18n="@@taskDetailsUnknownReporter">Unknown</ng-container>
+                </ng-template>
+              </span>
             </div>
 
             <div class="detail-item">
-              <span class="detail-label">Labels</span>
+              <span class="detail-label" i18n="@@taskDetailsLabelsLabel">Labels</span>
               <span class="detail-value">{{ task.labels || '—' }}</span>
             </div>
           </div>

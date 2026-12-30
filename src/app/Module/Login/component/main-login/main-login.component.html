@@ -7,7 +7,11 @@
 
     <!-- Показываем форму входа, если загрузка не активна; иначе подставляем шаблон спиннера #spinnerTpl -->
     <ng-container *ngIf="!state.isLoading; else spinnerTpl">
-      <app-card-component title="Log in" [centerTitle]="true" class="login-card-container">
+      <app-card-component 
+        title="Log in" 
+        i18n-title="@@loginCardTitle"
+        [centerTitle]="true" 
+        class="login-card-container">
 
         <!-- Компонент выбора существующего пользователя из списка -->
         <app-select-login
@@ -18,7 +22,7 @@
 
         <!-- Визуальный разделитель между двумя способами входа -->
         <div class="divider">
-          <span>or</span>
+          <span i18n="@@loginDividerOr">or</span>
         </div>
 
         <!-- Компонент создания нового пользователя и автоматического входа -->

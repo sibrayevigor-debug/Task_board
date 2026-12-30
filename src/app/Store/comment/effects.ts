@@ -56,44 +56,56 @@ export class CommentEffects {
   );
 
 // --- УВЕДОМЛЕНИЯ (TOASTS) ОБ УСПЕШНЫХ ОПЕРАЦИЯХ ---
-  commentSuccessToast$ = createEffect(()=>
-  this.actions$.pipe(ofType(
-    CommentActions.createCommentSuccess,
-    CommentActions.deletCommentSuccess,
-    CommentActions.patchCommentSuccess,
-  ),
-  tap((action) =>{
-    switch (action.type){
-      case CommentActions.createCommentSuccess.type:
-        this.toastService.showToast('Comment successfully created');
-        break;
-      case CommentActions.deletCommentSuccess.type:
-        this.toastService.showToast('Comment successfully deleted');
-        break;
-      case CommentActions.patchCommentSuccess.type:
-        this.toastService.showToast('Comment successfully patched')
-        break;
-      }
-    } )
-   ),
-   {dispatch: false}
-  );
+commentSuccessToast$ = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType(
+        CommentActions.createCommentSuccess,
+        CommentActions.deletCommentSuccess,
+        CommentActions.patchCommentSuccess
+      ),
+      tap((action) => {
+        switch (action.type) {
+          case CommentActions.createCommentSuccess.type:
+            this.toastService.showToast(
+              $localize`:@@commentCreatedSuccessToast:Comment successfully created`
+            );
+            break;
+          case CommentActions.deletCommentSuccess.type:
+            this.toastService.showToast(
+              $localize`:@@commentDeletedSuccessToast:Comment successfully deleted`
+            );
+            break;
+          case CommentActions.patchCommentSuccess.type:
+            this.toastService.showToast(
+              $localize`:@@commentUpdatedSuccessToast:Comment successfully patched`
+            );
+            break;
+        }
+      })
+    ),
+  { dispatch: false }
+);
 
 // --- УВЕДОМЛЕНИЯ (TOASTS) ОБ ОШИБКАХ ---
-  commentFailureToast$ = createEffect(() =>
-    this.actions$.pipe(ofType(
-      CommentActions.loadCommentTaskIdFailure,
-      CommentActions.createCommentFailure,
-      CommentActions.deletCommentFailure,
-      CommentActions.patchCommentFailure,
+commentFailureToast$ = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType(
+        CommentActions.loadCommentTaskIdFailure,
+        CommentActions.createCommentFailure,
+        CommentActions.deletCommentFailure,
+        CommentActions.patchCommentFailure
+      ),
+      tap(({ error }) => {
+        const message =
+          error?.message ||
+          $localize`:@@commentGenericErrorToast:An error occurred while working with comments`;
+        this.toastService.showToast(message);
+      })
     ),
-    tap(({ error }) => {
-      const massage = error?.message || 'An error occurred while working with comments';
-      this.toastService.showToast(massage);
-    }
-    )),
-    {dispatch: false}
-  );
+  { dispatch: false }
+);
 
 
     constructor(

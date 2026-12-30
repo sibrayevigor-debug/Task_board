@@ -9,19 +9,37 @@
         type="checkbox"
         id="status"
         [checked]="task.status === Status.Completed"
-        (change)="onStatusChange($event)"/>
-      <span>Completed</span>
+        (change)="onStatusChange($event)" />
+      <span i18n="@@taskStatusCompletedLabel">Completed</span>
     </label>
   </div>
 
-  <!-- Сетка характеристик 3×2 как на скриншоте -->
+  <!-- Сетка характеристик 3×2 -->
   <div class="details-grid">
-    <p><strong>Priority:</strong> {{ task.prior }}</p>
-    <p><strong>Estimate:</strong> {{ task.estimate }} h</p>
-    <p><strong>Sprint:</strong> #{{ task.sprint }}</p>
-    <p><strong>Assignee:</strong> {{ task.assignee?.name || 'Unassigned' }}</p>
-    <p><strong>Reporter:</strong> {{ task.reporter?.name || 'Unknown' }}</p>
-    <p><strong>Labels:</strong> {{ task.labels || '—' }}</p>
+    <p><strong i18n="@@taskDetailsPriorityColonLabel">Priority:</strong> {{ task.prior }}</p>
+    <p>
+      <strong i18n="@@taskDetailsEstimateColonLabel">Estimate:</strong> 
+      <ng-container i18n="@@taskDetailsEstimateValue">{{ task.estimate }} h</ng-container>
+    </p>
+    <p><strong i18n="@@taskDetailsSprintColonLabel">Sprint:</strong> #{{ task.sprint }}</p>
+    <p>
+      <strong i18n="@@taskDetailsAssigneeColonLabel">Assignee:</strong> 
+      <ng-container *ngIf="task.assignee?.name; else unassignedTpl">
+        {{ task.assignee?.name }}
+      </ng-container>
+      <ng-template #unassignedTpl>
+        <ng-container i18n="@@taskDetailsUnassigned">Unassigned</ng-container>
+      </ng-template>
+    </p>
+    <p>
+      <strong i18n="@@taskDetailsReporterColonLabel">Reporter:</strong> 
+      <ng-container *ngIf="task.reporter?.name; else unknownReporterTpl">
+        {{ task.reporter?.name }}
+      </ng-container>
+      <ng-template #unknownReporterTpl>
+        <ng-container i18n="@@taskDetailsUnknownReporter">Unknown</ng-container>
+      </ng-template>
+    </p>
+    <p><strong i18n="@@taskDetailsLabelsColonLabel">Labels:</strong> {{ task.labels || '—' }}</p>
   </div>
 </div>
-

@@ -3,13 +3,16 @@
   <app-form-input-component
     inputId="newUserName"
     label="Add a new user:"
+    i18n-label="@@addNewUserLabel"
     placeholder="Enter your name"
+    i18n-placeholder="@@enterYourNamePlaceholder"
     [control]="createUserControl">
   </app-form-input-component>
 
   <!-- Кнопка отправки формы на базе общего компонента -->
   <app-button-component
     title="Create and sign in"
+    i18n-title="@@createAndSignInButtonTitle"
     type="submit"
     variant="secondary"
     [disabled]="!createUserControl.value.trim() || !!isLoading">

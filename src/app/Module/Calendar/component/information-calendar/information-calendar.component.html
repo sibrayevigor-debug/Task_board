@@ -1,9 +1,9 @@
 <!-- Основной контейнер: подписываемся на поток встреч за выбранную дату -->
 <div class="meetings-container" *ngIf="meetings$ | async as meetings">
-  <h3>Scheduled meetings ({{ meetings.length }})</h3>
+  <h3 i18n="@@scheduledMeetingsHeader">Scheduled meetings ({{ meetings.length }})</h3>
 
   <!-- Заглушка, если на выбранный день встреч не запланировано -->
-  <p *ngIf="meetings.length === 0" class="empty-text">
+  <p *ngIf="meetings.length === 0" class="empty-text" i18n="@@noMeetingsOnSelectedDate">
     There are no meetings on the selected date
   </p>
 
@@ -30,13 +30,16 @@
 
           <p *ngIf="m.description">{{ m.description }}</p>
           <!-- Список имён участников, преобразованный из массива userIds -->
-          <small>Participants: {{ getParticipantNames(m.userIds, vm.users) }}</small>
+          <small i18n="@@meetingParticipantsList">
+            Participants: {{ getParticipantNames(m.userIds, vm.users) }}
+          </small>
         </div>
 
         <!-- Блок кнопок управления: доступен только создателю (reporter) встречи -->
         <div class="card-actions" *ngIf="isReporter(m, vm.user)">
           <app-button-component
             title="Edit"
+            i18n-title="@@editButtonTitle"
             type="button"
             variant="secondary"
             [fullWidth]="false"
@@ -58,6 +61,7 @@
         <div class="card-actions">
           <app-button-component
             title="Cancel"
+            i18n-title="@@cancelButtonTitle"
             type="button"
             variant="secondary"
             [fullWidth]="false"

@@ -13,15 +13,13 @@
           routerLinkActive="selected"
           #rla="routerLinkActive"
           [class.editing]="rla.isActive && (isEditMode$ | async)"
-          [tooltip]="rla.isActive 
-            ? 'Dblclick on an element to edit it if you are the reporter or assignee executing the task' 
-            : 'Click on an item to view'">
+          [tooltip]="rla.isActive ? activeTaskTooltip : inactiveTaskTooltip">
           {{ task.name }}
         </li>
       </ul>
     </ng-container>
 
-    <!-- Шаблон индикатора загрузки-->
+    <!-- Шаблон индикатора загрузки -->
     <ng-template #spinnerTpl>
       <app-loading-spiner-component></app-loading-spiner-component>
     </ng-template>
