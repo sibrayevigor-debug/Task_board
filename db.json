@@ -361,13 +361,13 @@
       "voted": [
         {
           "userId": "1",
-          "value": "0",
+          "value": "☕",
           "hasVoted": true,
           "hasVpted": false
         },
         {
           "userId": "2",
-          "value": "89",
+          "value": "8",
           "hasVoted": true,
           "hasVpted": false
         }
