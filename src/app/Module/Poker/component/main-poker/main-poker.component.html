@@ -34,19 +34,22 @@
       (cancelReveal)="onCancelReveal(session)">
     </app-table-poker>
 
+    <ng-container *ngIf="specialVoteUsers$ | async as specialUsers">
     <app-estimate-form-poker
-      *ngIf="session.status === 'revealed'"
-      [form]="estimateForm"
-      [average]="averageEstimate$ | async"
-      [max]="maxEstimate$ | async"
-      [min]="mimEstimate$ | async"
-      [maxUser]="(maxEstimateUser$ | async) ?? []"
-      [minUser]="(minEstimateUser$ | async) ?? []"
-      [loading]="(isLoading$ | async) || false"
-      [isReporter]="(isReporter$ | async) || false"
-      [isBlocked]="(hasSpecialCards$ | async) || false"
-      (submitEstimate)="onConfirmEstimate(session.id)">
-    </app-estimate-form-poker>
+        *ngIf="session.status === 'revealed'"
+        [form]="estimateForm"
+        [average]="averageEstimate$ | async"
+        [max]="maxEstimate$ | async"
+        [min]="mimEstimate$ | async"
+        [maxUser]="(maxEstimateUser$ | async) ?? []"
+        [minUser]="(minEstimateUser$ | async) ?? []"
+        [specialUsers]="specialUsers"
+        [loading]="(isLoading$ | async) || false"
+        [isReporter]="(isReporter$ | async) || false"
+        [isBlocked]="specialUsers.length > 0"
+        (submitEstimate)="onConfirmEstimate(session.id)">
+      </app-estimate-form-poker>
+    </ng-container>
 
     <app-deck-poker
       [cards]="(deck$ | async) || []"

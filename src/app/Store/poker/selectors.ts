@@ -1,6 +1,6 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 
-import { PokerCard, PokerSession, ExtremeVoteUser } from '../../Models/poker';
+import { PokerCard, PokerSession, VoteUser } from '../../Models/poker';
 import { PokerState } from './reducer';
 import { selectAllUsers, selectCurrentUser } from '../user/selectors';
 
@@ -153,8 +153,8 @@ export const selectVotedParticipants = createSelector(
 // Вспомогательный селектор: участники с числовыми оценками
 const selectNumericVoteParticipants = createSelector(
     selectVotedParticipants,
-    (participants): ExtremeVoteUser[] =>
-        participants.reduce<ExtremeVoteUser[]>((acc, p) =>{
+    (participants): VoteUser[] =>
+        participants.reduce<VoteUser[]>((acc, p) =>{
             if(p.value !== null && !SPECIAL_CARDS.includes(p.value)) {
                 acc.push({
                     userId: p.userId,
@@ -166,13 +166,11 @@ const selectNumericVoteParticipants = createSelector(
     }, [])
 )
 
-
-
 // Пользователи с минимальной оценкой
 export const selectMinVoteUsers = createSelector(
     selectNumericVoteParticipants,
     selectMinEstimate,
-      (numericParticipants, minEstimate): ExtremeVoteUser[] =>{
+      (numericParticipants, minEstimate): VoteUser[] =>{
         if (minEstimate === null) return [];
         return numericParticipants.filter((p) => p.value === minEstimate);
       }
@@ -182,19 +180,24 @@ export const selectMinVoteUsers = createSelector(
 export const selectMaxVoteUsers = createSelector(
     selectNumericVoteParticipants,
     selectMaxEstimate,
-      (numericParticipants, maxEstimate): ExtremeVoteUser[] =>{
+      (numericParticipants, maxEstimate): VoteUser[] =>{
         if (maxEstimate === null) return [];
         return numericParticipants.filter((p) => p.value === maxEstimate);
       }
 )
 
-
-// проверяет, есть ли среди голосов карты с пециальными символами
-export const selectHasSpecialCards = createSelector(
-    selectCurrentSession,
-    (session) => {
-        if (!session || session.status !== 'revealed') return false;
-
-        return session.voted.some((vote) => vote.value !== null && SPECIAL_CARDS.includes(vote.value))
-    }
+// Возвращает список участников, выбравших карты со специальными символами (после вскрытия)
+export const selectSpecialVoteUsers = createSelector(
+    selectVotedParticipants,
+    (participants): VoteUser<PokerCard>[] =>
+        participants.reduce<VoteUser<PokerCard>[]>((acc, p) =>{
+            if(p.value !== null && SPECIAL_CARDS.includes(p.value)) {
+                acc.push({
+                    userId: p.userId,
+                    userName: p.userName,
+                    value: p.value,
+                });
+            }
+        return acc;
+    }, [])
 )

@@ -8,7 +8,7 @@ import { distinctUntilChanged, filter, map, switchMap, takeUntil } from 'rxjs/op
 
 import { Task } from '../../../../Models/task';
 import { User } from '../../../../Models/user';
-import { PokerCard, PokerSession, PokerVote, ExtremeVoteUser } from '../../../../Models/poker';
+import { PokerCard, PokerSession, PokerVote, VoteUser } from '../../../../Models/poker';
 
 import { loadTasks } from '../../../../Store/task/actions';
 import * as PokerActions from '../../../../Store/poker/actions';
@@ -43,9 +43,10 @@ export class MainPokerComponent implements OnDestroy, OnInit {
   averageEstimate$: Observable<number | null> = this.store.select(PokerSelectors.selectAverageEstimate);
   maxEstimate$: Observable<number | null> = this.store.select(PokerSelectors.selectMaxEstimate);
   mimEstimate$: Observable<number | null> = this.store.select(PokerSelectors.selectMinEstimate);
-  maxEstimateUser$: Observable<ExtremeVoteUser[]> = this.store.select(PokerSelectors.selectMaxVoteUsers);
-  minEstimateUser$: Observable<ExtremeVoteUser[]> = this.store.select(PokerSelectors.selectMinVoteUsers)
+  maxEstimateUser$: Observable<VoteUser[]> = this.store.select(PokerSelectors.selectMaxVoteUsers);
+  minEstimateUser$: Observable<VoteUser[]> = this.store.select(PokerSelectors.selectMinVoteUsers)
   isLoading$: Observable<boolean> = this.store.select(PokerSelectors.loadindSpinerTasks);
+  specialVoteUsers$: Observable<VoteUser<PokerCard>[]> = this.store.select(PokerSelectors.selectSpecialVoteUsers);
 
   // --- ПОТОКИ ЗАДАЧ И ПОЛЬЗОВАТЕЛЕЙ ---
   Tasks$: Observable<Task[]> = this.store.select(selectCurrentUserTasks);
@@ -77,8 +78,7 @@ export class MainPokerComponent implements OnDestroy, OnInit {
   allParticipantsVoted$: Observable<boolean> = this.store.select(PokerSelectors.selectAllParticipantsVoted
   );
 
-  hasSpecialCards$: Observable<boolean> = this.store.select(PokerSelectors.selectHasSpecialCards
-  );
+ 
 
   // Поток текущей оцениваемой задачи по ID из URL
   currentTask$: Observable<Task | undefined> = combineLatest([

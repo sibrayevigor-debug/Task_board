@@ -18,7 +18,9 @@
   </div>
 
   <div class="warning-text" *ngIf="isBlocked">
-    Special card (?, ∞, ☕) selected. Please discuss and vote again.
+     Special card<span *ngIf="specialUsers.length > 0">
+      (<ng-container *ngFor="let user of specialUsers; let last = last">{{ user.userName }}: {{ user.value }}<ng-container *ngIf="!last">, </ng-container></ng-container>)
+    </span> selected. Please discuss and vote again.
   </div>
 
   <form [formGroup]="form" (ngSubmit)="onSubmit()" class="confirm-form" *ngIf="isReporter">
@@ -28,7 +30,7 @@
       type="number"
       formControlName="finalEstimate"
       placeholder="Enter a number"
-      [disabled]="isBlocked">
+      [readonly]="isBlocked">
 
     <button
       type="submit"

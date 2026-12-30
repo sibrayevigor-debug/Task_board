@@ -29,8 +29,9 @@ export interface PokerSession{
     finalEstimate: number | null
 }
 
-export interface ExtremeVoteUser {
+export interface VoteUser<T = number | PokerCard> {
   userId: string | number | null;
   userName: string;
-  value: number;
+  value: T;
 }
+
