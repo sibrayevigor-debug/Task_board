@@ -1,0 +1,154 @@
+.poker-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  min-height: calc(100vh - 64px);
+  padding: 24px;
+  color: #e2e8f0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  box-sizing: border-box;
+}
+
+/* --- Левая колонка: список задач --- */
+.task-selector {
+  background-color: #22202a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+  max-height: calc(100vh - 112px);
+}
+
+.task-selector h2 {
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f8fafc;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #334155;
+}
+
+.task-selector ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.task-selector li {
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #e5e5e8;
+  background-color: #282738;
+  border: 1px solid #3a3647;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none; /* Чтобы текст не выделялся синим при двойном клике (dblclick) */
+  transition: all 0.15s ease;
+  word-break: break-word;
+}
+
+
+
+/* 2-й цвет: одиночный клик (режим просмотра) */
+.task-selector li.selected {
+  background-color: #5346b9;
+  border-color: #6557d4;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.task-selector li:hover {
+  background-color: #323047;
+  border-color: #5346b9; 
+  transform: translateY(-1px);
+}
+
+.task-selector li span {
+  font-size: 0.92rem;
+  color: #cbd5e1;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+
+/* --- Правая колонка: покерная комната --- */
+.poker-room {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+/* Шапка комнаты */
+.poker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #334155;
+}
+
+.poker-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.voting-counter {
+  margin-left: auto;
+  padding: 6px 14px;
+  background-color: rgba(20, 184, 166, 0.12);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.voting-counter strong {
+  color: #2dd4bf;
+  font-weight: 600;
+}
+
+/* --- Заглушка, если задача не выбрана --- */
+.empty-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color:  #22202a;
+  border: 1px ;
+  border-radius: 12px;
+  padding: 40px;
+  color: #ffffff;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.empty-hint p {
+  max-width: 460px;
+  margin: 0;
+}
+
+/* --- Адаптивность под планшеты и мобильные --- */
+@media (max-width: 900px) {
+  .poker-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .task-selector {
+    max-height: 280px;
+  }
+}

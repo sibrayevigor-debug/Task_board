@@ -1,0 +1,13 @@
+<section class="poker-deck" [class.disabled]="disable">
+  <h3>Select a card:</h3>
+  <div class="cards-grid">
+    <button
+      type="button"
+      class="poker-card"
+      *ngFor="let card of cards"
+      [disabled]="disable"
+      (click)="selectCards.emit(card)">
+      {{ card }}
+    </button>
+  </div>
+</section>

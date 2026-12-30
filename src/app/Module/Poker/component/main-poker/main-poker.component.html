@@ -1,0 +1,74 @@
+<div class="poker-layout">
+  <!-- Левая колонка: список задач остаётся видимым всегда -->
+  <aside class="task-selector">
+    <h2>Select a task:</h2>
+    <ul *ngIf="Tasks$ | async as tasks">
+      <li 
+        *ngFor="let task of tasks"
+        [routerLink]="['/poker', task.id]"
+        routerLinkActive="selected"
+        [routerLinkActiveOptions]="{ exact: true }">
+        {{ task.name }}
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Правая колонка: комната голосования для выбранной задачи -->
+  <main class="poker-room" *ngIf="session$ | async as session; else emptyHintTpl">
+    <header class="poker-header">
+      <h2>Planning Poker — Task Estimation
+         {{ (currentTask$ | async)?.name || ('#' + session.taskId) }}
+      </h2>
+      <div class="voting-counter" *ngIf="votedParticipants$ | async as votedList">
+        <span>Voted: <strong>{{ votedList.length }} / {{ (participantsCount$ | async) ?? 0 }}</strong></span>
+      </div>
+      <button type="button" class="btn-cancel" (click)="onCancel()">Exit</button>
+    </header>
+
+    <app-table-poker
+      [voted]="(visibleVotes$ | async) || []"
+      [status]="session.status"
+      [currentUserId]="currentUserId"
+      [isReporter]="(isReporter$ | async) || false"
+      [canFinish]="(allParticipantsVoted$ | async) || false"
+      (finishVoting)="onFinishVoting()"
+      (revels)="onRevealCards()"
+      (reset)="onResetVoting()"
+      (cancelReveal)="onCancelReveal(session)">
+    </app-table-poker>
+
+    <ng-container *ngIf="specialVoteUsers$ | async as specialUsers">
+    <app-estimate-form-poker
+        *ngIf="session.status === 'revealed'"
+        [form]="estimateForm"
+        [average]="averageEstimate$ | async"
+        [max]="maxEstimate$ | async"
+        [min]="mimEstimate$ | async"
+        [maxUser]="(maxEstimateUser$ | async) ?? []"
+        [minUser]="(minEstimateUser$ | async) ?? []"
+        [specialUsers]="specialUsers"
+        [loading]="(isLoading$ | async) || false"
+        [isReporter]="(isReporter$ | async) || false"
+        [isBlocked]="specialUsers.length > 0"
+        (submitEstimate)="onConfirmEstimate(session.id)">
+      </app-estimate-form-poker>
+    </ng-container>
+
+    <app-deck-poker
+      [cards]="(deck$ | async) || []"
+      [disable]="session.status !== 'voted'"
+      (selectCards)="onSelectCard($event)">
+    </app-deck-poker>
+  </main>
+
+  <ng-template #emptyHintTpl>
+    <div class="empty-hint">
+      <p *ngIf="!currentTaskId">
+        Select a task from the list on the left to begin the assessment.
+      </p>
+      <p *ngIf="currentTaskId && !(isLoading$ | async)">
+        The poker session has not been started yet. Please wait for the task reporter to start the estimation.
+      </p>
+    </div>
+  </ng-template>
+</div>

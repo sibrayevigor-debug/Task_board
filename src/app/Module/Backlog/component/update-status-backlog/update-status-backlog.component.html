@@ -24,8 +24,10 @@
     <p><strong><ng-container i18n="@@taskFieldSprintLabel">Sprint</ng-container>:</strong> #{{ task.sprint }}</p>
     <p>
       <strong><ng-container i18n="@@taskFieldAssigneeLabel">Assignee</ng-container>:</strong> 
-      <ng-container *ngIf="task.assignee?.name; else unassignedTpl">
-        {{ task.assignee?.name }}
+      <ng-container *ngIf="task.assignee?.length; else unassignedTpl">
+        <span *ngFor="let user of task.assignee; let last = last">
+          {{ user.name }}{{ !last ? ', ' : '' }}
+        </span>
       </ng-container>
       <ng-template #unassignedTpl>
         <ng-container i18n="@@taskDetailsUnassigned">Unassigned</ng-container>

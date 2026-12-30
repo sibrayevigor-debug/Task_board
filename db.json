@@ -63,10 +63,20 @@
       "description": "ww",
       "status": "COMPLETED",
       "estimate": 2,
-      "assignee": {
-        "id": "1",
-        "name": "Алексей"
-      },
+      "assignee": [
+        {
+          "id": "2",
+          "name": "Мария"
+        },
+        {
+          "name": "sssss",
+          "id": "_pKUewOsbGE"
+        },
+        {
+          "name": "ssss",
+          "id": "RaaUAtqGRGk"
+        }
+      ],
       "reporter": {
         "id": "2",
         "name": "Мария"
@@ -75,6 +85,102 @@
       "sprint": 3,
       "prior": "MEDIUM",
       "id": "BlWHar6FK2Q"
+    },
+    {
+      "name": "еее",
+      "description": "кк",
+      "status": "IN_PROGRESS",
+      "estimate": 0,
+      "assignee": [
+        {
+          "id": "2",
+          "name": "Мария"
+        },
+        {
+          "name": "sssss",
+          "id": "_pKUewOsbGE"
+        }
+      ],
+      "reporter": {
+        "id": "2",
+        "name": "Мария"
+      },
+      "labels": "ее",
+      "sprint": 1,
+      "prior": "MEDIUM",
+      "id": "MAT80QHYEn4"
+    },
+    {
+      "name": "wweeee",
+      "description": "ee",
+      "status": "IN_PROGRESS",
+      "estimate": 45,
+      "assignee": [
+        {
+          "id": "1",
+          "name": "Алексей"
+        },
+        {
+          "id": "2",
+          "name": "Мария"
+        }
+      ],
+      "reporter": {
+        "id": "1",
+        "name": "Алексей"
+      },
+      "labels": "e",
+      "sprint": 3,
+      "prior": "MEDIUM",
+      "id": "BDXcrcVLay0"
+    },
+    {
+      "name": "sss",
+      "description": "qqq",
+      "status": "IN_PROGRESS",
+      "estimate": 13,
+      "assignee": [
+        {
+          "id": "1",
+          "name": "Алексей"
+        },
+        {
+          "id": "2",
+          "name": "Мария"
+        }
+      ],
+      "reporter": {
+        "id": "2",
+        "name": "Мария"
+      },
+      "labels": "",
+      "sprint": 1,
+      "prior": "MEDIUM",
+      "id": "WO1u_ErLJJc"
+    },
+    {
+      "name": "ddd",
+      "description": "dd",
+      "status": "IN_PROGRESS",
+      "estimate": 0,
+      "assignee": [
+        {
+          "id": "1",
+          "name": "Алексей"
+        },
+        {
+          "id": "2",
+          "name": "Мария"
+        }
+      ],
+      "reporter": {
+        "name": "ssss",
+        "id": "RaaUAtqGRGk"
+      },
+      "labels": "",
+      "sprint": 1,
+      "prior": "MEDIUM",
+      "id": "H_cXnnTg0FI"
     },
     {
       "name": "rrr",
@@ -214,6 +320,98 @@
       "userId": "1",
       "taskId": "1",
       "id": "ytdHZ8G6bFA"
+    }
+  ],
+  "poker": [
+    {
+      "taskId": "MAT80QHYEn4",
+      "status": "voted",
+      "finalEstimate": null,
+      "voted": [
+        {
+          "userId": "2",
+          "value": null,
+          "hasVoted": false
+        }
+      ],
+      "id": "RUSjCnGhFRw"
+    },
+    {
+      "taskId": "WO1u_ErLJJc",
+      "status": "voted",
+      "finalEstimate": null,
+      "voted": [
+        {
+          "userId": "2",
+          "value": null,
+          "hasVoted": false
+        },
+        {
+          "userId": "1",
+          "value": null,
+          "hasVoted": false
+        }
+      ],
+      "id": "DxLCbjRGnQg"
+    },
+    {
+      "taskId": "BDXcrcVLay0",
+      "status": "revealed",
+      "finalEstimate": null,
+      "voted": [
+        {
+          "userId": "1",
+          "value": "☕",
+          "hasVoted": true,
+          "hasVpted": false
+        },
+        {
+          "userId": "2",
+          "value": "8",
+          "hasVoted": true,
+          "hasVpted": false
+        }
+      ],
+      "id": "AZ8oSHFMENs"
+    },
+    {
+      "taskId": "1",
+      "status": "voted",
+      "finalEstimate": null,
+      "voted": [
+        {
+          "userId": "2",
+          "value": null,
+          "hasVoted": false
+        }
+      ],
+      "id": "fGGrGQb_CF4"
+    },
+    {
+      "taskId": "BlWHar6FK2Q",
+      "status": "voted",
+      "finalEstimate": null,
+      "voted": [
+        {
+          "userId": "2",
+          "value": null,
+          "hasVoted": false
+        }
+      ],
+      "id": "lnUjDAE5_9g"
+    },
+    {
+      "taskId": "1",
+      "status": "voted",
+      "finalEstimate": null,
+      "voted": [
+        {
+          "userId": "2",
+          "value": null,
+          "hasVoted": false
+        }
+      ],
+      "id": "uoXHmI54yvI"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

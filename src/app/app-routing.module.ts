@@ -33,6 +33,11 @@ const routes: Routes = [
     component: ErrorPageComponent,
     data: { title: 'Error' }
   },
+  {
+    path :'poker',
+    loadChildren: () => import('./Module/Poker/Poker.module').then(m => m.PokerModule),
+    canActivate: [AuthGuard]
+  },
   { path: '**', redirectTo: 'login' }
 ];
 

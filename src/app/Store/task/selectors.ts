@@ -68,7 +68,10 @@ export const selectFilteredTasks = createSelector(
       //Проверка по исполнителю
       const matchAssignee =
       !filters.assigneeName ||
-      (tasks.assignee !== undefined) && tasks.assignee?.name.toLocaleLowerCase().includes(assignee);
+      (Array.isArray(tasks.assignee)
+        ? tasks.assignee.some((u) => u.name?.toLowerCase().includes(assignee))
+        : (tasks.assignee as any)?.name?.toLowerCase().includes(assignee));
+
 
       //Проверка по автору
       const matchReporter =
@@ -96,11 +99,77 @@ export const selectCurrentUserTasks = createSelector(
   selectCurrentUser,
   (tasks, currentUser) => {
     if (!currentUser) return [];
-    return tasks.filter((tasks) => 
-    String(tasks.assignee?.id) === String(currentUser.id) ||
-    String(tasks.reporter?.id) === String(currentUser.id)
-    )
+    return tasks.filter((task) => {
+      const isAssignee = Array.isArray(task.assignee)
+        ? task.assignee.some(
+            (u) => String(u.id) === String(currentUser.id) || u.name === currentUser.name
+          )
+        : String((task.assignee as any)?.id) === String(currentUser.id) ||
+          (task.assignee as any)?.name === currentUser.name;
+
+      const isReporter =
+        String(task.reporter?.id) === String(currentUser.id) ||
+        task.reporter?.name === currentUser.name;
+
+      return isAssignee || isReporter;
+    });
   }
+)
+
+// Проверка, является ли текущий пользователь автором (reporter) конкретной задачи
+export const  selectIsTaskReporter = (id: string) => createSelector(
+  selectCurrentUser,
+  selectTaskById(id),
+  (currentUser, task) => {
+    if(!currentUser || !task) return false
+    return String(task.reporter?.id) === String(currentUser.id) 
+  }
+)
+
+// Проверка, является ли текущий пользователь исполнителем (assignee) конкретной задачи
+export const selectIsTaskAssignee = (id: string) => createSelector(
+  selectCurrentUser,
+  selectTaskById(id),
+  (currentUser, task) => {
+    if (!currentUser || !task || !task.assignee) return false;
+    return Array.isArray(task.assignee)
+    ? task.assignee.some(
+    (u) => String(u.id) === String(currentUser.id) || u.name === currentUser.name)
+    : String((task.assignee as any)?.id) === String(currentUser.id) ||
+    (task.assignee as any)?.name === currentUser.name;
+  }
+)
+
+// Общий селектор прав на управление/оценку задачи (автор ИЛИ исполнитель)
+export const selectCanManageTask = (id: string) => createSelector(
+  selectIsTaskReporter(id),
+  selectIsTaskAssignee(id),
+  (isReporter, isAssignee) =>
+    isReporter || isAssignee
+)
+
+/// Возвращает количество уникальных участников задачи (исполнители + автор)
+export const selectTaskParticipantsCount = (id: string) => createSelector(
+  selectTaskById(id), 
+  (task) => {
+    if (!task) return 0;
+
+    // Собираем уникальные ID через Set, чтобы не считать дважды, если автор = исполнитель
+    const participantIds = new Set<string>();
+
+    if (task.reporter?.id != null) {
+      participantIds.add(String(task.reporter.id));
+    }
+
+    if (Array.isArray(task.assignee)) {
+      task.assignee.forEach((u) => {
+        if (u?.id != null) participantIds.add(String(u.id));
+      });
+    } else if ((task.assignee as any)?.id != null) {
+      participantIds.add(String((task.assignee as any).id));
+    }
+
+    return participantIds.size;}
 );
 
 // находит конкретную задачу по её состаянию(InProgress)

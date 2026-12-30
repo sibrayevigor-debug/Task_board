@@ -41,6 +41,11 @@ export class ApiTaskService {
     return this.http.patch<void>(`${this.apiUrl}/${id}`, { status })
   }
 
+  // PATCH: обновление оценки задачи после Planning Poke
+  patchEstimate(id: string | number, estimate: number):Observable<void>{
+    return this.http.patch<void>(`${this.apiUrl}/${id}`,{estimate})
+  }
+
   // PUT: полное обновление задачи
   putItem(task: Task): Observable<Task>{
     return this.http.put<Task>(`${this.apiUrl}/${task.id}`, task)

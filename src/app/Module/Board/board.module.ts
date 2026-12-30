@@ -16,7 +16,7 @@ import { SharedModule } from '../Shared/shared.module';
 const routes: Routes = [
   {
     path: '',
-    component: MainBoardComponent, // или CompanentBoardComponent, если доска рендерится напрямую
+    component: MainBoardComponent, 
   }
 ];
 

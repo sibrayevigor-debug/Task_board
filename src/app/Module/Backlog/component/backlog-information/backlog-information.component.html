@@ -1,15 +1,8 @@
-<div class="details-wrapper">
+<div class="backlog-info-page">
   <ng-container *ngIf="task$ | async as task">
     <app-card-component>
-      
-      <!-- Полное редактирование (автор + ?edit=true) -->
-      <ng-container *ngIf="canEditReporter$ | async; else checkAssigneeTpl">
-        <app-edit-backlog
-          [task]="task"
-          [users]="users$ | async"
-          (edit)="onSaveTask($event)">
-        </app-edit-backlog>
-      </ng-container>
+      <!-- Отображаем проверку прав или обычный просмотр -->
+      <ng-container *ngTemplateOutlet="checkAssigneeTpl"></ng-container>
 
       <!-- Редактирование статуса (исполнитель + ?edit=true) -->
       <ng-template #checkAssigneeTpl>
@@ -58,8 +51,10 @@
             <div class="detail-item">
               <span class="detail-label" i18n="@@taskFieldAssigneeLabel">Assignee</span>
               <span class="detail-value">
-                <ng-container *ngIf="task.assignee?.name; else unassignedTpl">
-                  {{ task.assignee?.name }}
+                <ng-container *ngIf="task.assignee?.length; else unassignedTpl">
+                  <span *ngFor="let user of task.assignee; let last = last">
+                    {{ user.name }}{{ !last ? ', ' : '' }}
+                  </span>
                 </ng-container>
                 <ng-template #unassignedTpl>
                   <ng-container i18n="@@taskDetailsUnassigned">Unassigned</ng-container>
@@ -92,3 +87,4 @@
   <!-- Блок комментариев под карточкой задачи -->
   <app-main-comment></app-main-comment>
 </div>
+

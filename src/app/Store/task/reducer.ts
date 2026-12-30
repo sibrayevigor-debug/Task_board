@@ -2,6 +2,7 @@ import { createReducer, on } from '@ngrx/store';
 
 import { Task , TaskFilter} from '../../Models/task';
 import * as TaskActions from './actions';
+import * as PokerActions from '../poker/actions';
 
 // Начальные (пустые) значения фильтров при запуске или сбросе
 export const initialFilter: TaskFilter = {
@@ -145,6 +146,16 @@ export const tasksReducer = createReducer( initialState,
   on(TaskActions.resetTaskFilter,  (state) => ({ ...state, filter : initialFilter
   })),
 
+// --- ОБНОВЛЕНИЕ ОЦЕНКИ ИЗ PLANNING POKER ---
+
+  // Когда оценка успешно сохранена на сервере: обновляем поле estimate у нужной задачи
+  on(PokerActions.patchEstimateSuccess, (state, { taskId, estimate }) => ({
+    ...state,
+    tasks: state.tasks.map((t) =>
+      String(t.id) === String(taskId) ? { ...t, estimate } : t
+    ),
+    loading: false
+  })),
 )
 
 

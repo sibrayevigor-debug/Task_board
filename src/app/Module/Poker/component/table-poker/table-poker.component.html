@@ -1,0 +1,43 @@
+<section class="poker-table">
+
+  <!-- Кнопки управления -->
+  <div class="table-controls">
+
+    <!-- Создатель завершает голосование (используем ваш статус 'voted') -->
+    <button
+      type="button"
+      class="btn-primary"
+      *ngIf="status === 'voted' && isReporter"
+      [disabled]="!canFinish"
+      (click)="onFinishVoting()">
+      Finish voting
+    </button>
+
+    <!-- После завершения становится доступно вскрытие карт -->
+    <button
+      type="button"
+      class="btn-primary"
+      *ngIf="status === 'finished'"
+      (click)="onReveal()">
+      Reveal cards
+    </button>
+
+    <!-- После вскрытия (или после завершения) автор может запустить переголосование -->
+    <button
+      type="button"
+      class="btn-secondary"
+      *ngIf="isReporter && (status === 'revealed' || status === 'finished')"
+      (click)="onReset()">
+      Vote again
+    </button>
+
+  </div>
+
+  <!-- Карты участников (используем только существующие поля PokerVote) -->
+  <div class="participant-card" *ngFor="let vote of displayedVotes">
+    <div class="card-slot" [class.voted]="vote.hasVoted" [class.revealed]="status === 'revealed'">
+      <span>My estimate: <strong>{{ vote.value || '?' }}</strong></span>
+    </div>
+  </div>
+
+</section>
