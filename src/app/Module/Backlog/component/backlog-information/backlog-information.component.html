@@ -58,8 +58,10 @@
             <div class="detail-item">
               <span class="detail-label" i18n="@@taskFieldAssigneeLabel">Assignee</span>
               <span class="detail-value">
-                <ng-container *ngIf="task.assignee?.name; else unassignedTpl">
-                  {{ task.assignee?.name }}
+                <ng-container *ngIf="task.assignee?.length; else unassignedTpl">
+                  <span *ngFor="let user of task.assignee; let last = last">
+                    {{ user.name }}{{ !last ? ', ' : '' }}
+                  </span>
                 </ng-container>
                 <ng-template #unassignedTpl>
                   <ng-container i18n="@@taskDetailsUnassigned">Unassigned</ng-container>
@@ -89,48 +91,7 @@
     </app-card-component>
   </ng-container>
 
-<<<<<<< HEAD
-  <!-- Редактирование статуса (исполнитель + ?edit=true) -->
-  <ng-template #checkAssigneeTpl>
-    <ng-container *ngIf="canEditAssignee$ | async; else viewTpl">
-      <app-update-status-backlog
-        [task]="task"
-        (updateStatus)="onUpdateStatus($event)">
-      </app-update-status-backlog>
-    </ng-container>
-  </ng-template>
-
-  <!-- Обычный просмотр -->
-  <!-- Обычный просмотр -->
-  <ng-template #viewTpl>
-    <div>
-      <h2>{{ task.name }}</h2>
-      <p>{{ task.description }}</p>
-      <p><strong>Status:</strong> {{ task.status }}</p>
-      <p><strong>Priority:</strong> {{ task.prior }}</p>
-      <p><strong>Estimate:</strong> {{ task.estimate }}</p>
-      <p><strong>Sprint:</strong> {{ task.sprint }}</p>
-      <p>
-        <strong>Assignee:</strong>
-        <ng-container *ngIf="task.assignee?.length; else unassignedTpl">
-          <span *ngFor="let user of task.assignee; let last = last">
-            {{ user.name }}{{ !last ? ', ' : '' }}
-          </span>
-        </ng-container>
-        <ng-template #unassignedTpl>Unassigned</ng-template>
-      </p>
-      <p><strong>Reporter:</strong> {{ task.reporter?.name }}</p>
-      <p><strong>Labels:</strong> {{ task.labels }}</p>
-    </div>
-  </ng-template>
-
-  <!-- Удаление задачи (только для автора) -->
-  <app-delet-component
-  *ngIf="isReporter$ | async"
-  [id]="task.id"
-  (delete)="onDeleteTask($event)">
-  </app-delet-component>
-</ng-container>
-
-<app-main-comment></app-main-comment>
+  <!-- Блок комментариев под карточкой задачи -->
+  <app-main-comment></app-main-comment>
+</div>
 

@@ -87,7 +87,6 @@
       "id": "BlWHar6FK2Q"
     },
     {
-<<<<<<< HEAD
       "name": "еее",
       "description": "кк",
       "status": "IN_PROGRESS",
@@ -126,18 +125,10 @@
           "name": "Мария"
         }
       ],
-=======
-      "name": "rrr",
-      "description": "tt",
-      "status": "IN_PROGRESS",
-      "estimate": 1,
-      "assignee": null,
->>>>>>> Добавление-возможности-оставлять-комментарии-к-задачам
       "reporter": {
         "id": "1",
         "name": "Алексей"
       },
-<<<<<<< HEAD
       "labels": "e",
       "sprint": 3,
       "prior": "MEDIUM",
@@ -185,7 +176,22 @@
       "reporter": {
         "name": "ssss",
         "id": "RaaUAtqGRGk"
-=======
+      },
+      "labels": "",
+      "sprint": 1,
+      "prior": "MEDIUM",
+      "id": "H_cXnnTg0FI"
+    },
+    {
+      "name": "rrr",
+      "description": "tt",
+      "status": "IN_PROGRESS",
+      "estimate": 1,
+      "assignee": null,
+      "reporter": {
+        "id": "1",
+        "name": "Алексей"
+      },
       "labels": "kk",
       "sprint": 2,
       "prior": "CRITICAL",
@@ -200,16 +206,11 @@
       "reporter": {
         "name": "rrrrr",
         "id": "AZRVgpDPBdI"
->>>>>>> Добавление-возможности-оставлять-комментарии-к-задачам
       },
       "labels": "",
       "sprint": 1,
       "prior": "MEDIUM",
-<<<<<<< HEAD
-      "id": "H_cXnnTg0FI"
-=======
       "id": "eDXTngc4MqM"
->>>>>>> Добавление-возможности-оставлять-комментарии-к-задачам
     }
   ],
   "users": [

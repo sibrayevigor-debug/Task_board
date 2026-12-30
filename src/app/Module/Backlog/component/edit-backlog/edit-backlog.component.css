@@ -17,7 +17,7 @@
 
 .task-form {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)); /* ровно 3 колонки как на скриншоте */
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* ровно 3 колонки */
   gap: 16px;
   width: 100%;
   flex: 1 1 auto;
@@ -55,6 +55,7 @@
   border: 1px solid #3a3647;
   border-radius: 6px;
   outline: none;
+  color-scheme: dark;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   box-sizing: border-box;
 }
@@ -62,6 +63,25 @@
 .form-group select {
   cursor: pointer;
   min-height: 39px;
+}
+
+/* Стилизация множественного выбора (Исполнители) */
+.form-group select[multiple] {
+  height: 104px;
+  padding: 6px;
+  color-scheme: dark;
+}
+
+.form-group select[multiple] option {
+  padding: 5px 8px;
+  border-radius: 4px;
+  background-color: #22202a;
+  color: #e5e5e8;
+}
+
+.form-group select[multiple] option:checked {
+  background-color: #5346b9;
+  color: #ffffff;
 }
 
 .form-group textarea {
@@ -141,9 +161,10 @@
 }
 
 .form-actions {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: 12px; 
+  gap: 12px;
   margin-top: auto;
   padding-top: 8px;
 }
