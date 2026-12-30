@@ -61,7 +61,7 @@
 
     <!-- Кнопка удаления события -->
     <app-delet-component
-      *ngIf="meeting?.id !== undefined"
+      *ngIf="meeting && meeting.id !== undefined"
       [id]="meeting.id"
       (delete)="onDeleteMeeting($event)">
     </app-delet-component>
